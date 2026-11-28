@@ -697,10 +697,10 @@ export function renderTermsSheet(Q: QuoteDataModel, thKey = 'royal', customPartn
   const travelBadges = dedupedTravels.map(b => renderPartnerBadgeHtml(b, { line: th.line, card: th.card, ink: th.ink, showTag: false, showName: false })).join('');
 
   const adv = Q.advisor || {
-    name: 'Kingsland Holiday Specialist',
+    name: Q.companyName || 'Trip Advisor',
     role: 'Senior Trip Advisor',
-    phones: '+91 6376983416 · +91 7014939068',
-    email: 'official.kingslandholidays@gmail.com',
+    phones: '',
+    email: '',
   };
   const isB2BMode = Q.isB2B || (!adv.name && !adv.phones && !adv.email);
 
@@ -848,8 +848,8 @@ export function renderTermsSheet(Q: QuoteDataModel, thKey = 'royal', customPartn
           </div>
           <div style="display:flex;align-items:center;gap:18px">
             <div style="display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:600">
-              <div style="display:flex;align-items:center;gap:6px">${ico('phone', 12)} <span>${e(adv.phones)}</span></div>
-              <div style="display:flex;align-items:center;gap:6px">${ico('mail', 12)} <span>${e(adv.email)}</span></div>
+              ${adv.phones ? `<div style="display:flex;align-items:center;gap:6px">${ico('phone', 12)} <span>${e(adv.phones)}</span></div>` : ''}
+              ${adv.email ? `<div style="display:flex;align-items:center;gap:6px">${ico('mail', 12)} <span>${e(adv.email)}</span></div>` : ''}
             </div>
           </div>
         </div>

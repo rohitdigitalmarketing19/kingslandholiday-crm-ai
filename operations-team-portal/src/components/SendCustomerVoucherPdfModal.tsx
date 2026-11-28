@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { HotelVoucher, Customer } from '../types';
 import { exportElementToPdf } from '../utils/pdfExport';
+import { useAgencyBranding } from '../utils/agencyBranding';
 
 interface SendCustomerVoucherPdfModalProps {
   isOpen: boolean;
@@ -33,6 +34,7 @@ export const SendCustomerVoucherPdfModal: React.FC<SendCustomerVoucherPdfModalPr
   customer,
   onPreviewVoucher,
 }) => {
+  const branding = useAgencyBranding();
   if (!isOpen || !voucher) return null;
 
   const printRef = useRef<HTMLDivElement>(null);
@@ -68,7 +70,9 @@ export const SendCustomerVoucherPdfModal: React.FC<SendCustomerVoucherPdfModalPr
 
   // WhatsApp Message Text
   const generateWhatsAppMessage = () => {
-    return `🏨 *OFFICIAL HOTEL CONFIRMATION VOUCHER (PDF)*\n\nDear *${voucher.customerName}*,\n\nYour official accommodation voucher for *${voucher.hotelName}* (${voucher.city || 'Confirmed'}) has been generated and verified!\n\n📋 *Booking Reference:* ${voucher.bookingId}\n🔑 *Hotel Confirmation #:* ${bookingNo}\n📅 *Check-In:* ${voucher.checkIn}\n📅 *Check-Out:* ${voucher.checkOut} (${voucher.nights} Nights)\n🛏️ *Room Details:* ${voucher.roomType} (${voucher.mealPlan})\n\n📄 *Attached PDF:* ${fileName}\nPlease find attached your official confirmation voucher document for hassle-free check-in at the hotel.\n\nWarm Regards,\n*Kingsland Holidays Operations Desk*\n📞 Support: 6376983416, 7014939068 | www.kingslandholidays.com`;
+    const company = branding.companyName || 'Operations Desk';
+    const footerContact = [branding.phone ? `Support: ${branding.phone}` : '', branding.website].filter(Boolean).join(' | ');
+    return `🏨 *OFFICIAL HOTEL CONFIRMATION VOUCHER (PDF)*\n\nDear *${voucher.customerName}*,\n\nYour official accommodation voucher for *${voucher.hotelName}* (${voucher.city || 'Confirmed'}) has been generated and verified!\n\n📋 *Booking Reference:* ${voucher.bookingId}\n🔑 *Hotel Confirmation #:* ${bookingNo}\n📅 *Check-In:* ${voucher.checkIn}\n📅 *Check-Out:* ${voucher.checkOut} (${voucher.nights} Nights)\n🛏️ *Room Details:* ${voucher.roomType} (${voucher.mealPlan})\n\n📄 *Attached PDF:* ${fileName}\nPlease find attached your official confirmation voucher document for hassle-free check-in at the hotel.\n\nWarm Regards,\n*${company}*${footerContact ? `\n📞 ${footerContact}` : ''}`;
   };
 
   // Trigger WhatsApp with PDF Download
@@ -93,8 +97,10 @@ export const SendCustomerVoucherPdfModal: React.FC<SendCustomerVoucherPdfModalPr
 
     // 2. Open Gmail Web Compose
     const subject = encodeURIComponent(`Official Hotel Confirmation Voucher - ${voucher.customerName} (Ref: ${voucher.bookingId})`);
+    const company = branding.companyName || 'Operations Desk';
+    const footerContact = [branding.phone, branding.email].filter(Boolean).join(' | ');
     const body = encodeURIComponent(
-      `Dear ${voucher.customerName},\n\nPlease find attached your Official Hotel Confirmation Voucher PDF for ${voucher.hotelName}.\n\nBooking ID: ${voucher.bookingId}\nHotel: ${voucher.hotelName}\nCheck-In: ${voucher.checkIn}\nCheck-Out: ${voucher.checkOut} (${voucher.nights} Nights)\nRoom Category: ${voucher.roomType}\nMeal Plan: ${voucher.mealPlan}\nPayment Status: Paid by Kingsland Holidays\n\n(The voucher PDF has been downloaded as "${fileName}" - please attach it to this email).\n\nBest Regards,\nKingsland Holidays Operations Desk\n6376983416, 7014939068 | official.kingslandholidays@gmail.com`
+      `Dear ${voucher.customerName},\n\nPlease find attached your Official Hotel Confirmation Voucher PDF for ${voucher.hotelName}.\n\nBooking ID: ${voucher.bookingId}\nHotel: ${voucher.hotelName}\nCheck-In: ${voucher.checkIn}\nCheck-Out: ${voucher.checkOut} (${voucher.nights} Nights)\nRoom Category: ${voucher.roomType}\nMeal Plan: ${voucher.mealPlan}\nPayment Status: Paid by ${branding.companyName || 'Agency'}\n\n(The voucher PDF has been downloaded as "${fileName}" - please attach it to this email).\n\nBest Regards,\n${company}${footerContact ? `\n${footerContact}` : ''}`
     );
     const to = encodeURIComponent(customerEmail || '');
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
@@ -269,24 +275,30 @@ export const SendCustomerVoucherPdfModal: React.FC<SendCustomerVoucherPdfModalPr
             {/* Top Graphic Header Banner */}
             <div className="border-b-4 border-teal-700 pb-4 flex flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-16 h-16 rounded-xl bg-slate-900 border-2 border-teal-500 p-1 flex items-center justify-center shrink-0">
-                  <div className="text-center text-white">
-                    <Building2 className="w-7 h-7 mx-auto text-teal-400" />
-                    <span className="text-[7px] font-black tracking-widest text-teal-300 block uppercase">KINGSLAND</span>
+                {branding.logoUrl ? (
+                  <img src={branding.logoUrl} alt={branding.companyName || 'Company Logo'} className="h-16 max-w-[160px] object-contain rounded-xl border border-teal-500 p-1 bg-white shrink-0" />
+                ) : (
+                  <div className="w-16 h-16 rounded-xl bg-slate-900 border-2 border-teal-500 p-1 flex items-center justify-center shrink-0">
+                    <div className="text-center text-white">
+                      <Building2 className="w-7 h-7 mx-auto text-teal-400" />
+                      <span className="text-[7px] font-black tracking-widest text-teal-300 block uppercase truncate max-w-[52px]">
+                        {(branding.companyName || 'TRAVEL').split(' ')[0]}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                )}
                 <div>
-                  <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">KINGSLAND <span className="text-teal-700">HOLIDAYS</span></h1>
-                  <p className="text-[10px] text-teal-800 italic font-semibold">Desire to travel</p>
+                  <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">{branding.companyName || 'Travel Agency'}</h1>
+                  {branding.tagline && <p className="text-[10px] text-teal-800 italic font-semibold">{branding.tagline}</p>}
                 </div>
               </div>
 
               <div className="text-right text-[11px] font-bold text-slate-800 space-y-0.5">
-                <div className="text-sm font-black text-slate-900">KINGSLAND HOLIDAYS</div>
-                <div className="text-teal-700">www.kingslandholidays.com</div>
-                <div>official.kingslandholidays@gmail.com</div>
-                <div className="font-mono">7014939068, 9772595049, 7015528341</div>
-                <div className="text-[10px] text-slate-600 font-normal">25, Jain Colony, Jhotwara, Jaipur, Rajasthan, India - 302012</div>
+                {branding.companyName && <div className="text-sm font-black text-slate-900 uppercase">{branding.companyName}</div>}
+                {branding.website && <div className="text-teal-700">{branding.website}</div>}
+                {branding.email && <div>{branding.email}</div>}
+                {branding.phone && <div className="font-mono">{branding.phone}</div>}
+                {branding.address && <div className="text-[10px] text-slate-600 font-normal">{branding.address}</div>}
               </div>
             </div>
 

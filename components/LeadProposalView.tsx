@@ -766,10 +766,10 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
       flightDetails: effectiveFlightDetails,
       cabDetails: effectiveCabDetails,
       advisor: {
-        name: agentName || 'Mohit Ahlawat',
+        name: agentName || agencySettings?.company_name || 'Trip Advisor',
         role: 'Senior Trip Advisor',
-        phones: '+91 6376983416 · +91 7014939068',
-        email: 'official.kingslandholidays@gmail.com'
+        phones: agencySettings?.phone || '',
+        email: agencySettings?.email || ''
       },
       stats: [
         ['12,000+', 'Trips delivered'],
@@ -2065,9 +2065,11 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                        <div>
                          <span className="text-slate-300">Trip Advisor:</span> <strong>{agentName}</strong> · Senior Trip Advisor
                        </div>
-                       <div>
-                         <span className="text-slate-300">Contact:</span> +91 6376983416, +91 7014939068 · official.kingslandholidays@gmail.com
-                       </div>
+                       {(agencySettings?.phone || agencySettings?.email) && (
+                         <div>
+                           <span className="text-slate-300">Contact:</span> {[agencySettings?.phone, agencySettings?.email].filter(Boolean).join(' · ')}
+                         </div>
+                       )}
                      </div>
 
                    </div>

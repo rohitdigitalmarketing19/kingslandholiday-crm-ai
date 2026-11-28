@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { X, Printer, Download, CheckCircle, Hotel, Sparkles, FileText, Send, Building2, User, Calendar, ShieldCheck } from 'lucide-react';
 import { Customer, HotelVoucher } from '../types';
 import { exportElementToPdf } from '../utils/pdfExport';
+import { useAgencyBranding } from '../utils/agencyBranding';
 
 interface CreateVoucherModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export const CreateVoucherModal: React.FC<CreateVoucherModalProps> = ({
   initialVoucher,
   onSaveVoucher,
 }) => {
+  const branding = useAgencyBranding();
   if (!isOpen) return null;
 
   const defaultCust = customers.find((c) => c.bookingId === initialVoucher?.bookingId) || customers[0];
@@ -345,25 +347,31 @@ export const CreateVoucherModal: React.FC<CreateVoucherModalProps> = ({
                 
                 {/* Logo Section */}
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-slate-900 border-2 border-teal-500 p-1 flex items-center justify-center shrink-0 shadow-sm">
-                    <div className="text-center text-white">
-                      <Building2 className="w-7 h-7 mx-auto text-teal-400" />
-                      <span className="text-[7px] font-black tracking-widest text-teal-300 block uppercase">KINGSLAND</span>
+                  {branding.logoUrl ? (
+                    <img src={branding.logoUrl} alt={branding.companyName || 'Company Logo'} className="h-16 max-w-[160px] object-contain rounded-xl border border-teal-500 p-1 bg-white shrink-0 shadow-sm" />
+                  ) : (
+                    <div className="w-16 h-16 rounded-xl bg-slate-900 border-2 border-teal-500 p-1 flex items-center justify-center shrink-0 shadow-sm">
+                      <div className="text-center text-white">
+                        <Building2 className="w-7 h-7 mx-auto text-teal-400" />
+                        <span className="text-[7px] font-black tracking-widest text-teal-300 block uppercase truncate max-w-[52px]">
+                          {(branding.companyName || 'TRAVEL').split(' ')[0]}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <div>
-                    <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">KINGSLAND <span className="text-teal-700">HOLIDAYS</span></h1>
-                    <p className="text-[10px] text-teal-800 italic font-semibold">Desire to travel</p>
+                    <h1 className="text-2xl font-black tracking-tight text-slate-900 uppercase">{branding.companyName || 'Travel Agency'}</h1>
+                    {branding.tagline && <p className="text-[10px] text-teal-800 italic font-semibold">{branding.tagline}</p>}
                   </div>
                 </div>
 
-                {/* Company Contact Details (Fixed Header) */}
+                {/* Company Contact Details (From Settings) */}
                 <div className="text-right text-[11px] font-bold text-slate-800 space-y-0.5">
-                  <div className="text-sm font-black text-slate-900">KINGSLAND HOLIDAYS</div>
-                  <div className="text-teal-700">www.kingslandholidays.com</div>
-                  <div>official.kingslandholidays@gmail.com</div>
-                  <div className="font-mono">7014939068, 9772595049, 7015528341</div>
-                  <div className="text-[10px] text-slate-600 font-normal">25, Jain Colony, Jhotwara, Jaipur, Rajasthan, India - 302012</div>
+                  {branding.companyName && <div className="text-sm font-black text-slate-900 uppercase">{branding.companyName}</div>}
+                  {branding.website && <div className="text-teal-700">{branding.website}</div>}
+                  {branding.email && <div>{branding.email}</div>}
+                  {branding.phone && <div className="font-mono">{branding.phone}</div>}
+                  {branding.address && <div className="text-[10px] text-slate-600 font-normal">{branding.address}</div>}
                 </div>
 
               </div>

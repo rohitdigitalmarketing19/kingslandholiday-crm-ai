@@ -111,16 +111,16 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
   const savingSettings = useRef(false);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
 
-  // Company Legal & Registered Information State
+  // Company Legal & Registered Information State (sourced from Settings, no fake hardcoded defaults)
   const [companyLogo, setCompanyLogo] = useState<string>(savedSettings?.companyLogo || '');
-  const [companyName, setCompanyName] = useState<string>(savedSettings?.companyName || 'Kingsland Holidays');
-  const [companyGstin, setCompanyGstin] = useState<string>(savedSettings?.companyGstin || '08AABCK1234F1Z9');
-  const [companyPan, setCompanyPan] = useState<string>(savedSettings?.companyPan || 'AABCK1234F');
-  const [companyAddress, setCompanyAddress] = useState<string>(savedSettings?.companyAddress || '402, Kingsland Business Center, M.I. Road');
-  const [companyCity, setCompanyCity] = useState<string>(savedSettings?.companyCity || 'Jaipur, Rajasthan, India - 302001');
-  const [companyPhone, setCompanyPhone] = useState<string>(savedSettings?.companyPhone || '+91 6376983416, +91 7014939068');
-  const [companyEmail, setCompanyEmail] = useState<string>(savedSettings?.companyEmail || 'official.kingslandholidays@gmail.com');
-  const [companyWebsite, setCompanyWebsite] = useState<string>(savedSettings?.companyWebsite || 'www.kingslandholidays.com');
+  const [companyName, setCompanyName] = useState<string>(savedSettings?.companyName || '');
+  const [companyGstin, setCompanyGstin] = useState<string>(savedSettings?.companyGstin || '');
+  const [companyPan, setCompanyPan] = useState<string>(savedSettings?.companyPan || '');
+  const [companyAddress, setCompanyAddress] = useState<string>(savedSettings?.companyAddress || '');
+  const [companyCity, setCompanyCity] = useState<string>(savedSettings?.companyCity || '');
+  const [companyPhone, setCompanyPhone] = useState<string>(savedSettings?.companyPhone || '');
+  const [companyEmail, setCompanyEmail] = useState<string>(savedSettings?.companyEmail || '');
+  const [companyWebsite, setCompanyWebsite] = useState<string>(savedSettings?.companyWebsite || '');
 
   // Terms & Conditions Paragraph State for each of the 3 invoices
   const [taxTermsText, setTaxTermsText] = useState<string>(
@@ -147,28 +147,45 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
       : `1. Instalment Schedule: All instalments must be paid on or before the due date. Delay beyond 3 days without notice is considered a default.\n2. Cancellation Policy: 30+ days: 10%. 15–29 days: 25%. 7–14 days: 50%. Under 7 days: 100% non-refundable.\n3. Refund Policy: Approved refunds within 7–10 working days to original payment method.\n4. Payment Modes: UPI, NEFT/RTGS, bank transfer, credit/debit card. Cheques clear 5 days prior.\n5. Price Validity: Locked at booking; post-booking surcharges borne by traveller.\n6. Amendments: Subject to availability; ₹ 500–2,000 amendment fee per traveller.\n7. Force Majeure: Kingsland Holidays is not liable for delays due to disasters, strikes, or restrictions.\n8. Governing Law: Indian law; disputes under Jaipur, Rajasthan jurisdiction.`
   );
 
+  const applyAgencyFallback = (agency: any) => {
+    if (!agency) return;
+    setCompanyLogo(agency.logo_url || '');
+    setCompanyName(agency.company_name || '');
+    setCompanyGstin(agency.gst_number || '');
+    setCompanyAddress(agency.address || '');
+    setCompanyCity('');
+    setCompanyPhone(agency.phone || '');
+    setCompanyEmail(agency.email || '');
+    setCompanyWebsite(agency.website || '');
+  };
+
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/api/settings/invoices', { signal: controller.signal })
-      .then(response => {
-        if (!response.ok) throw new Error('Invoice settings could not be loaded.');
-        return response.json();
-      })
-      .then(settings => {
+    Promise.all([
+      fetch('/api/settings/invoices', { signal: controller.signal }).then(r => {
+        if (!r.ok) throw new Error('Invoice settings could not be loaded.');
+        return r.json();
+      }),
+      fetch('/api/settings', { signal: controller.signal })
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ])
+      .then(([settings, agency]) => {
         if (controller.signal.aborted) return;
         if (!settings) {
+          applyAgencyFallback(agency);
           setSettingsStatus('unpublished');
           return;
         }
-        setCompanyLogo(settings.companyLogo);
-        setCompanyName(settings.companyName);
-        setCompanyGstin(settings.companyGstin);
-        setCompanyPan(settings.companyPan);
-        setCompanyAddress(settings.companyAddress);
-        setCompanyCity(settings.companyCity);
-        setCompanyPhone(settings.companyPhone);
-        setCompanyEmail(settings.companyEmail);
-        setCompanyWebsite(settings.companyWebsite);
+        setCompanyLogo(settings.companyLogo || agency?.logo_url || '');
+        setCompanyName(settings.companyName || agency?.company_name || '');
+        setCompanyGstin(settings.companyGstin || agency?.gst_number || '');
+        setCompanyPan(settings.companyPan || '');
+        setCompanyAddress(settings.companyAddress || agency?.address || '');
+        setCompanyCity(settings.companyCity || '');
+        setCompanyPhone(settings.companyPhone || agency?.phone || '');
+        setCompanyEmail(settings.companyEmail || agency?.email || '');
+        setCompanyWebsite(settings.companyWebsite || agency?.website || '');
         setTaxTermsText(settings.taxTermsText);
         setPkgDescTermsText(settings.pkgDescTermsText);
         setPkgCustomerTermsText(settings.pkgCustomerTermsText);
@@ -179,6 +196,18 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
       });
     return () => controller.abort();
   }, [settingsLoadAttempt]);
+
+  const handleSyncFromMainSettings = async () => {
+    try {
+      const res = await fetch('/api/settings');
+      if (!res.ok) throw new Error('Could not load main Agency Settings');
+      const agency = await res.json();
+      applyAgencyFallback(agency);
+      alert('✅ Synced company details from Main Settings! Click "Save Company Details & Terms" to persist.');
+    } catch (err) {
+      alert((err as Error).message || 'Failed to sync from Main Settings');
+    }
+  };
 
   const handleSaveSettings = async () => {
     if (savingSettings.current || settingsStatus === 'loading' || settingsStatus === 'error') return;
@@ -801,9 +830,13 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
           <div className="flex items-center gap-2.5 flex-1 min-w-0">
             <Building2 className="w-5 h-5 text-brand-ink shrink-0" />
             <div className="truncate">
-              <span className="font-semibold text-content">{companyName}</span>
+              <span className="font-semibold text-content">{companyName || 'Company Not Configured'}</span>
               <span className="text-secondary ml-2">
-                GSTIN: <strong className="font-mono text-content">{companyGstin}</strong> • PAN: <strong className="font-mono text-content">{companyPan}</strong> • {companyAddress}, {companyCity}
+                {[
+                  companyGstin ? `GSTIN: ${companyGstin}` : '',
+                  companyPan ? `PAN: ${companyPan}` : '',
+                  [companyAddress, companyCity].filter(Boolean).join(', '),
+                ].filter(Boolean).join(' • ')}
               </span>
             </div>
           </div>
@@ -834,13 +867,23 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
               <p className="text-sm text-secondary mt-0.5">Configure your company name, GST, PAN, address, contact info and customize multi-line paragraph Terms & Conditions across all 3 invoice templates.</p>
             </div>
 
-            <button
-              onClick={handleSaveSettings} disabled={isSavingSettings}
-              className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-all shrink-0"
-            >
-              <Save className="w-4 h-4" />
-              <span>{isSavingSettings ? 'Saving…' : 'Save Company Details & Terms'}</span>
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleSyncFromMainSettings}
+                className="px-4 py-2.5 rounded-xl bg-surface hover:bg-subtle border border-line text-content font-semibold text-sm flex items-center gap-2 transition-all"
+              >
+                <RefreshCw className="w-4 h-4" />
+                <span>Sync from Main Settings</span>
+              </button>
+              <button
+                onClick={handleSaveSettings} disabled={isSavingSettings}
+                className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-all"
+              >
+                <Save className="w-4 h-4" />
+                <span>{isSavingSettings ? 'Saving…' : 'Save Company Details & Terms'}</span>
+              </button>
+            </div>
           </div>
 
           {/* Section A: Full Company Legal & Contact Details */}
@@ -1168,6 +1211,16 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-bold text-secondary uppercase">Customer Address</label>
+                <input
+                  type="text"
+                  value={customerAddress}
+                  onChange={(e) => setCustomerAddress(e.target.value)}
+                  className="w-full mt-1 px-3 py-1.5 rounded-lg border border-line text-content bg-surface"
+                />
+              </div>
+
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-xs font-bold text-secondary uppercase">Customer GSTIN</label>
@@ -1257,6 +1310,16 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                   value={tripName}
                   onChange={(e) => setTripName(e.target.value)}
                   className="w-full mt-1 px-3 py-1.5 rounded-lg border border-line font-bold text-content bg-surface"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-secondary uppercase">Total Travelers</label>
+                <input
+                  type="text"
+                  value={totalTravelersStr}
+                  onChange={(e) => setTotalTravelersStr(e.target.value)}
+                  className="w-full mt-1 px-3 py-1.5 rounded-lg border border-line font-semibold text-content bg-surface"
                 />
               </div>
             </div>
@@ -1516,13 +1579,24 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
           {activeType === 'package_customer' && (
             <div className="pt-4 border-t border-line space-y-3">
               <h4 className="font-bold text-sm uppercase tracking-wider text-content">Customer Package Specifics & Installment Schedule</h4>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
                 <div>
                   <label className="block text-xs font-bold text-secondary uppercase">Deposit Status Badge</label>
                   <input
                     type="text"
                     value={pkgDepositStatus}
                     onChange={(e) => setPkgDepositStatus(e.target.value)}
+                    placeholder="Leave empty to hide"
+                    className="w-full mt-0.5 px-2.5 py-1 rounded border border-line font-bold bg-surface"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-secondary uppercase">Destination Tag</label>
+                  <input
+                    type="text"
+                    value={destinationBadge}
+                    onChange={(e) => setDestinationBadge(e.target.value)}
+                    placeholder="Leave empty to hide"
                     className="w-full mt-0.5 px-2.5 py-1 rounded border border-line font-bold bg-surface"
                   />
                 </div>
@@ -1532,6 +1606,7 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     type="text"
                     value={hotelBadge}
                     onChange={(e) => setHotelBadge(e.target.value)}
+                    placeholder="Leave empty to hide"
                     className="w-full mt-0.5 px-2.5 py-1 rounded border border-line font-bold bg-surface"
                   />
                 </div>
@@ -1541,6 +1616,7 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     type="text"
                     value={mealBadge}
                     onChange={(e) => setMealBadge(e.target.value)}
+                    placeholder="Leave empty to hide"
                     className="w-full mt-0.5 px-2.5 py-1 rounded border border-line font-bold bg-surface"
                   />
                 </div>
@@ -1662,21 +1738,33 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                         <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">TRAVEL & HOLIDAYS</p>
                       </div>
                     )}
-                    <p className="text-[11px] text-slate-600 font-medium max-w-sm">
-                      {companyAddress}, {companyCity}
-                    </p>
+                    {(companyAddress || companyCity) && (
+                      <p className="text-[11px] text-slate-600 font-medium max-w-sm">
+                        {[companyAddress, companyCity].filter(Boolean).join(', ')}
+                      </p>
+                    )}
                   </div>
                   <div className="text-right space-y-1">
                     <h2 className="text-xl font-bold text-slate-900 font-serif">{companyName}</h2>
-                    <p className="text-xs text-slate-700">
-                      <strong>GSTIN:</strong> <span className="font-mono font-bold text-slate-900">{companyGstin}</span>
-                    </p>
-                    <p className="text-xs text-slate-700">
-                      <strong>PAN:</strong> <span className="font-mono font-bold text-slate-900">{companyPan}</span>
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      Phone: {companyPhone} • Email: {companyEmail}
-                    </p>
+                    {companyGstin && (
+                      <p className="text-xs text-slate-700">
+                        <strong>GSTIN:</strong> <span className="font-mono font-bold text-slate-900">{companyGstin}</span>
+                      </p>
+                    )}
+                    {companyPan && (
+                      <p className="text-xs text-slate-700">
+                        <strong>PAN:</strong> <span className="font-mono font-bold text-slate-900">{companyPan}</span>
+                      </p>
+                    )}
+                    {(companyPhone || companyEmail || companyWebsite) && (
+                      <p className="text-[11px] text-slate-500">
+                        {[
+                          companyPhone ? `Phone: ${companyPhone}` : '',
+                          companyEmail ? `Email: ${companyEmail}` : '',
+                          companyWebsite ? `Web: ${companyWebsite}` : '',
+                        ].filter(Boolean).join(' • ')}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -1872,21 +1960,33 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                         <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">TRAVEL & HOLIDAYS</p>
                       </div>
                     )}
-                    <p className="text-[11px] text-slate-600 font-medium max-w-sm">
-                      {companyAddress}, {companyCity}
-                    </p>
+                    {(companyAddress || companyCity) && (
+                      <p className="text-[11px] text-slate-600 font-medium max-w-sm">
+                        {[companyAddress, companyCity].filter(Boolean).join(', ')}
+                      </p>
+                    )}
                   </div>
                   <div className="text-right space-y-1">
                     <h2 className="text-xl font-bold text-slate-900 font-serif">{companyName}</h2>
-                    <p className="text-xs text-slate-700">
-                      <strong>GSTIN:</strong> <span className="font-mono font-bold text-slate-900">{companyGstin}</span>
-                    </p>
-                    <p className="text-xs text-slate-700">
-                      <strong>PAN:</strong> <span className="font-mono font-bold text-slate-900">{companyPan}</span>
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      Phone: {companyPhone} • Email: {companyEmail}
-                    </p>
+                    {companyGstin && (
+                      <p className="text-xs text-slate-700">
+                        <strong>GSTIN:</strong> <span className="font-mono font-bold text-slate-900">{companyGstin}</span>
+                      </p>
+                    )}
+                    {companyPan && (
+                      <p className="text-xs text-slate-700">
+                        <strong>PAN:</strong> <span className="font-mono font-bold text-slate-900">{companyPan}</span>
+                      </p>
+                    )}
+                    {(companyPhone || companyEmail || companyWebsite) && (
+                      <p className="text-[11px] text-slate-500">
+                        {[
+                          companyPhone ? `Phone: ${companyPhone}` : '',
+                          companyEmail ? `Email: ${companyEmail}` : '',
+                          companyWebsite ? `Web: ${companyWebsite}` : '',
+                        ].filter(Boolean).join(' • ')}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -2030,26 +2130,39 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     )}
                     <div className="space-y-0.5">
                       <h1 className="text-2xl font-black text-slate-900 font-serif tracking-tight">{companyName}</h1>
-                      <p className="text-[10px] uppercase tracking-widest text-[#B85B28] font-bold">
-                        GSTIN: <span className="font-mono">{companyGstin}</span> • PAN: <span className="font-mono">{companyPan}</span>
-                      </p>
-                      <p className="text-[11px] text-slate-600 font-medium">
-                        {companyAddress}, {companyCity}
-                      </p>
-                      <p className="text-[10px] text-slate-500 font-medium">
-                        Phone: {companyPhone} • Email: {companyEmail} • Web: {companyWebsite}
-                      </p>
+                      {(companyGstin || companyPan) && (
+                        <p className="text-[10px] uppercase tracking-widest text-[#B85B28] font-bold">
+                          {[
+                            companyGstin ? `GSTIN: ${companyGstin}` : '',
+                            companyPan ? `PAN: ${companyPan}` : '',
+                          ].filter(Boolean).join(' • ')}
+                        </p>
+                      )}
+                      {(companyAddress || companyCity) && (
+                        <p className="text-[11px] text-slate-600 font-medium">
+                          {[companyAddress, companyCity].filter(Boolean).join(', ')}
+                        </p>
+                      )}
+                      {(companyPhone || companyEmail || companyWebsite) && (
+                        <p className="text-[10px] text-slate-500 font-medium">
+                          {[
+                            companyPhone ? `Phone: ${companyPhone}` : '',
+                            companyEmail ? `Email: ${companyEmail}` : '',
+                            companyWebsite ? `Web: ${companyWebsite}` : '',
+                          ].filter(Boolean).join(' • ')}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   {/* Right Payment Confirmation Slip Title & Status */}
-                  <div className="text-left sm:text-right space-y-1.5">
+                  <div className="text-left sm:text-right space-y-1.5 min-w-[260px]">
                     {isEditMode ? (
                       <input
                         type="text"
                         value={pkgCustomerTitle}
                         onChange={(e) => setPkgCustomerTitle(e.target.value)}
-                        className="text-2xl sm:text-3xl font-black font-serif italic text-slate-900 text-left sm:text-right bg-indigo-50 border border-indigo-200 rounded px-2 outline-none w-full"
+                        className="text-lg font-black font-serif text-slate-900 text-left sm:text-right bg-indigo-50 border border-indigo-200 rounded px-2.5 py-1 outline-none w-full"
                         placeholder="Payment Confirmation Slip Title"
                       />
                     ) : (
@@ -2058,12 +2171,14 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     <p className="font-mono text-sm font-extrabold text-[#B85B28]">
                       TRIP ID: #{tripId || invoiceNo} {invoiceNo ? `· RECEIPT NO: #${invoiceNo}` : ''}
                     </p>
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-xs">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
-                        {pkgDepositStatus}
-                      </span>
-                    </div>
+                    {pkgDepositStatus.trim() && (
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-xs">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                          {pkgDepositStatus}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                 </div>
@@ -2118,18 +2233,26 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     </h3>
                     <div className="space-y-2">
                       <h4 className="text-base font-black text-slate-900 font-serif">{tripName}</h4>
-                      <div className="flex items-center gap-1.5 text-xs text-[#B85B28] font-extrabold">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>{destinationBadge || 'Rajasthan'}</span>
-                      </div>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E0D3BB] font-bold text-[11px] text-slate-800 flex items-center gap-1">
-                          🏨 {hotelBadge || 'Deluxe Hotel Accommodation'}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E0D3BB] font-bold text-[11px] text-slate-800 flex items-center gap-1">
-                          🍽️ {mealBadge || 'Breakfast & Dinner Included (MAP)'}
-                        </span>
-                      </div>
+                      {destinationBadge.trim() && (
+                        <div className="flex items-center gap-1.5 text-xs text-[#B85B28] font-extrabold">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{destinationBadge}</span>
+                        </div>
+                      )}
+                      {(hotelBadge.trim() || mealBadge.trim()) && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {hotelBadge.trim() && (
+                            <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E0D3BB] font-bold text-[11px] text-slate-800 flex items-center gap-1">
+                              🏨 {hotelBadge}
+                            </span>
+                          )}
+                          {mealBadge.trim() && (
+                            <span className="px-2.5 py-1 rounded-lg bg-white border border-[#E0D3BB] font-bold text-[11px] text-slate-800 flex items-center gap-1">
+                              🍽️ {mealBadge}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -2324,7 +2447,7 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
                     <AlertCircle className="w-4 h-4 text-rose-600" /> IMPORTANT RESERVATION NOTICE
                   </h4>
                   <p className="leading-relaxed font-medium">
-                    This Payment Confirmation Slip officially confirms the receipt of advance token / milestone funds for Trip ID <strong>#{tripId || invoiceNo}</strong> (Receipt Ref: <strong>#{invoiceNo}</strong>). Kindly ensure subsequent milestone installments are cleared prior to the due dates to ensure uninterrupted vehicle allocation and luxury stay confirmations. For payment verification or amendments, contact Kingsland 24x7 desk at <strong>{companyPhone}</strong>.
+                    This Payment Confirmation Slip officially confirms the receipt of advance token / milestone funds for Trip ID <strong>#{tripId || invoiceNo}</strong> (Receipt Ref: <strong>#{invoiceNo}</strong>). Kindly ensure subsequent milestone installments are cleared prior to the due dates to ensure uninterrupted vehicle allocation and luxury stay confirmations.{companyPhone ? <> For payment verification or amendments, contact {companyName || 'our'} 24x7 desk at <strong>{companyPhone}</strong>.</> : null}
                   </p>
                 </div>
 
