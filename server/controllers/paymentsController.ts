@@ -4,6 +4,7 @@ import { recordReceipt, moneyPaise, collectedPaise } from '../services/receipts'
 import { randomBytes } from 'crypto';
 import { v4 as uuidv4 } from 'uuid';
 import { saveDb, getDb, withDbPersistenceBatch, runQuery, queryAll, queryOne } from '../db/connection';
+import { encryptSecret } from '../services/secretBox';
 export async function createPaymentLink(data: {
     leadId?: string;
     packageName: string;
@@ -259,6 +260,10 @@ export async function getPaymentSettings() {
 export async function savePaymentSettings(data: any) {
     const existing = await queryOne(`SELECT * FROM payment_settings LIMIT 1`);
     const cardFee = data.card_fee_percentage !== undefined ? Number(data.card_fee_percentage) : 2.5;
+    if (!Number.isFinite(cardFee) || cardFee < 0 || cardFee > 10)
+        throw Object.assign(new Error('Card fee must be between 0 and 10 percent.'), { status: 400 });
+    // Razorpay secret is encrypted at rest. Unchanged secrets keep their stored (encrypted) value.
+    const secretToStore = data.key_secret ? encryptSecret(String(data.key_secret).trim()) : (existing?.key_secret || '');
     try {
         await runQuery(`ALTER TABLE payment_settings ADD COLUMN card_fee_percentage REAL DEFAULT 2.5`);
     }
@@ -266,7 +271,7 @@ export async function savePaymentSettings(data: any) {
     if (existing) {
         await runQuery(`UPDATE payment_settings SET key_id = ?, key_secret = ?, upi_id = ?, upi_payee = ?, bank_name = ?, bank_acc_num = ?, bank_ifsc = ?, bank_branch = ?, bank_acc_name = ?, support_phone = ?, card_fee_percentage = ? WHERE id = ?`, [
             data.key_id || '',
-            data.key_secret || existing?.key_secret || '',
+            secretToStore,
             data.upi_id || '',
             data.upi_payee || '',
             data.bank_name || '',
@@ -282,7 +287,7 @@ export async function savePaymentSettings(data: any) {
     else {
         await runQuery(`INSERT INTO payment_settings (key_id, key_secret, upi_id, upi_payee, bank_name, bank_acc_num, bank_ifsc, bank_branch, bank_acc_name, support_phone, card_fee_percentage) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
             data.key_id || '',
-            data.key_secret || existing?.key_secret || '',
+            secretToStore,
             data.upi_id || '',
             data.upi_payee || '',
             data.bank_name || '',

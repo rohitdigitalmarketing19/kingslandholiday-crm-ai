@@ -1,4 +1,4 @@
-import {photoMatchesSearch} from '../utils/photoLibrary';
+﻿import {photoMatchesSearch} from '../utils/photoLibrary';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, Upload, Image as ImageIcon, Check, X, Trash2, MapPin, Plus } from 'lucide-react';
 import {
@@ -200,7 +200,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
               <ImageIcon className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-content dark:text-zinc-100 flex items-center gap-2">
+              <h3 className="text-base font-semibold text-content flex items-center gap-2">
                 <span>{isPickMode ? `Select Photo for Day ${targetDay || 1}` : 'Destination & City Photo Library'}</span>
                 <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-soft text-brand-ink ">
                   {isPickMode ? 'Click to Attach' : 'Saved Photos & Upload'}
@@ -217,7 +217,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-muted hover:text-content dark:hover:text-zinc-200 bg-surface border border-line cursor-pointer transition-colors"
+            className="p-2 rounded-xl text-muted hover:text-content bg-surface border border-line cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -237,7 +237,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
                   className={`px-3 py-1.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                     selectedTarget === 'cover'
                       ? 'bg-brand text-white shadow-xs'
-                      : 'bg-subtle text-content dark:text-zinc-300 hover:bg-hover '
+                      : 'bg-subtle text-content hover:bg-hover '
                   }`}
                 >
                   Cover Hero
@@ -252,7 +252,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
                       className={`px-3 py-1.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                         selectedTarget === dayNum
                           ? 'bg-brand text-white shadow-xs'
-                          : 'bg-subtle text-content dark:text-zinc-300 hover:bg-hover '
+                          : 'bg-subtle text-content hover:bg-hover '
                       }`}
                     >
                       Day {dayNum}
@@ -370,7 +370,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
                     onChange={(e) => {setNewImageUrl(e.target.value);setNewFilename('');}}
                     className="flex-1 px-3 py-2 rounded-xl bg-surface border border-line text-sm font-medium focus:ring-2 focus:ring-brand-line outline-none truncate"
                   />
-                  <label className="px-3.5 py-2 rounded-xl bg-hover hover:bg-hover text-content dark:text-zinc-200 text-sm font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                  <label className="px-3.5 py-2 rounded-xl bg-hover hover:bg-hover text-content text-sm font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Browse</span>
                     <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
@@ -393,7 +393,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowUploadForm(false)}
-                  className="px-4 py-2 rounded-xl bg-subtle text-content dark:text-zinc-300 text-sm font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-subtle text-content text-sm font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -416,7 +416,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
                     className="w-16 h-12 object-cover rounded-lg border border-line shrink-0"
                   />
                   <div className="min-w-0">
-                    <span className="text-sm font-bold text-content dark:text-zinc-200 truncate block">
+                    <span className="text-sm font-bold text-content truncate block">
                       {newTitle || 'Ready to save'}
                     </span>
                     <span className="text-xs text-muted truncate block">
@@ -445,7 +445,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
-                aria-label="Search itinerary photos" placeholder="Search filename, title, city or tags…"
+                aria-label="Search itinerary photos" placeholder="Search filename, title, city or tagsâ€¦"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface border border-line text-sm font-medium focus:ring-2 focus:ring-brand-line outline-none"
@@ -503,7 +503,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
           ) : displayedPhotos.length === 0 ? (
             <div className="py-16 text-center text-muted space-y-3">
               <MapPin className="w-10 h-10 mx-auto text-slate-300 stroke-[1.5]" />
-              <p className="text-sm font-bold text-content dark:text-zinc-300">
+              <p className="text-sm font-bold text-content">
                 No photos found matching "{searchQuery}"
               </p>
               <p className="text-sm text-secondary max-w-sm mx-auto">

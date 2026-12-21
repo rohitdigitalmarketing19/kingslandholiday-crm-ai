@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Link as LinkIcon,
   Copy,
@@ -142,7 +142,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
     if (!data?.link) return;
     const url = getFullPublicUrl(data.link.token);
     const guestName = data.lead.name || leadName || 'Valued Guest';
-    const message = `Hello ${guestName}! 🙏 Warm greetings from Kingsland Holidays.\n\nTo ensure smooth hotel check-ins, vehicle permits, and voucher issuance for your upcoming trip to *${data.lead.destination}* (Ref #${data.lead.trip_id || leadTripId}), please submit your traveller details securely using this official link:\n\n🔗 ${url}\n\nTakes less than 2 minutes. Feel free to reply if you need any assistance!`;
+    const message = `Hello ${guestName}! ðŸ™ Warm greetings from Kingsland Holidays.\n\nTo ensure smooth hotel check-ins, vehicle permits, and voucher issuance for your upcoming trip to *${data.lead.destination}* (Ref #${data.lead.trip_id || leadTripId}), please submit your traveller details securely using this official link:\n\nðŸ”— ${url}\n\nTakes less than 2 minutes. Feel free to reply if you need any assistance!`;
 
     const rawPhone = leadPhone || data.lead.phone || '';
     const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
@@ -249,7 +249,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <LinkIcon size={16} className="text-brand-ink " />
-              <h3 className="text-base font-semibold text-content dark:text-zinc-100 tracking-tight">
+              <h3 className="text-base font-semibold text-content tracking-tight">
                 Client Details Shareable Link
               </h3>
               {link && (
@@ -269,7 +269,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                     : isExpired
                     ? 'Expired'
                     : link.submitted_at
-                    ? 'Submitted by Client ✓'
+                    ? 'Submitted by Client âœ“'
                     : 'Awaiting Client Submission'}
                 </span>
               )}
@@ -297,7 +297,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                   type="button"
                   onClick={handleGenerateLink}
                   disabled={actionLoading}
-                  className="px-3 py-2 bg-subtle hover:bg-hover text-content dark:text-zinc-200 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-2 bg-subtle hover:bg-hover text-content rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   title="Generate a fresh link and invalidate the old one"
                 >
                   <RefreshCw size={13} className={actionLoading ? 'animate-spin' : ''} />
@@ -386,7 +386,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                         await toggleClientDetailsLink(leadId, link.is_active, val || null);
                       } catch (_e) {}
                     }}
-                    className="bg-surface border border-line rounded-lg px-2.5 py-1 text-sm font-bold text-content dark:text-zinc-200 outline-none"
+                    className="bg-surface border border-line rounded-lg px-2.5 py-1 text-sm font-bold text-content outline-none"
                   />
                 </div>
               </div>
@@ -416,7 +416,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <Users size={16} className="text-brand-ink " />
-              <h3 className="text-base font-semibold text-content dark:text-zinc-100 tracking-tight">
+              <h3 className="text-base font-semibold text-content tracking-tight">
                 Traveller Roster ({travellers.length})
               </h3>
               <span className="text-sm text-muted">
@@ -432,7 +432,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
             <button
               type="button"
               onClick={handleStartEdit}
-              className="px-3.5 py-1.5 bg-subtle hover:bg-hover text-content dark:text-zinc-200 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="px-3.5 py-1.5 bg-subtle hover:bg-hover text-content rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
             >
               <Edit2 size={13} />
               <span>{travellers.length > 0 ? 'Edit Travellers' : 'Add Travellers Manually'}</span>
@@ -470,10 +470,10 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                           {trv.type === 'child' ? 'Child' : 'Adult'}
                         </span>
                       </td>
-                      <td className="py-3 px-3 font-bold text-content dark:text-zinc-100">
+                      <td className="py-3 px-3 font-bold text-content">
                         {trv.name}
                       </td>
-                      <td className="py-3 px-3 font-mono text-content dark:text-zinc-300">
+                      <td className="py-3 px-3 font-mono text-content">
                         {trv.mobile ? `+91 ${trv.mobile}` : <span className="text-muted italic">None</span>}
                       </td>
                       <td className="py-3 px-3 text-secondary ">
@@ -498,7 +498,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
               <div className="w-10 h-10 bg-subtle text-muted mx-auto rounded-xl flex items-center justify-center mb-2">
                 <Users size={20} />
               </div>
-              <p className="text-sm font-bold text-content dark:text-zinc-300">
+              <p className="text-sm font-bold text-content">
                 No travellers submitted yet
               </p>
               <p className="text-xs text-muted max-w-sm mx-auto mt-0.5 mb-3">
@@ -517,7 +517,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
           /* Inline Traveller Editor (Admin) */
           <div className="space-y-4 bg-canvas p-5 rounded-xl border border-line animate-in fade-in">
             <div className="flex items-center justify-between pb-2 border-b border-line ">
-              <span className="text-sm font-semibold uppercase tracking-wider text-content dark:text-zinc-100">
+              <span className="text-sm font-semibold uppercase tracking-wider text-content">
                 Edit Travellers Roster
               </span>
               <button
@@ -549,7 +549,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                         updated[idx].type = val;
                         setEditList(updated);
                       }}
-                      className="w-full bg-canvas border border-line rounded-lg px-2 py-1.5 text-sm font-bold text-content dark:text-zinc-100 outline-none"
+                      className="w-full bg-canvas border border-line rounded-lg px-2 py-1.5 text-sm font-bold text-content outline-none"
                     >
                       <option value="adult">Adult</option>
                       <option value="child">Child</option>
@@ -566,7 +566,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                         updated[idx].name = e.target.value;
                         setEditList(updated);
                       }}
-                      className="w-full bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm font-bold text-content dark:text-zinc-100 outline-none"
+                      className="w-full bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm font-bold text-content outline-none"
                       required
                     />
                   </div>
@@ -587,7 +587,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                           updated[idx].mobile = val;
                           setEditList(updated);
                         }}
-                        className="w-full bg-transparent px-2 py-1.5 text-sm font-mono font-bold text-content dark:text-zinc-100 outline-none"
+                        className="w-full bg-transparent px-2 py-1.5 text-sm font-mono font-bold text-content outline-none"
                       />
                     </div>
                   </div>
@@ -616,7 +616,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditingTravellers(false)}
-                className="px-4 py-2 rounded-xl border border-line text-sm font-bold text-secondary dark:text-zinc-300 hover:bg-subtle"
+                className="px-4 py-2 rounded-xl border border-line text-sm font-bold text-secondary hover:bg-subtle"
               >
                 Cancel
               </button>

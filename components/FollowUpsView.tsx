@@ -164,7 +164,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             className={`px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
               activeTab === 'overdue'
                 ? 'bg-danger-strong text-white shadow-xs'
-                : 'text-secondary hover:text-content hover:bg-white/60'
+                : 'text-secondary hover:text-content hover:bg-hover'
             }`}
           >
             <span>Overdue</span>
@@ -183,7 +183,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             className={`px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
               activeTab === 'today'
                 ? 'bg-warning-strong text-white shadow-xs'
-                : 'text-secondary hover:text-content hover:bg-white/60'
+                : 'text-secondary hover:text-content hover:bg-hover'
             }`}
           >
             <span>Today</span>
@@ -200,7 +200,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             className={`px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
               activeTab === 'tomorrow'
                 ? 'bg-brand text-white shadow-xs'
-                : 'text-secondary hover:text-content hover:bg-white/60'
+                : 'text-secondary hover:text-content hover:bg-hover'
             }`}
           >
             <span>Tomorrow</span>
@@ -217,7 +217,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             className={`px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
               activeTab === 'upcoming'
                 ? 'bg-brand text-white shadow-xs'
-                : 'text-secondary hover:text-content hover:bg-white/60'
+                : 'text-secondary hover:text-content hover:bg-hover'
             }`}
           >
             <span>Upcoming</span>
@@ -234,7 +234,7 @@ export const FollowUpsView: React.FC<FollowUpsViewProps> = ({
             className={`px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
               activeTab === 'completed'
                 ? 'bg-success-strong text-white shadow-xs'
-                : 'text-secondary hover:text-content hover:bg-white/60'
+                : 'text-secondary hover:text-content hover:bg-hover'
             }`}
           >
             <span>Completed</span>

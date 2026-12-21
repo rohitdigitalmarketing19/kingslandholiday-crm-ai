@@ -36,6 +36,11 @@ catch (error) {
 router.get('/settings', async (req: Request, res: Response) => {
     try {
         const { key_secret, ...safe } = await getPaymentSettings();
+        // Unauthenticated callers (customer checkout) get only what is needed to pay.
+        // Bank account number, bank details and the Razorpay secret are never sent to them.
+        if (!res.locals.user) {
+            return res.json({ key_id: safe.key_id, upi_id: safe.upi_id, upi_payee: safe.upi_payee, support_phone: safe.support_phone, card_fee_percentage: safe.card_fee_percentage });
+        }
         res.json({ ...safe, key_secret: '', has_key_secret: !!key_secret });
     }
     catch (err: any) {

@@ -212,7 +212,7 @@ Cancellation Policy (Land Package):
             <div className="w-8 h-8 rounded-lg bg-brand/10 text-brand-ink border border-brand-line/20 flex items-center justify-center font-semibold">
               <SettingsIcon className="w-4 h-4" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white dark:text-white">Settings</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-content">Settings</h1>
           </div>
           <p className="text-sm text-muted">
             Company profile, terms, and payment details shown on proposals and invoices.

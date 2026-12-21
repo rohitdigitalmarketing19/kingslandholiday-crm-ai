@@ -87,7 +87,7 @@ const StagedFileItem: React.FC<{ file: File; onRemove: () => void }> = ({ file, 
           </div>
         )}
         <div className="truncate">
-          <div className="font-bold text-content dark:text-zinc-100 truncate" title={file.name}>
+          <div className="font-bold text-content truncate" title={file.name}>
             {file.name}
           </div>
           <div className="text-xs text-muted font-mono">{formatFileSize(file.size)}</div>
@@ -380,17 +380,17 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
       )}
 
       {/* Security Banner */}
-      <div className="bg-inverse text-white p-4 sm:p-5 rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-line">
+      <div className="bg-surface text-content p-4 sm:p-5 rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-line">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-brand/20 text-brand-ink flex items-center justify-center shrink-0 border border-brand-line/30">
+          <div className="w-10 h-10 rounded-xl bg-brand-soft text-brand-ink flex items-center justify-center shrink-0 border border-brand-line">
             <ShieldCheck size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold uppercase tracking-wider text-brand-ink">Restricted Admin Storage</span>
-              <span className="text-xs bg-inverse text-slate-300 px-2 py-0.5 rounded-full font-mono">Encrypted 256-Bit</span>
+              <span className="text-xs bg-subtle border border-line text-secondary px-2 py-0.5 rounded-full font-mono">Encrypted 256-Bit</span>
             </div>
-            <p className="text-sm text-slate-300 mt-0.5">
+            <p className="text-sm text-secondary mt-0.5">
               Client identification documents (Passport, Aadhaar, PAN) are stored outside web root with signed access tickets & audit logging.
             </p>
           </div>
@@ -414,11 +414,11 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
           <div className="flex items-center justify-between border-b border-line pb-3">
             <div className="flex items-center gap-2">
               <UploadCloud size={16} className="text-brand-ink " />
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-content dark:text-zinc-100">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-content">
                 Upload Client Documents
               </h3>
             </div>
-            <span className="text-xs text-muted font-bold">Max 10 MB per file · JPG, PNG, WebP, PDF</span>
+            <span className="text-xs text-muted font-bold">Max 10 MB per file Â· JPG, PNG, WebP, PDF</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -430,7 +430,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
               <select
                 value={selectedDocType}
                 onChange={e => setSelectedDocType(e.target.value)}
-                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content dark:text-zinc-100 outline-none focus:border-brand-line cursor-pointer"
+                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content outline-none focus:border-brand-line cursor-pointer"
               >
                 {DOC_TYPES.map(t => (
                   <option key={t} value={t}>{t}</option>
@@ -446,12 +446,12 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
               <select
                 value={selectedTravellerId}
                 onChange={e => setSelectedTravellerId(e.target.value)}
-                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content dark:text-zinc-100 outline-none focus:border-brand-line cursor-pointer"
+                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content outline-none focus:border-brand-line cursor-pointer"
               >
                 <option value="">General / Lead Customer ({leadName || 'Primary'})</option>
                 {travellers.map((t, idx) => (
                   <option key={t.id || idx} value={t.id || ''}>
-                    {t.name} ({t.type === 'child' ? 'Child' : 'Adult'}{t.is_primary ? ' · Primary' : ''})
+                    {t.name} ({t.type === 'child' ? 'Child' : 'Adult'}{t.is_primary ? ' Â· Primary' : ''})
                   </option>
                 ))}
               </select>
@@ -467,7 +467,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 placeholder="e.g. Front & Back scan, valid till 2030"
                 value={documentNote}
                 onChange={e => setDocumentNote(e.target.value)}
-                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content dark:text-zinc-100 outline-none focus:border-brand-line"
+                className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-sm font-bold text-content outline-none focus:border-brand-line"
               />
             </div>
           </div>
@@ -503,7 +503,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
               >
                 <UploadCloud size={24} />
               </div>
-              <p className="text-sm font-bold text-content dark:text-zinc-200">
+              <p className="text-sm font-bold text-content">
                 {isDragging ? (
                   <span className="text-brand-ink font-semibold text-sm">Drop document images here!</span>
                 ) : (
@@ -514,7 +514,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 )}
               </p>
               <p className="text-xs text-muted mt-1">
-                Supports multiple images or PDFs (Passport front/back, Aadhaar, Visa, PAN) · Paste with Ctrl+V
+                Supports multiple images or PDFs (Passport front/back, Aadhaar, Visa, PAN) Â· Paste with Ctrl+V
               </p>
             </div>
           </div>
@@ -564,7 +564,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-semibold text-content dark:text-zinc-100 tracking-tight">
+              <h3 className="text-base font-semibold text-content tracking-tight">
                 Stored Documents
               </h3>
               <span className="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-ink border border-brand-line text-sm font-semibold">
@@ -585,14 +585,14 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 placeholder="Search documents..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-line text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line w-44"
+                className="pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-line text-sm text-content font-medium outline-none focus:border-brand-line w-44"
               />
             </div>
 
             <select
               value={typeFilter}
               onChange={e => setTypeFilter(e.target.value)}
-              className="bg-canvas border border-line rounded-xl px-3 py-1.5 text-sm font-bold text-content dark:text-zinc-100 outline-none focus:border-brand-line cursor-pointer"
+              className="bg-canvas border border-line rounded-xl px-3 py-1.5 text-sm font-bold text-content outline-none focus:border-brand-line cursor-pointer"
             >
               <option value="All">All Types ({documents.length})</option>
               {DOC_TYPES.map(t => {
@@ -650,7 +650,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                     </div>
 
                     <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2.5 py-1 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/90 dark:bg-black/80 text-content dark:text-zinc-200 shadow-xs border border-line ">
+                      <span className="px-2.5 py-1 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/90 dark:bg-black/80 text-content shadow-xs border border-line ">
                         {doc.doc_type}
                       </span>
                     </div>
@@ -665,7 +665,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                   {/* Card Details */}
                   <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="font-bold text-sm text-content dark:text-zinc-100 truncate" title={doc.original_filename}>
+                      <div className="font-bold text-sm text-content truncate" title={doc.original_filename}>
                         {doc.original_filename}
                       </div>
 
@@ -681,7 +681,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                       )}
 
                       {doc.note && (
-                        <p className="text-xs text-secondary dark:text-zinc-300 italic mt-1.5 line-clamp-2 bg-surface p-2 rounded-lg border border-line ">
+                        <p className="text-xs text-secondary italic mt-1.5 line-clamp-2 bg-surface p-2 rounded-lg border border-line ">
                           "{doc.note}"
                         </p>
                       )}
@@ -701,7 +701,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenPreview(doc)}
-                      className="flex-1 py-1.5 bg-subtle hover:bg-hover text-content dark:text-zinc-200 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 py-1.5 bg-subtle hover:bg-hover text-content rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Eye size={13} />
                       <span>Preview</span>
@@ -736,7 +736,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
             <div className="w-12 h-12 bg-subtle text-muted mx-auto rounded-xl flex items-center justify-center mb-3">
               <FileCheck size={24} />
             </div>
-            <h4 className="text-sm font-semibold text-content dark:text-zinc-100 mb-1">
+            <h4 className="text-sm font-semibold text-content mb-1">
               No Client Documents Found
             </h4>
             <p className="text-sm text-muted max-w-sm mx-auto">
@@ -759,11 +759,11 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                   {previewDoc.doc_type}
                 </span>
                 <div>
-                  <h4 className="text-sm font-semibold text-content dark:text-zinc-100 truncate max-w-md">
+                  <h4 className="text-sm font-semibold text-content truncate max-w-md">
                     {previewDoc.original_filename}
                   </h4>
                   <p className="text-xs text-muted">
-                    {formatBytes(previewDoc.size_bytes)} · Uploaded by {previewDoc.uploaded_by} on {new Date(previewDoc.created_at).toLocaleDateString()}
+                    {formatBytes(previewDoc.size_bytes)} Â· Uploaded by {previewDoc.uploaded_by} on {new Date(previewDoc.created_at).toLocaleDateString()}
                   </p>
                 </div>
               </div>
@@ -780,7 +780,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => { setPreviewDoc(null); setPreviewTicket(null); }}
-                  className="p-1.5 hover:bg-hover rounded-xl text-muted hover:text-content dark:hover:text-zinc-100 transition-colors"
+                  className="p-1.5 hover:bg-hover rounded-xl text-muted hover:text-content transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -788,7 +788,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
             </div>
 
             {/* Viewer Content Area */}
-            <div className="flex-1 bg-subtle dark:bg-black/90 p-4 flex items-center justify-center overflow-auto">
+            <div className="flex-1 bg-canvas p-4 flex items-center justify-center overflow-auto">
               {previewLoading ? (
                 <div className="text-center text-sm text-muted font-bold">
                   <RefreshCw size={24} className="animate-spin mx-auto mb-2 text-brand-ink" />
@@ -818,7 +818,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
             </div>
 
             {previewDoc.note && (
-              <div className="px-6 py-3 bg-canvas border-t border-line text-sm text-content dark:text-zinc-300">
+              <div className="px-6 py-3 bg-canvas border-t border-line text-sm text-content">
                 <span className="font-bold text-muted uppercase text-xs mr-2">Note:</span>
                 {previewDoc.note}
               </div>
@@ -836,11 +836,11 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
             </div>
 
             <div className="text-center space-y-1">
-              <h4 className="text-base font-semibold text-content dark:text-zinc-100">
+              <h4 className="text-base font-semibold text-content">
                 Delete Client Document?
               </h4>
               <p className="text-sm text-secondary ">
-                Are you sure you want to delete <strong className="text-content dark:text-zinc-200">"{deletingDoc.original_filename}"</strong> ({deletingDoc.doc_type})?
+                Are you sure you want to delete <strong className="text-content">"{deletingDoc.original_filename}"</strong> ({deletingDoc.doc_type})?
               </p>
               <p className="text-xs text-warning-ink font-bold pt-1">
                 This document will be soft-deleted. A secure audit log will be preserved.
@@ -851,7 +851,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setDeletingDoc(null)}
-                className="flex-1 py-2.5 rounded-xl border border-line text-content dark:text-zinc-300 font-bold text-sm hover:bg-canvas transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-line text-content font-bold text-sm hover:bg-canvas transition-colors"
               >
                 Cancel
               </button>

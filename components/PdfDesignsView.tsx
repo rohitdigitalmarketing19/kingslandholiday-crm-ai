@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import BulkPhotoUpload from './BulkPhotoUpload';
 import {photoMatchesSearch} from '../utils/photoLibrary';
 import React, { useState, useEffect } from "react";
@@ -62,10 +63,10 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
   services: "Cab, Hotel, Sightseeing",
   travellers: "6 Adults",
   priceNote: "Private Vehicle & Handpicked Stays",
-  price: "₹52,500",
+  price: "â‚¹52,500",
   rawPrice: 52500,
   discountPercent: 5,
-  cutPrice: "₹55,125",
+  cutPrice: "â‚¹55,125",
   flightDetails: "Indigo 6E 2134 (DEL-IXC) & Return 6E 2135 Included",
   cabDetails: "Private AC Innova Crysta for all transfers and sightseeing",
   hotel: {
@@ -97,7 +98,7 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
   advisor: {
     name: "MOHIT AHLAWAT",
     role: "Senior Trip Advisor",
-    phones: "+91 6376983416 · +91 7014939068",
+    phones: "+91 6376983416 Â· +91 7014939068",
     email: "official.kingslandholidays@gmail.com"
   },
   stats: [
@@ -123,10 +124,10 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
     "GST as applicable",
     "Tips to driver & guides"
   ],
-  note: "Rohtang Pass (if open) can replace Sissu: the Sissu visit is removed and an additional ₹2,000 applies.",
+  note: "Rohtang Pass (if open) can replace Sissu: the Sissu visit is removed and an additional â‚¹2,000 applies.",
   days: [
     {
-      title: "Arrival in Delhi – Transfer to Manali",
+      title: "Arrival in Delhi â€“ Transfer to Manali",
       text: "Arrive in Delhi as per scheduled arrival time. Meet our representative and proceed towards Manali by private vehicle, enjoying the scenic journey through the Himalayan mountains. Check in to hotel and relax. Evening at leisure.",
       img: ""
     },
@@ -146,7 +147,7 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
       img: ""
     },
     {
-      title: "Manali – Delhi Departure",
+      title: "Manali â€“ Delhi Departure",
       text: "Breakfast and check-out from hotel. Scenic return drive to Delhi with drop-off at Airport / Railway Station for onward journey with cherished memories.",
       img: ""
     }
@@ -356,7 +357,7 @@ export const PdfDesignsView: React.FC = () => {
       });
       setAgencySettings(updated);
       setIsLogoModalOpen(false);
-      showMsg('✓ Company Logo saved successfully! It will now appear on all PDF proposals.');
+      showMsg('âœ“ Company Logo saved successfully! It will now appear on all PDF proposals.');
     } catch (err) {
       console.error('Failed to update company logo:', err);
       alert('Failed to save company logo.');
@@ -427,7 +428,7 @@ export const PdfDesignsView: React.FC = () => {
         tags: title
       });
       setSavedPhotos(prev => [created, ...prev]);
-      showMsg(`✓ Photo "${title}" saved to library! It is now searchable in Day-wise itinerary.`);
+      showMsg(`âœ“ Photo "${title}" saved to library! It is now searchable in Day-wise itinerary.`);
       setIsAddPhotoOpen(false);
       setNewPhotoTitle('');
       setNewPhotoUrl('');setNewPhotoFilename('');
@@ -445,7 +446,7 @@ export const PdfDesignsView: React.FC = () => {
     try {
       await api.deleteDestinationPhoto(id);
       setSavedPhotos(prev => prev.filter(p => p.id !== id));
-      showMsg('✓ Photo removed from library.');
+      showMsg('âœ“ Photo removed from library.');
     } catch (err) {
       console.error('Error deleting photo:', err);
       alert('Failed to delete photo.');
@@ -463,7 +464,7 @@ export const PdfDesignsView: React.FC = () => {
         width: 794,
         scale: 2
       });
-      showMsg(`✓ Downloaded ${designName} PDF successfully!`);
+      showMsg(`âœ“ Downloaded ${designName} PDF successfully!`);
     } catch (err) {
       console.error("Failed to generate PDF:", err);
       alert("Failed to export PDF.");
@@ -486,7 +487,7 @@ export const PdfDesignsView: React.FC = () => {
     try {
       await api.setActivePdfDesign(id);
       const name = AVAILABLE_QUOTE_DESIGNS.find(d => d.id === id)?.name || id;
-      showMsg(`✓ Template "${name}" is now active and selected for all proposals!`);
+      showMsg(`âœ“ Template "${name}" is now active and selected for all proposals!`);
       await loadDesigns();
     } catch (err) {
       console.error("Failed to persist active design:", err);
@@ -508,7 +509,7 @@ export const PdfDesignsView: React.FC = () => {
           className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activePdfSection === 'presets'
               ? 'bg-brand text-on-brand shadow-xs font-semibold'
-              : 'bg-subtle text-secondary hover:text-content dark:hover:text-white border border-line '
+              : 'bg-subtle text-secondary hover:text-content border border-line '
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -521,7 +522,7 @@ export const PdfDesignsView: React.FC = () => {
           className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activePdfSection === 'themes'
               ? 'bg-gradient-to-r from-[#FF6B35] to-[#D9582B] text-white shadow-sm shadow-warning-line/20 font-semibold'
-              : 'bg-subtle text-secondary hover:text-content dark:hover:text-white border border-line '
+              : 'bg-subtle text-secondary hover:text-content border border-line '
           }`}
         >
           <Sparkles className="w-4 h-4 text-[#FF6B35]" />
@@ -544,7 +545,7 @@ export const PdfDesignsView: React.FC = () => {
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-content dark:text-zinc-100 flex items-center gap-3">
+              <h1 className="text-2xl font-semibold tracking-tight text-content flex items-center gap-3">
                 Proposal & Quote Designs
                 <span className="text-sm px-2.5 py-0.5 rounded-full font-bold bg-brand/20 text-brand-ink border border-brand-line/30">
                   5 Official Layouts
@@ -566,7 +567,7 @@ export const PdfDesignsView: React.FC = () => {
                   className="w-3.5 h-3.5 rounded-full border border-black/20"
                   style={{ backgroundColor: activeDesign.primary_color || '#d4af37' }}
                 />
-                <span className="text-sm font-semibold text-content dark:text-zinc-100">
+                <span className="text-sm font-semibold text-content">
                   {activeDesign.title}
                 </span>
                 <span className="text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-success-strong/10 text-success-ink border border-success-line/20">
@@ -588,7 +589,7 @@ export const PdfDesignsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPhotosModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-brand-line text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-brand-line text-content text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
           >
             <ImageIcon className="w-4 h-4 text-brand-ink" />
             <span>Photo Library</span>
@@ -597,7 +598,7 @@ export const PdfDesignsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPartnersModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-warning-line text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-warning-line text-content text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
           >
             <Building2 className="w-4 h-4 text-warning-ink" />
             <span>Hotel & Working Partners</span>
@@ -609,7 +610,7 @@ export const PdfDesignsView: React.FC = () => {
               setTempLogoUrl(agencySettings?.logo_url || '');
               setIsLogoModalOpen(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-brand-line text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-xl bg-surface border border-line hover:border-brand-line text-content text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
             title="Upload or change the Agency / Company Logo shown on all proposal PDFs"
           >
             <ShieldCheck className="w-4 h-4 text-brand-ink" />
@@ -690,7 +691,7 @@ export const PdfDesignsView: React.FC = () => {
               {/* Card body */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                 <div>
-                  <p className="text-sm text-secondary dark:text-zinc-300 leading-relaxed font-medium">
+                  <p className="text-sm text-secondary leading-relaxed font-medium">
                     {def.desc}
                   </p>
 
@@ -731,7 +732,7 @@ export const PdfDesignsView: React.FC = () => {
                       setPreviewDesignId(def.id);
                       setPreviewPageTab(1);
                     }}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-subtle hover:bg-hover text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-subtle hover:bg-hover text-content text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>View 3-Page Sample</span>
@@ -770,7 +771,7 @@ export const PdfDesignsView: React.FC = () => {
               <div className="w-9 h-9 rounded-xl bg-brand-soft text-brand-ink flex items-center justify-center font-semibold">
                 <ImageIcon className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-semibold tracking-tight text-content dark:text-zinc-100 flex items-center gap-2.5">
+              <h2 className="text-xl font-semibold tracking-tight text-content flex items-center gap-2.5">
                 <span>Destination Photo Library</span>
                 <span className="text-sm px-2.5 py-0.5 rounded-full font-bold bg-brand-soft text-brand-ink ">
                   {savedPhotos.length} Photos
@@ -796,7 +797,7 @@ export const PdfDesignsView: React.FC = () => {
         {/* Inline Fast Add Photo Card */}
         <div className="p-6 rounded-xl bg-surface border border-line shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-line ">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-content dark:text-zinc-100 flex items-center gap-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-content flex items-center gap-2">
               <Plus className="w-4 h-4 text-brand-ink" />
               <span>Add Photo with Title (2 Steps)</span>
             </h3>
@@ -880,7 +881,7 @@ export const PdfDesignsView: React.FC = () => {
                 <span className="text-xs font-semibold uppercase tracking-wider text-brand-ink block">
                   Image Ready to Save
                 </span>
-                <span className="text-sm font-bold text-content dark:text-zinc-200 truncate block">
+                <span className="text-sm font-bold text-content truncate block">
                   {newPhotoTitle || 'Untitled Photo'}
                 </span>
               </div>
@@ -898,7 +899,7 @@ export const PdfDesignsView: React.FC = () => {
         {/* Live Saved Photos Gallery */}
         <div className="p-6 rounded-xl bg-surface border border-line shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line ">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-content dark:text-zinc-100 flex items-center gap-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-content flex items-center gap-2">
               <ImageIcon className="w-4 h-4 text-brand-ink" />
               <span>Saved Photos in CRM Library</span>
             </h3>
@@ -907,7 +908,7 @@ export const PdfDesignsView: React.FC = () => {
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
-                aria-label="Search saved photos" placeholder="Search filename, title, city or tags…"
+                aria-label="Search saved photos" placeholder="Search filename, title, city or tagsâ€¦"
                 value={photoSearchFilter}
                 onChange={(e) => setPhotoSearchFilter(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-line text-sm font-medium focus:ring-2 focus:ring-brand-line outline-none"
@@ -971,9 +972,9 @@ export const PdfDesignsView: React.FC = () => {
             <Layers className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-content dark:text-zinc-100 uppercase tracking-wider">A4 Page Protection</h4>
+            <h4 className="text-sm font-bold text-content uppercase tracking-wider">A4 Page Protection</h4>
             <p className="text-sm text-secondary mt-1 leading-relaxed">
-              Every page is rendered as an isolated 794×1123px sheet. Sections, day cards, and pricing never get sliced in half across pages.
+              Every page is rendered as an isolated 794Ã—1123px sheet. Sections, day cards, and pricing never get sliced in half across pages.
             </p>
           </div>
         </div>
@@ -983,7 +984,7 @@ export const PdfDesignsView: React.FC = () => {
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-content dark:text-zinc-100 uppercase tracking-wider">Partner Brand Badges</h4>
+            <h4 className="text-sm font-bold text-content uppercase tracking-wider">Partner Brand Badges</h4>
             <p className="text-sm text-secondary mt-1 leading-relaxed">
               Hotel and travel partner networks (Taj, Oberoi, ITC, Marriott, MakeMyTrip, etc.) display authentic vector SVG brand icons instead of plain text names.
             </p>
@@ -995,7 +996,7 @@ export const PdfDesignsView: React.FC = () => {
             <Compass className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-content dark:text-zinc-100 uppercase tracking-wider">Zero Color Hassle</h4>
+            <h4 className="text-sm font-bold text-content uppercase tracking-wider">Zero Color Hassle</h4>
             <p className="text-sm text-secondary mt-1 leading-relaxed">
               No manual color grinding or broken hex values. Every layout uses curated, harmonious color palettes tested for crisp printing.
             </p>
@@ -1010,7 +1011,7 @@ export const PdfDesignsView: React.FC = () => {
             {/* Modal header */}
             <div className="px-6 py-4 bg-surface border-b border-line flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <span className="text-sm font-semibold uppercase tracking-wider px-3 py-1 rounded-lg bg-subtle text-content dark:text-zinc-200">
+                <span className="text-sm font-semibold uppercase tracking-wider px-3 py-1 rounded-lg bg-subtle text-content">
                   {AVAILABLE_QUOTE_DESIGNS.find(d => d.id === previewDesignId)?.name}
                 </span>
                 <span className="text-sm text-secondary font-medium hidden sm:inline">
@@ -1022,7 +1023,7 @@ export const PdfDesignsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPhotosModalOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-subtle hover:bg-hover text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl bg-subtle hover:bg-hover text-content text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                   title="Add photos to preview"
                 >
                   <ImageIcon className="w-3.5 h-3.5 text-brand-ink" />
@@ -1032,7 +1033,7 @@ export const PdfDesignsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPartnersModalOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-subtle hover:bg-hover text-content dark:text-zinc-200 text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl bg-subtle hover:bg-hover text-content text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                   title="Add partner logos and names"
                 >
                   <Building2 className="w-3.5 h-3.5 text-warning-ink" />
@@ -1073,7 +1074,7 @@ export const PdfDesignsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPreviewDesignId(null)}
-                  className="p-1.5 rounded-xl text-muted hover:text-content dark:hover:text-zinc-200 bg-subtle cursor-pointer transition-colors"
+                  className="p-1.5 rounded-xl text-muted hover:text-content bg-subtle cursor-pointer transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1088,7 +1089,7 @@ export const PdfDesignsView: React.FC = () => {
                     Attached Custom Images:
                   </span>
                   {sampleCoverImage && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-warning-line text-sm font-bold text-content dark:text-zinc-200 shadow-2xs">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-warning-line text-sm font-bold text-content shadow-2xs">
                       <span>Cover Hero Image</span>
                       <button
                         type="button"
@@ -1103,7 +1104,7 @@ export const PdfDesignsView: React.FC = () => {
                   {Object.entries(sampleDayImages).map(([dayIdxStr, imgUrl]) => {
                     const dayNum = parseInt(dayIdxStr, 10) + 1;
                     return (
-                      <div key={dayIdxStr} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-warning-line text-sm font-bold text-content dark:text-zinc-200 shadow-2xs">
+                      <div key={dayIdxStr} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-warning-line text-sm font-bold text-content shadow-2xs">
                         <span>Day {dayNum} Photo</span>
                         <button
                           type="button"
@@ -1129,7 +1130,7 @@ export const PdfDesignsView: React.FC = () => {
                   onClick={() => {
                     setSampleCoverImage('');
                     setSampleDayImages({});
-                    showMsg('✓ All custom images removed from preview.');
+                    showMsg('âœ“ All custom images removed from preview.');
                   }}
                   className="px-3 py-1 rounded-lg bg-danger-soft hover:bg-danger-soft text-danger-ink text-sm font-bold transition-all flex items-center gap-1 cursor-pointer"
                 >
@@ -1145,7 +1146,7 @@ export const PdfDesignsView: React.FC = () => {
                 ref={modalPrintRef}
                 className="w-full max-w-[794px] space-y-8 doc-preview-protected live-proposal-sheets-container"
                 dangerouslySetInnerHTML={{
-                  __html: renderCompleteProposalHtml(dynamicSampleQuote, previewDesignId, partnerBrandsList)
+                  __html: sanitizeHtml(renderCompleteProposalHtml(dynamicSampleQuote, previewDesignId, partnerBrandsList))
                 }}
               />
             </div>
@@ -1163,7 +1164,7 @@ export const PdfDesignsView: React.FC = () => {
                   <ImageIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-content dark:text-zinc-100">
+                  <h3 className="text-base font-semibold text-content">
                     Add Image to Library
                   </h3>
                   <p className="text-sm text-secondary ">
@@ -1175,7 +1176,7 @@ export const PdfDesignsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAddPhotoOpen(false)}
-                className="p-2 rounded-xl text-muted hover:text-content dark:hover:text-zinc-200 bg-surface border border-line cursor-pointer transition-colors"
+                className="p-2 rounded-xl text-muted hover:text-content bg-surface border border-line cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1241,7 +1242,7 @@ export const PdfDesignsView: React.FC = () => {
                     <span className="text-xs font-semibold uppercase tracking-wider text-brand-ink block">
                       Preview Ready
                     </span>
-                    <span className="text-sm font-bold text-content dark:text-zinc-200 truncate block">
+                    <span className="text-sm font-bold text-content truncate block">
                       {newPhotoTitle || 'Untitled Photo'}
                     </span>
                     <span className="text-xs text-muted truncate block">
@@ -1255,7 +1256,7 @@ export const PdfDesignsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddPhotoOpen(false)}
-                  className="px-5 py-2.5 rounded-xl bg-subtle text-content dark:text-zinc-300 text-sm font-bold hover:bg-hover cursor-pointer transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-subtle text-content text-sm font-bold hover:bg-hover cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
@@ -1303,7 +1304,7 @@ export const PdfDesignsView: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-content dark:text-zinc-100">
+                  <h3 className="text-base font-semibold text-content">
                     Company Logo for Proposals &amp; PDFs
                   </h3>
                   <p className="text-sm text-secondary ">
@@ -1314,7 +1315,7 @@ export const PdfDesignsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsLogoModalOpen(false)}
-                className="p-1.5 rounded-xl text-muted hover:text-content dark:hover:text-zinc-200 bg-surface border border-line cursor-pointer"
+                className="p-1.5 rounded-xl text-muted hover:text-content bg-surface border border-line cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1352,7 +1353,7 @@ export const PdfDesignsView: React.FC = () => {
 
               {/* Upload controls */}
               <div className="space-y-3">
-                <label className="block text-sm font-bold text-content dark:text-zinc-300">
+                <label className="block text-sm font-bold text-content">
                   Upload Logo File (PNG, JPG, SVG, WebP)
                 </label>
                 <label className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand hover:bg-brand text-on-brand font-semibold text-sm rounded-xl cursor-pointer shadow-sm transition-all">
@@ -1367,7 +1368,7 @@ export const PdfDesignsView: React.FC = () => {
                 </label>
 
                 <div className="pt-2">
-                  <label className="block text-sm font-bold text-content dark:text-zinc-300 mb-1.5">
+                  <label className="block text-sm font-bold text-content mb-1.5">
                     Or Paste Image URL:
                   </label>
                   <input
@@ -1375,7 +1376,7 @@ export const PdfDesignsView: React.FC = () => {
                     value={tempLogoUrl.startsWith('data:') ? '' : tempLogoUrl}
                     onChange={(e) => setTempLogoUrl(e.target.value)}
                     placeholder={tempLogoUrl.startsWith('data:') ? 'Image uploaded from file (data URI)' : 'https://example.com/logo.png'}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm text-content dark:text-zinc-100 outline-none focus:border-brand-line"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm text-content outline-none focus:border-brand-line"
                   />
                 </div>
               </div>
@@ -1384,7 +1385,7 @@ export const PdfDesignsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsLogoModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl bg-subtle text-content dark:text-zinc-300 text-sm font-bold hover:bg-hover cursor-pointer transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-subtle text-content text-sm font-bold hover:bg-hover cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>

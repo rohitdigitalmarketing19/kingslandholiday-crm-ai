@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Trash2, Eye, FileText, Calendar, Clock, Phone, User, ChevronDown, ChevronRight, MapPin, Users as UsersIcon, FolderLock, Link as LinkIcon } from 'lucide-react';
 import { Lead } from '../types';
 
@@ -68,7 +68,7 @@ const LeadCard: React.FC<LeadCardProps> = ({
         <div className="flex items-center gap-2.5 flex-wrap min-w-0">
           <button
             type="button"
-            className="p-1 rounded-md text-muted hover:text-secondary dark:hover:text-zinc-200 hover:bg-hover/60 transition-transform duration-200"
+            className="p-1 rounded-md text-muted hover:text-secondary hover:bg-hover/60 transition-transform duration-200"
             title={isExpanded ? "Collapse card" : "Expand full card"}
           >
             {isExpanded ? (
@@ -104,14 +104,14 @@ const LeadCard: React.FC<LeadCardProps> = ({
             <div className="w-5 h-5 rounded-full bg-brand/10 text-brand-ink font-bold text-xs flex items-center justify-center shrink-0 border border-brand-line/20">
               {lead.name.charAt(0).toUpperCase()}
             </div>
-            <span className="font-semibold text-content dark:text-zinc-100 text-sm truncate max-w-[150px] sm:max-w-[200px]">
+            <span className="font-semibold text-content text-sm truncate max-w-[150px] sm:max-w-[200px]">
               {lead.name}
             </span>
           </div>
 
           {/* Quick Destination Badge */}
           {lead.destination && (
-            <div className="hidden sm:flex items-center gap-1 text-sm text-content dark:text-zinc-300 font-semibold bg-subtle border border-line px-2 py-0.5 rounded shrink-0">
+            <div className="hidden sm:flex items-center gap-1 text-sm text-content font-semibold bg-subtle border border-line px-2 py-0.5 rounded shrink-0">
               <MapPin size={11} className="text-brand-ink" />
               <span>{lead.destination}</span>
             </div>
@@ -120,10 +120,10 @@ const LeadCard: React.FC<LeadCardProps> = ({
           {/* Quick Date & Travelers preview in row */}
           {!isExpanded && (
             <div className="hidden md:flex items-center gap-3 text-xs text-secondary shrink-0">
-              <span>📅 {formatDate(lead.travelDate)}</span>
-              <span>·</span>
+              <span>ðŸ“… {formatDate(lead.travelDate)}</span>
+              <span>Â·</span>
               <span>{lead.durationDays || 0}D/{Math.max(0, (lead.durationDays || 1) - 1)}N</span>
-              <span>·</span>
+              <span>Â·</span>
               <span>{lead.travelers?.adults || 0} Adults</span>
             </div>
           )}

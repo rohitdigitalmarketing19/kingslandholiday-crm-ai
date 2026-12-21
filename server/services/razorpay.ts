@@ -2,10 +2,11 @@ import { assertPaymentLinkActive } from './paymentExpiry';
 import { createHmac, randomUUID, timingSafeEqual } from 'crypto';
 import { getDb, queryOne, runQuery, saveDb } from '../db/connection';
 import { getPaymentSettings } from '../controllers/paymentsController';
+import { decryptSecret } from './secretBox';
 import { collectedPaise, moneyPaise, recordReceipt } from './receipts';
 const fail = (message: string, status = 400) => Object.assign(new Error(message), { status });
 const pendingOrders = new Map<string, Promise<any>>();
-async function credentials() { const config = await getPaymentSettings(); config.key_id = String(config.key_id || '').trim(); config.key_secret = String(config.key_secret || '').trim(); if (!config.key_id || !config.key_secret)
+async function credentials() { const config = await getPaymentSettings(); config.key_id = String(config.key_id || '').trim(); config.key_secret = String(decryptSecret(config.key_secret) || '').trim(); if (!config.key_id || !config.key_secret)
     throw fail('Razorpay is not configured. Contact your travel expert.', 503); return { keyId: config.key_id, secret: config.key_secret }; }
 async function razorpay(path: string, method = 'GET', body?: any) {
     const config = await credentials();
@@ -50,6 +51,7 @@ export async function createRazorpayOrder(payKey: string, expectedPrincipalPaise
     const work = (async () => {
         await assertPaymentLinkActive(payKey);
         const config = await credentials(), current = await context(payKey);
+        const cardFeePercent = Number((await getPaymentSettings()).card_fee_percentage ?? 2.5);
         if (expectedPrincipalPaise !== undefined && expectedPrincipalPaise !== current.remaining)
             throw fail('The payment amount changed. Reload the payment page before proceeding.', 409);
         if (current.remaining <= 0)
@@ -67,7 +69,9 @@ export async function createRazorpayOrder(payKey: string, expectedPrincipalPaise
                 throw fail('An earlier checkout has a different booking balance. Ask your travel expert to review it before starting another payment.', 409);
             return checkout(existing);
         }
-        const fee = Math.round(current.remaining * 25 / 1000), total = current.remaining + fee;
+        // Card fee comes from the admin-managed setting (percent, two decimals), not a hard-coded rate.
+        const feeBasisPoints = Math.round(cardFeePercent * 100);
+        const fee = Math.round(current.remaining * feeBasisPoints / 10000), total = current.remaining + fee;
         if (!Number.isSafeInteger(total))
             throw fail('Invalid payment amount.');
         const receipt = 'kl_' + randomUUID().replace(/-/g, '');

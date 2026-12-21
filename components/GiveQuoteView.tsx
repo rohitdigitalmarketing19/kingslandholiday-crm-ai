@@ -18,7 +18,7 @@ interface GiveQuoteViewProps {
   onSave: (quote: QuoteData) => void | Promise<void>;
 }
 
-const PriceInput = ({ label, value, onChange, icon = "₹", colorClass = "text-content", disabled = false, placeholder = "0" }: { label: string, value: number, onChange: (v: number) => void, icon?: string, colorClass?: string, disabled?: boolean, placeholder?: string }) => {
+const PriceInput = ({ label, value, onChange, icon = "â‚¹", colorClass = "text-content", disabled = false, placeholder = "0" }: { label: string, value: number, onChange: (v: number) => void, icon?: string, colorClass?: string, disabled?: boolean, placeholder?: string }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
     onChange(val === '' ? 0 : parseInt(val, 10));
@@ -261,7 +261,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
         return {
           id: `saved-tmpl-${t.id}`,
           isSavedTemplate: true,
-          tagText: `SAVED ITINERARY • ${t.destination}`,
+          tagText: `SAVED ITINERARY â€¢ ${t.destination}`,
           titleText: t.title || t.destination,
           nights: t.nights || (formattedDays.length ? Math.max(1, formattedDays.length - 1) : 6),
           quoteData: {
@@ -289,7 +289,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
       id: `lead-quote-${q.id}`,
       isSavedTemplate: false,
       sourceLeadId:l.imagesDeferred?l.id:undefined,
-      tagText: `PAST QUOTE • ${l.tripId} (${l.name})`,
+      tagText: `PAST QUOTE â€¢ ${l.tripId} (${l.name})`,
       titleText: q.packageTitle || l.destination,
       nights: q.nights,
       quoteData: q
@@ -429,30 +429,30 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
           </div>
           <div className="flex gap-4">
             <button onClick={onClose} className="px-6 py-3 text-muted font-semibold text-xs uppercase tracking-widest hover:text-content">Cancel</button>
-            <button disabled={isSavingQuote||loadingTemplate} onClick={handleSaveQuote} className="px-10 py-3 bg-brand text-white rounded-xl font-semibold text-xs uppercase tracking-widest shadow-sm shadow-brand-line hover:bg-brand transition-all disabled:opacity-60">{isSavingQuote?'Saving…':'Save Quotation'}</button>
+            <button disabled={isSavingQuote||loadingTemplate} onClick={handleSaveQuote} className="px-10 py-3 bg-brand text-white rounded-xl font-semibold text-xs uppercase tracking-widest shadow-sm shadow-brand-line hover:bg-brand transition-all disabled:opacity-60">{isSavingQuote?'Savingâ€¦':'Save Quotation'}</button>
           </div>
         </header>
 
         <div className="p-4 md:p-8 space-y-8 overflow-y-auto custom-scrollbar">
           {/* LEAD CONTEXT SUMMARY BANNER */}
-          <div className="bg-inverse text-white p-5 rounded-xl shadow-sm space-y-4">
+          <div className="bg-surface border border-line text-content p-5 rounded-xl shadow-sm space-y-4">
              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-line pb-4">
                 <div>
                   <span className="text-xs font-semibold text-brand-ink uppercase tracking-widest block mb-1">CUSTOMER REQS</span>
-                  <h3 className="text-xl font-semibold tracking-tight">{lead.name} — {lead.destination} ({lead.durationDays || 7} Days)</h3>
+                  <h3 className="text-xl font-semibold tracking-tight">{lead.name} â€” {lead.destination} ({lead.durationDays || 7} Days)</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-white/10 text-white rounded-lg text-xs font-bold">👥 {lead.travelers?.adults || 2} Adults{lead.travelers?.children ? `, ${lead.travelers.children} Children` : ''}</span>
+                  <span className="px-3 py-1 bg-subtle border border-line text-content rounded-lg text-xs font-bold">ðŸ‘¥ {lead.travelers?.adults || 2} Adults{lead.travelers?.children ? `, ${lead.travelers.children} Children` : ''}</span>
                   {lead.travelers?.childAges && lead.travelers.childAges.length > 0 && (
-                    <span className="px-3 py-1 bg-brand/20 text-brand-ink rounded-lg text-xs font-bold border border-brand-line/30">👶 Ages: {lead.travelers.childAges.join(', ')} yrs</span>
+                    <span className="px-3 py-1 bg-brand/20 text-brand-ink rounded-lg text-xs font-bold border border-brand-line/30">ðŸ‘¶ Ages: {lead.travelers.childAges.join(', ')} yrs</span>
                   )}
-                  <span className="px-3 py-1 bg-white/10 text-white rounded-lg text-xs font-bold">⭐ {lead.hotelCategory || '4 Star'}</span>
-                  <span className="px-3 py-1 bg-white/10 text-white rounded-lg text-xs font-bold">🚗 Cab: {lead.includeCab || 'Yes'}</span>
-                  {lead.englishDriver && <span className="px-3 py-1 bg-success-strong/20 text-success-ink rounded-lg text-xs font-bold border border-success-line/30">🗣️ English Driver</span>}
+                  <span className="px-3 py-1 bg-subtle border border-line text-content rounded-lg text-xs font-bold">â­ {lead.hotelCategory || '4 Star'}</span>
+                  <span className="px-3 py-1 bg-subtle border border-line text-content rounded-lg text-xs font-bold">ðŸš— Cab: {lead.includeCab || 'Yes'}</span>
+                  {lead.englishDriver && <span className="px-3 py-1 bg-success-strong/20 text-success-ink rounded-lg text-xs font-bold border border-success-line/30">ðŸ—£ï¸ English Driver</span>}
                 </div>
              </div>
              {lead.otherInfo && (
-               <p className="text-sm text-slate-300 italic leading-relaxed font-medium">💬 "{lead.otherInfo}"</p>
+               <p className="text-sm text-secondary italic leading-relaxed font-medium">ðŸ’¬ "{lead.otherInfo}"</p>
              )}
           </div>
 
@@ -460,7 +460,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
           <section className="bg-brand-soft/50 p-5 rounded-xl border border-brand-line/50 space-y-6">
              <div className="flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
                 <div>
-                   <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-widest">Intelligent Library Search</h4>{loadingTemplate&&<p role="status" className="text-sm text-secondary">Loading itinerary images…</p>}
+                   <h4 className="text-xs font-semibold text-brand-ink uppercase tracking-widest">Intelligent Library Search</h4>{loadingTemplate&&<p role="status" className="text-sm text-secondary">Loading itinerary imagesâ€¦</p>}
                    <p className="text-sm text-secondary font-medium">Search past quotations to use as templates</p>
                 </div>
                 <div className="flex bg-surface p-1 rounded-xl border border-line">
@@ -544,7 +544,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
             </div>
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                 <PriceInput label="Final Selling Price (₹)" value={quote.finalSellingPrice} onChange={v => setQuote({...quote, finalSellingPrice: v})} colorClass="text-success-ink" />
+                 <PriceInput label="Final Selling Price (â‚¹)" value={quote.finalSellingPrice} onChange={v => setQuote({...quote, finalSellingPrice: v})} colorClass="text-success-ink" />
                  <PriceInput label="Crossed-out price uplift (%)" value={quote.discountPercentage} onChange={v => setQuote({...quote, discountPercentage: v})} colorClass="text-danger-ink" icon="%" />
               </div>
               {(() => {
@@ -557,16 +557,16 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                   <div className="p-4 bg-danger-soft/70 border border-danger-line rounded-xl flex items-center justify-between text-sm">
                     <div>
                       <span className="font-bold text-secondary block text-xs uppercase tracking-wider">Crossed-out price</span>
-                      <span className="font-semibold text-content line-through">₹{mrp.toLocaleString('en-IN')}</span>
+                      <span className="font-semibold text-content line-through">â‚¹{mrp.toLocaleString('en-IN')}</span>
                     </div>
                     <div className="text-center">
                       <span className="px-2.5 py-1 bg-danger-strong text-white font-semibold text-xs rounded-lg uppercase tracking-wider">
-                        Save ₹{savings.toLocaleString('en-IN')}
+                        Save â‚¹{savings.toLocaleString('en-IN')}
                       </span>
                     </div>
                     <div className="text-right">
                       <span className="font-bold text-success-ink block text-xs uppercase tracking-wider">Actual package price</span>
-                      <span className="font-semibold text-success-ink text-sm">₹{finalP.toLocaleString('en-IN')}</span>
+                      <span className="font-semibold text-success-ink text-sm">â‚¹{finalP.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                 );
@@ -578,11 +578,11 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
           {saveError && <p role="alert" className="rounded-xl bg-danger-soft p-4 font-semibold text-danger-ink">{saveError}</p>}
           {/* HOSPITALITY MAP */}
           <section>
-            <SectionHeader title="Hospitality & Stay Plan" icon="🏨" />
+            <SectionHeader title="Hospitality & Stay Plan" icon="ðŸ¨" />
             <div className="space-y-6">
                {quote.hotels.map((hotel, idx) => (
                   <div key={idx} className="bg-canvas p-6 rounded-xl border border-line space-y-4 relative group">
-                    <button onClick={() => setQuote({...quote, hotels: quote.hotels.filter((_, i) => i !== idx)})} className="absolute -right-2 -top-2 w-8 h-8 bg-surface border border-line rounded-full text-danger-ink flex items-center justify-center shadow-sm opacity-100 transition-opacity">✕</button>
+                    <button onClick={() => setQuote({...quote, hotels: quote.hotels.filter((_, i) => i !== idx)})} className="absolute -right-2 -top-2 w-8 h-8 bg-surface border border-line rounded-full text-danger-ink flex items-center justify-center shadow-sm opacity-100 transition-opacity">âœ•</button>
                     
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div className="space-y-1.5">
@@ -652,7 +652,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                             <option value="Eco Resort & Camp">Eco Resort & Camp</option>
                             <option value="Budget Stay">Budget Stay</option>
                             <option value="Homestay">Homestay</option>
-                            <option value="__custom__">✏️ + Custom (Type manually)...</option>
+                            <option value="__custom__">âœï¸ + Custom (Type manually)...</option>
                           </select>
                         )}
                       </div>
@@ -681,7 +681,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
 
           {/* INCLUSIONS MATRIX */}
           <section>
-            <SectionHeader title="Inclusions Atlas" icon="📦" />
+            <SectionHeader title="Inclusions Atlas" icon="ðŸ“¦" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-2 bg-canvas/50 p-8 rounded-xl border border-line">
                 <InclusionRow label="Accommodation (Single)" item={quote.inclusions.accommodation.single} onChange={v => handleUpdateInclusion('accommodation', 'single', v.included)} />
                 <InclusionRow label="Accommodation (Double)" item={quote.inclusions.accommodation.double} onChange={v => handleUpdateInclusion('accommodation', 'double', v.included)} />
@@ -698,7 +698,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
 
           {/* CUSTOM INCLUSIONS & EXCLUSIONS & TERMS */}
           <section className="space-y-6">
-            <SectionHeader title="Custom Inclusions, Exclusions & Terms" icon="✏️" />
+            <SectionHeader title="Custom Inclusions, Exclusions & Terms" icon="âœï¸" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <div className="space-y-2">
                   <label className="block text-xs font-semibold text-success-ink uppercase tracking-widest">Additional Custom Inclusions (One per line or comma-separated)</label>
@@ -761,7 +761,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
           <section>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                <div>
-                  <SectionHeader title="Day-wise Itinerary" icon="🗺️" />
+                  <SectionHeader title="Day-wise Itinerary" icon="ðŸ—ºï¸" />
                   <span className="text-xs font-semibold text-brand-ink bg-brand-soft px-3 py-1 rounded-lg uppercase tracking-wider mt-1 inline-block">
                     {quote.nights ?? Math.max(0, quote.itinerary.length - 1)} Nights / {quote.itinerary.length} Days (Auto-Updated)
                   </span>
@@ -781,7 +781,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                     disabled={isGeneratingAI} 
                     className="px-5 py-2.5 bg-brand text-white rounded-xl text-xs font-semibold uppercase tracking-widest shadow-sm flex items-center gap-2 hover:bg-brand disabled:opacity-50 transition-all"
                   >
-                    {isGeneratingAI ? 'GENERATING...' : '✨ GENERATE WITH AI'}
+                    {isGeneratingAI ? 'GENERATING...' : 'âœ¨ GENERATE WITH AI'}
                   </button>
                </div>
             </div>
@@ -822,7 +822,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                             </button>
 
                             <label
-                              className="p-1.5 rounded-xl bg-subtle hover:bg-hover text-content dark:text-zinc-300 transition-colors cursor-pointer flex items-center justify-center shrink-0 border border-line "
+                              className="p-1.5 rounded-xl bg-subtle hover:bg-hover text-content transition-colors cursor-pointer flex items-center justify-center shrink-0 border border-line "
                               title="Upload image directly from device for this day"
                             >
                               <Upload className="w-3.5 h-3.5" />
@@ -845,7 +845,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                                 className="px-3 py-1.5 bg-danger-soft text-danger-ink hover:bg-danger-strong hover:text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shrink-0 cursor-pointer"
                                 title="Delete this day"
                               >
-                                🗑️ Remove Day
+                                ðŸ—‘ï¸ Remove Day
                               </button>
                             )}
                           </div>
@@ -922,7 +922,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                                      className={`px-2 py-0.5 rounded-lg text-xs font-bold shrink-0 transition-colors ${
                                        (c === 'All' && !photoSearchQuery) || photoSearchQuery.toLowerCase() === c!.toLowerCase()
                                          ? 'bg-brand text-on-brand'
-                                         : 'bg-inverse text-slate-300 hover:bg-inverse'
+                                         : 'bg-subtle text-secondary hover:bg-hover hover:text-content'
                                      }`}
                                    >
                                      {c}
@@ -977,7 +977,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                                      </div>
                                      <div className="p-1 bg-inverse/95 text-center">
                                        <span className="text-xs font-semibold text-brand-ink group-hover:underline">
-                                         ✓ Add to Day {day.day}
+                                         âœ“ Add to Day {day.day}
                                        </span>
                                      </div>
                                    </div>
@@ -1063,7 +1063,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
                       itinerary: daysWithImages
                     }
                   });
-                  alert(`✅ Draft itinerary saved successfully with attached photos to "Saved Itineraries" section with title:\n\n"${title}"`);
+                  alert(`âœ… Draft itinerary saved successfully with attached photos to "Saved Itineraries" section with title:\n\n"${title}"`);
                 } catch (err) {
                   console.error('Failed to save draft to templates:', err);
                   alert('Failed to save itinerary template.');
@@ -1071,7 +1071,7 @@ const GiveQuoteView: React.FC<GiveQuoteViewProps> = ({ lead, allLeads, editQuote
               }} 
               className="px-8 py-4 bg-success-strong hover:bg-success-strong text-white rounded-xl font-semibold text-xs uppercase tracking-widest shadow-sm shadow-success-line/20 transition-all flex items-center gap-2"
             >
-              <span>💾</span>
+              <span>ðŸ’¾</span>
               <span>Save Draft to Saved Itineraries</span>
             </button>
 

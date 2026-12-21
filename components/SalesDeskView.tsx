@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Agent, Lead, UserAccount } from '../types';
 import { 
   Users2, 
@@ -132,7 +132,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
               <Users2 size={20} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-content dark:text-white tracking-tight flex items-center gap-2">
+              <h2 className="text-xl font-bold text-content tracking-tight flex items-center gap-2">
                 <span>Sales Desk</span>
                 <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 bg-brand-soft text-brand-ink rounded-full border border-brand-line ">
                   Representatives Roster
@@ -149,7 +149,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
           {onOpenNewInquiry && (
             <button
               onClick={onOpenNewInquiry}
-              className="px-3.5 py-2 bg-surface border border-line hover:bg-canvas text-content dark:text-zinc-200 rounded-xl text-sm font-medium transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-surface border border-line hover:bg-canvas text-content rounded-xl text-sm font-medium transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer"
             >
               <Plus size={14} className="text-secondary" />
               <span>New Inquiry</span>
@@ -173,7 +173,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
         <div className="bg-surface p-4 rounded-xl border border-line shadow-2xs">
           <p className="text-xs font-medium text-muted uppercase tracking-wider">Sales Experts</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-xl font-bold text-content dark:text-white">{agents.length}</span>
+            <span className="text-xl font-bold text-content">{agents.length}</span>
             <span className="text-xs text-brand-ink bg-brand-soft px-1.5 py-0.5 rounded font-medium">Team</span>
           </div>
         </div>
@@ -181,7 +181,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
         <div className="bg-surface p-4 rounded-xl border border-line shadow-2xs">
           <p className="text-xs font-medium text-muted uppercase tracking-wider">Total Leads</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-xl font-bold text-content dark:text-white">{teamMetrics.totalLeads}</span>
+            <span className="text-xl font-bold text-content">{teamMetrics.totalLeads}</span>
             <span className="text-xs text-secondary bg-subtle px-1.5 py-0.5 rounded font-medium">In CRM</span>
           </div>
         </div>
@@ -224,7 +224,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
       {/* Representatives Selector Roster */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-semibold text-content dark:text-zinc-300 uppercase tracking-wider">
+          <label className="text-sm font-semibold text-content uppercase tracking-wider">
             Select Representative
           </label>
           <span className="text-xs text-muted">
@@ -239,7 +239,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
             className={`px-4 py-3 rounded-xl border transition-all shrink-0 text-left cursor-pointer flex items-center gap-3 ${
               selectedAgentId === 'ALL'
                 ? 'bg-inverse text-white border-line shadow-sm'
-                : 'bg-surface border-line hover:bg-canvas text-content dark:text-zinc-200'
+                : 'bg-surface border-line hover:bg-canvas text-content'
             }`}
           >
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
@@ -270,7 +270,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                 className={`px-3.5 py-3 rounded-xl border transition-all shrink-0 text-left cursor-pointer flex items-center gap-3 ${
                   isSelected
                     ? 'bg-brand text-white border-brand-line shadow-sm shadow-brand-line/20 ring-2 ring-brand-line/30'
-                    : 'bg-surface border-line hover:border-brand-line text-content dark:text-zinc-200 hover:shadow-2xs'
+                    : 'bg-surface border-line hover:border-brand-line text-content hover:shadow-2xs'
                 }`}
               >
                 {agent.avatar ? (
@@ -398,7 +398,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
             }
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full bg-canvas border border-line rounded-xl pl-9 pr-3 py-2 text-sm text-content dark:text-zinc-200 outline-none focus:border-brand-line focus:bg-surface transition-all"
+            className="w-full bg-canvas border border-line rounded-xl pl-9 pr-3 py-2 text-sm text-content outline-none focus:border-brand-line focus:bg-surface transition-all"
           />
         </div>
 
@@ -431,7 +431,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
       <div className="bg-surface rounded-xl border border-line overflow-hidden shadow-2xs">
         <div className="px-5 py-3.5 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h4 className="text-sm font-bold text-content dark:text-white">
+            <h4 className="text-sm font-bold text-content">
               {activeAgent ? `${activeAgent.name}'s Assigned Leads` : 'All Assigned Leads'}
             </h4>
             <span className="text-xs font-semibold px-2 py-0.5 bg-subtle text-secondary rounded-full">
@@ -454,7 +454,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
               <Users2 size={24} />
             </div>
             <div className="max-w-xs mx-auto">
-              <h5 className="text-sm font-semibold text-content dark:text-zinc-200">No leads found</h5>
+              <h5 className="text-sm font-semibold text-content">No leads found</h5>
               <p className="text-sm text-muted mt-1">
                 {activeAgent
                   ? `There are currently no matching leads assigned to ${activeAgent.name}.`
@@ -498,13 +498,13 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                       {/* Client & Trip ID */}
                       <td className="py-3 px-4">
                         <div>
-                          <p className="font-semibold text-content dark:text-white hover:text-brand-ink transition-colors cursor-pointer" onClick={() => onSelectLead(lead)}>
+                          <p className="font-semibold text-content hover:text-brand-ink transition-colors cursor-pointer" onClick={() => onSelectLead(lead)}>
                             {lead.name}
                           </p>
                           <div className="flex items-center gap-2 mt-0.5 text-xs text-secondary ">
                             <span className="font-mono text-brand-ink font-semibold">{lead.tripId}</span>
                             {lead.phone && (
-                              <span className="text-muted">· {lead.phone}</span>
+                              <span className="text-muted">Â· {lead.phone}</span>
                             )}
                           </div>
                         </div>
@@ -513,7 +513,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                       {/* Destination & Dates */}
                       <td className="py-3 px-4">
                         <div>
-                          <div className="flex items-center gap-1 font-medium text-content dark:text-zinc-200">
+                          <div className="flex items-center gap-1 font-medium text-content">
                             <MapPin size={12} className="text-danger-ink shrink-0" />
                             <span>{lead.destination || 'Not Specified'}</span>
                           </div>
@@ -525,7 +525,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
 
                       {/* Duration / Pax */}
                       <td className="py-3 px-4">
-                        <div className="text-xs text-content dark:text-zinc-300">
+                        <div className="text-xs text-content">
                           <p className="font-medium">{lead.durationDays ? `${lead.durationDays} Days` : 'Flexible'}</p>
                           <p className="text-muted mt-0.5">
                             {lead.travelers ? `${lead.travelers.adults} Adults${lead.travelers.children ? `, ${lead.travelers.children} Ch.` : ''}` : '2 Adults'}
@@ -553,7 +553,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                               value={lead.assignedTo || ''}
                               disabled={isReassigning}
                               onChange={(e) => handleReassign(lead.id, e.target.value)}
-                              className="text-sm bg-canvas border border-line rounded-md px-1.5 py-1 text-content dark:text-zinc-300 font-medium outline-none focus:border-brand-line cursor-pointer disabled:opacity-50"
+                              className="text-sm bg-canvas border border-line rounded-md px-1.5 py-1 text-content font-medium outline-none focus:border-brand-line cursor-pointer disabled:opacity-50"
                               title="Reassign to another sales representative"
                             >
                               {agents.map(a => (
@@ -561,7 +561,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                               ))}
                             </select>
                           ) : (
-                            <span className="font-medium text-content dark:text-zinc-200 truncate max-w-[110px]">
+                            <span className="font-medium text-content truncate max-w-[110px]">
                               {leadAgent.name}
                             </span>
                           )}
@@ -605,7 +605,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => onSelectLead(lead)}
-                            className="px-2.5 py-1 bg-subtle hover:bg-hover text-content dark:text-zinc-200 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                            className="px-2.5 py-1 bg-subtle hover:bg-hover text-content rounded-lg text-xs font-medium transition-colors cursor-pointer"
                           >
                             Details
                           </button>

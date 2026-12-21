@@ -7,6 +7,7 @@ interface RateLimitRecord {
 }
 
 const rateLimitStore: Record<string, RateLimitRecord> = {};
+let rateLimitPruneCounter = 0;
 
 /**
  * Security Headers Middleware — Protects against XSS, Clickjacking, MIME sniffing & drive-by attacks
@@ -48,6 +49,13 @@ export function rateLimiterMiddleware(maxRequests: number = 200, windowMs: numbe
     const ip = req.ip || req.socket.remoteAddress || 'unknown-ip';
     const key = `${ip}:${req.baseUrl || req.path}`;
     const now = Date.now();
+    rateLimitPruneCounter++;
+    if (rateLimitPruneCounter >= 500) {
+      rateLimitPruneCounter = 0;
+      for (const k of Object.keys(rateLimitStore)) {
+        if (rateLimitStore[k].resetAt <= now) delete rateLimitStore[k];
+      }
+    }
 
     if (!rateLimitStore[key] || now > rateLimitStore[key].resetAt) {
       rateLimitStore[key] = {

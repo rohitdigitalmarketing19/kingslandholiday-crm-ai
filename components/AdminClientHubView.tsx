@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Lead, Agent } from '../types';
 import { ClientDocumentsSection } from './ClientDocumentsSection';
 import { ClientDetailsSection } from './ClientDetailsSection';
@@ -70,7 +70,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
               {activeTab === 'documents' ? <FolderLock size={20} /> : <UserCheck size={20} />}
             </div>
             <div>
-              <h1 className="text-xl font-bold text-content dark:text-zinc-100 flex items-center gap-2">
+              <h1 className="text-xl font-bold text-content flex items-center gap-2">
                 {activeTab === 'documents' ? 'Client Documents Desk' : 'Client Details & Public Intake Links'}
                 <span className="text-sm font-semibold px-2 py-0.5 rounded-full bg-brand-soft text-brand-ink border border-brand-line ">
                   {convertedLeads.length} Converted Leads
@@ -92,8 +92,8 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
             onClick={() => setActiveTab('documents')}
             className={`px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'documents'
-                ? 'bg-surface text-content dark:text-white shadow-xs'
-                : 'text-secondary hover:text-content dark:hover:text-white'
+                ? 'bg-surface text-content shadow-xs'
+                : 'text-secondary hover:text-content'
             }`}
           >
             <FolderLock size={15} className={activeTab === 'documents' ? 'text-brand-ink ' : ''} />
@@ -104,8 +104,8 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
             onClick={() => setActiveTab('client_details')}
             className={`px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'client_details'
-                ? 'bg-surface text-content dark:text-white shadow-xs'
-                : 'text-secondary hover:text-content dark:hover:text-white'
+                ? 'bg-surface text-content shadow-xs'
+                : 'text-secondary hover:text-content'
             }`}
           >
             <UserCheck size={15} className={activeTab === 'client_details' ? 'text-brand-ink ' : ''} />
@@ -119,7 +119,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
           <div className="w-14 h-14 bg-warning-soft text-warning-ink rounded-xl flex items-center justify-center mx-auto">
             <ShieldCheck size={28} />
           </div>
-          <h3 className="text-base font-bold text-content dark:text-zinc-100">No Converted Leads Yet</h3>
+          <h3 className="text-base font-bold text-content">No Converted Leads Yet</h3>
           <p className="text-sm text-secondary leading-relaxed">
             Client Documents and Client Details are activated once a lead reaches the <strong>Converted</strong> status (Closed Won).
             Convert an active lead from <strong>All Leads</strong> or accept a proposal to start managing client documents.
@@ -130,7 +130,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
           {/* Left Column: Converted Leads Selector */}
           <div className="lg:col-span-4 bg-surface rounded-xl border border-line p-4 space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-content dark:text-zinc-100 uppercase tracking-wider">
+              <h2 className="text-sm font-bold text-content uppercase tracking-wider">
                 Select Converted Lead
               </h2>
               <span className="text-xs font-mono text-muted">
@@ -146,7 +146,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                 placeholder="Search trip ID, client, destination..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-canvas border border-line rounded-xl text-sm text-content dark:text-zinc-100 outline-none focus:border-brand-line"
+                className="w-full pl-9 pr-3 py-2 bg-canvas border border-line rounded-xl text-sm text-content outline-none focus:border-brand-line"
               />
             </div>
 
@@ -170,7 +170,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                         <span className="text-xs font-mono font-bold text-brand-ink bg-brand-soft px-1.5 py-0.5 rounded">
                           #{lead.tripId}
                         </span>
-                        <span className="text-sm font-bold text-content dark:text-zinc-100 truncate">
+                        <span className="text-sm font-bold text-content truncate">
                           {lead.name}
                         </span>
                       </div>
@@ -179,7 +179,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                           <MapPin size={11} className="text-brand-ink shrink-0" />
                           <span className="truncate">{lead.destination || 'India'}</span>
                         </span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span>{lead.travelers?.adults || 2}A{lead.travelers?.children ? `+${lead.travelers.children}C` : ''}</span>
                       </div>
                     </div>
@@ -210,16 +210,16 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-content dark:text-zinc-100">{selectedLead.name}</h3>
+                        <h3 className="text-sm font-bold text-content">{selectedLead.name}</h3>
                         <span className="text-xs font-mono text-secondary ">#{selectedLead.tripId}</span>
                         <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-soft text-brand-ink border border-brand-line ">
                           Converted
                         </span>
                       </div>
                       <p className="text-sm text-secondary mt-0.5 flex items-center gap-3">
-                        <span>📱 {selectedLead.phone || 'No phone'}</span>
-                        <span>✉️ {selectedLead.email || 'No email'}</span>
-                        <span>📍 {selectedLead.destination || 'Unassigned'}</span>
+                        <span>ðŸ“± {selectedLead.phone || 'No phone'}</span>
+                        <span>âœ‰ï¸ {selectedLead.email || 'No email'}</span>
+                        <span>ðŸ“ {selectedLead.destination || 'Unassigned'}</span>
                       </p>
                     </div>
                   </div>
@@ -228,7 +228,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onViewProposal(selectedLead)}
-                      className="px-3 py-1.5 bg-subtle hover:bg-hover text-content dark:text-zinc-200 text-sm font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 bg-subtle hover:bg-hover text-content text-sm font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       <FileText size={13} />
                       <span>View Proposal</span>

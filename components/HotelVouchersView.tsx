@@ -502,14 +502,14 @@ export const HotelVouchersView: React.FC<HotelVouchersViewProps> = ({
       )}
 
       {/* Top Banner & Header */}
-      <div className="p-6 rounded-xl bg-inverse text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-6 rounded-xl bg-surface border border-line text-content shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-warning-ink font-bold text-sm uppercase tracking-wider">
             <Building2 className="w-4 h-4 text-warning-ink" />
             <span>Supplier & Hotel Partner Documents Desk</span>
           </div>
-          <h2 className="text-2xl font-semibold text-white mt-1">Hotel-Side Vouchers Desk</h2>
-          <p className="text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+          <h2 className="text-2xl font-semibold text-content mt-1">Hotel-Side Vouchers Desk</h2>
+          <p className="text-sm text-secondary mt-1 max-w-2xl leading-relaxed">
             Upload the <strong>actual hotel vouchers and confirmation documents received directly from the hotel side</strong>. If a hotel forgot to send their voucher, click <strong>"Send Mail to Hotel"</strong> to dispatch an instant reminder with the hotel name and booking details.
           </p>
         </div>
@@ -517,7 +517,7 @@ export const HotelVouchersView: React.FC<HotelVouchersViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={toggleExpandAll}
-            className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 text-sm font-bold"
+            className="p-2.5 rounded-xl bg-subtle hover:bg-hover border border-line text-content transition-all cursor-pointer flex items-center gap-1.5 text-sm font-bold"
             title="Expand / Collapse All Lead Rows"
           >
             <ChevronsUpDown className="w-4 h-4" />
@@ -526,7 +526,7 @@ export const HotelVouchersView: React.FC<HotelVouchersViewProps> = ({
           
           <button
             onClick={loadData}
-            className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 text-sm font-bold"
+            className="p-2.5 rounded-xl bg-subtle hover:bg-hover border border-line text-content transition-all cursor-pointer flex items-center gap-1.5 text-sm font-bold"
             title="Refresh Vouchers"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -694,7 +694,7 @@ export const HotelVouchersView: React.FC<HotelVouchersViewProps> = ({
       {/* Main Content: Customer Package Rows (DEFAULT CLOSED / COLLAPSED) */}
       {filteredGroups.length === 0 ? (
         <div className="p-12 text-center bg-surface border border-line rounded-xl space-y-3">
-          <Hotel className="w-12 h-12 text-slate-300 mx-auto animate-bounce" />
+          <Hotel className="w-12 h-12 text-muted mx-auto animate-bounce" />
           <h4 className="text-base font-bold text-content">No Package Bookings Found</h4>
           <p className="text-sm text-secondary max-w-md mx-auto">
             No hotel packages match your search.
@@ -718,14 +718,14 @@ export const HotelVouchersView: React.FC<HotelVouchersViewProps> = ({
                 {/* Customer Header Row (Click to open/close) */}
                 <div 
                   className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer select-none transition-colors ${
-                    isFullyUploaded ? 'bg-gradient-to-r from-success-soft/40 via-white to-line/50 hover:bg-success-soft/60' : 'bg-canvas/70 hover:bg-subtle/80'
+                    isFullyUploaded ? 'bg-success-soft/50 hover:bg-success-soft/70' : 'bg-canvas/70 hover:bg-subtle/80'
                   }`}
                   onClick={() => toggleCustomerExpand(group.customerId)}
                 >
                   {/* Left: Guest & Booking Identity */}
                   <div className="flex items-start sm:items-center gap-3.5">
                     <div className={`w-11 h-11 rounded-xl flex items-center justify-center font-semibold text-sm shrink-0 shadow-xs ${
-                      isFullyUploaded ? 'bg-success-strong text-white' : 'bg-inverse text-white'
+                      isFullyUploaded ? 'bg-success-strong text-white' : 'bg-brand text-on-brand'
                     }`}>
                       {group.customerName.charAt(0).toUpperCase()}
                     </div>

@@ -12,7 +12,7 @@
   --color-surface: var(--surface);
   --color-subtle: var(--surface-raised);
   --color-hover: var(--surface-hover);
-  --color-inverse: #0f172a;
+  --color-inverse: var(--surface-inverse);
   --color-content: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
@@ -27,19 +27,19 @@
   --color-success-soft: var(--success-soft);
   --color-success-ink: var(--success-ink);
   --color-success-line: var(--success-line);
-  --color-success-strong: #047857;
+  --color-success-strong: var(--success-strong);
   --color-warning-soft: var(--warning-soft);
   --color-warning-ink: var(--warning-ink);
   --color-warning-line: var(--warning-line);
-  --color-warning-strong: #92400e;
+  --color-warning-strong: var(--warning-strong);
   --color-danger-soft: var(--danger-soft);
   --color-danger-ink: var(--danger-ink);
   --color-danger-line: var(--danger-line);
-  --color-danger-strong: #b91c1c;
+  --color-danger-strong: var(--danger-strong);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
   --color-info-line: var(--info-line);
-  --color-info-strong: #0369a1;
+  --color-info-strong: var(--info-strong);
 }
 
 :root {
@@ -48,6 +48,7 @@
   --surface-muted: #f8fafc;
   --surface-raised: #f1f5f9;
   --surface-hover: #e2e8f0;
+  --surface-inverse: #0f172a;
   --surface-sidebar: var(--surface);
   --text-primary: #0f172a;
   --text-secondary: #475569;
@@ -63,15 +64,19 @@
   --success-soft: #ecfdf5;
   --success-ink: #047857;
   --success-line: #a7f3d0;
+  --success-strong: #047857;
   --warning-soft: #fffbeb;
   --warning-ink: #92400e;
   --warning-line: #fde68a;
+  --warning-strong: #b45309;
   --danger-soft: #fef2f2;
   --danger-ink: #b91c1c;
   --danger-line: #fecaca;
+  --danger-strong: #b91c1c;
   --info-soft: #f0f9ff;
   --info-ink: #0369a1;
   --info-line: #bae6fd;
+  --info-strong: #0369a1;
 }
 
 html.dark {
@@ -80,26 +85,34 @@ html.dark {
   --surface-muted: #0f172a;
   --surface-raised: #253247;
   --surface-hover: #334155;
+  --surface-inverse: #020617;
+  --surface-sidebar: #162032;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
   --border: #334155;
   --control-border: #64748b;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
   --brand-ink: #93c5fd;
   --brand-soft: #172e50;
   --brand-line: #36577e;
   --success-soft: #12372f;
   --success-ink: #6ee7b7;
   --success-line: #286352;
+  --success-strong: #059669;
   --warning-soft: #3b2e1b;
   --warning-ink: #fcd34d;
   --warning-line: #786037;
+  --warning-strong: #d97706;
   --danger-soft: #42252e;
   --danger-ink: #fda4af;
   --danger-line: #804552;
+  --danger-strong: #dc2626;
   --info-soft: #173447;
   --info-ink: #7dd3fc;
   --info-line: #31647f;
+  --info-strong: #0284c7;
 }
 
 @layer base {

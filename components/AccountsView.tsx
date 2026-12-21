@@ -663,14 +663,14 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
       )}
 
       {/* Top Banner & Title */}
-      <div className="p-6 rounded-xl bg-inverse text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-6 rounded-xl bg-surface border border-line text-content shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-warning-ink font-bold text-sm uppercase tracking-wider">
             <Briefcase className="w-4 h-4 text-warning-ink" />
             <span>Kingsland Financial Management</span>
           </div>
-          <h2 className="text-2xl font-semibold text-white mt-1">Accounts & Settlement Desk</h2>
-          <p className="text-sm text-muted mt-0.5 max-w-2xl leading-relaxed">
+          <h2 className="text-2xl font-semibold text-content mt-1">Accounts & Settlement Desk</h2>
+          <p className="text-sm text-secondary mt-0.5 max-w-2xl leading-relaxed">
             Professional accounting ledger for <strong>completed trips only</strong>. Click any row to inspect the complete financial audit, including multi-hotel vouchers, paid/pending status, payment timestamps, and cab settlements.
           </p>
         </div>
@@ -678,7 +678,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
         <div className="flex items-center gap-2.5">
           <button
             onClick={loadCompletedTrips}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
+            className="p-2 rounded-xl bg-subtle hover:bg-hover border border-line text-secondary hover:text-content transition-all cursor-pointer"
             title="Refresh Ledger"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -686,7 +686,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center gap-2 border border-white/20 transition-all cursor-pointer shadow-sm"
+            className="px-4 py-2.5 rounded-xl bg-subtle hover:bg-hover text-content font-bold text-sm flex items-center gap-2 border border-line transition-all cursor-pointer shadow-2xs"
           >
             <FileSpreadsheet className="w-4 h-4 text-success-ink" />
             <span>Export Accounts Ledger</span>
@@ -747,19 +747,19 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
         </div>
 
         {/* Card 4: Collected less supplier payments */}
-        <div className="p-5 rounded-xl bg-inverse text-white shadow-sm space-y-2">
+        <div className="p-5 rounded-xl bg-surface border border-line text-content shadow-sm space-y-2">
           <div className="flex items-center justify-between text-brand-ink">
             <span className="text-xs font-bold uppercase tracking-wider">Collected less supplier payments</span>
-            <div className="p-2 rounded-xl bg-white/10 text-warning-ink">
+            <div className="p-2 rounded-xl bg-warning-soft text-warning-ink border border-warning-line">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <div className="text-2xl font-semibold text-white font-mono">
+          <div className="text-2xl font-semibold text-content font-mono">
             ₹{metrics.netProfit.toLocaleString('en-IN')}
           </div>
           <div className="text-xs text-warning-ink font-bold flex items-center justify-between">
             <span>Realized Margin:</span>
-            <span className="px-2 py-0.5 rounded-md bg-warning-strong/20 border border-warning-line/30">
+            <span className="px-2 py-0.5 rounded-md bg-warning-soft border border-warning-line">
               {metrics.profitMargin}% Gross Margin
             </span>
           </div>
@@ -828,7 +828,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
             
             {/* Table Header */}
             <thead>
-              <tr className="bg-inverse text-white font-semibold border-b border-line uppercase tracking-wider text-xs">
+              <tr className="bg-subtle text-secondary font-semibold border-b border-line uppercase tracking-wider text-xs">
                 <th className="py-4 px-4 whitespace-nowrap">Booking Code & Guest</th>
                 <th className="py-4 px-4 whitespace-nowrap">Travel Dates</th>
                 <th className="py-4 px-4 whitespace-nowrap">Customer Inflow</th>
@@ -844,7 +844,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
               {filteredTrips.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-14 text-center text-secondary space-y-2">
-                    <Briefcase className="w-9 h-9 mx-auto text-slate-300" />
+                    <Briefcase className="w-9 h-9 mx-auto text-muted" />
                     <p className="font-bold text-base text-content">No Completed Trips in Accounts</p>
                     <p className="text-sm text-muted max-w-md mx-auto">
                       Only trips marked as <strong>'Completed'</strong> in the Operations Desk appear in this financial audit ledger.
@@ -881,7 +881,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
                             </div>
                             <div className="text-xs text-secondary font-medium flex items-center gap-1.5 mt-0.5">
                               <span>📍 {trip.destination}</span>
-                              <span className="text-slate-300">•</span>
+                              <span className="text-muted">•</span>
                               <span className="font-mono text-secondary">{trip.phone}</span>
                             </div>
                           </div>

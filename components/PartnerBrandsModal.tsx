@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Plus, Trash2, X, Upload, Building2, Globe, Sparkles, Check } from 'lucide-react';
 import { fetchPartnerBrands, createPartnerBrand, deletePartnerBrand } from '../services/apiService';
@@ -129,7 +130,7 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-content dark:text-zinc-100 flex items-center gap-2">
+              <h3 className="text-base font-semibold text-content flex items-center gap-2">
                 <span>Working Partners & Hotel Partners</span>
                 <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-warning-soft text-warning-ink ">
                   Proposal Badges
@@ -144,7 +145,7 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-muted hover:text-content dark:hover:text-zinc-200 bg-surface border border-line cursor-pointer transition-colors"
+            className="p-2 rounded-xl text-muted hover:text-content bg-surface border border-line cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -261,7 +262,7 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
                     onChange={(e) => setLogoUrl(e.target.value)}
                     className="flex-1 px-3 py-2 rounded-xl bg-surface border border-line text-sm font-medium focus:ring-2 focus:ring-warning-line outline-none truncate"
                   />
-                  <label className="px-3 py-2 rounded-xl bg-hover hover:bg-hover text-content dark:text-zinc-200 text-sm font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
+                  <label className="px-3 py-2 rounded-xl bg-hover hover:bg-hover text-content text-sm font-bold cursor-pointer flex items-center gap-1.5 shrink-0">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Logo</span>
                     <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
@@ -284,7 +285,7 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="px-4 py-2 rounded-xl bg-subtle text-content dark:text-zinc-300 text-sm font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-subtle text-content text-sm font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -304,14 +305,14 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
                 <span className="text-sm font-bold text-secondary ">Badge Live Preview:</span>
                 <div
                   dangerouslySetInnerHTML={{
-                    __html: renderPartnerBadgeHtml({
+                    __html: sanitizeHtml(renderPartnerBadgeHtml({
                       id: 'preview',
                       name,
                       category,
                       tagline: tagline || (category === 'hotel' ? 'Hotel Partner' : 'Working Partner'),
                       brandColor,
                       logoUrl
-                    })
+                    }))
                   }}
                 />
               </div>
@@ -338,11 +339,11 @@ export const PartnerBrandsModal: React.FC<PartnerBrandsModalProps> = ({
                     <div
                       className="shrink-0"
                       dangerouslySetInnerHTML={{
-                        __html: renderPartnerBadgeHtml(item)
+                        __html: sanitizeHtml(renderPartnerBadgeHtml(item))
                       }}
                     />
                     <div className="flex flex-col min-w-0">
-                      <span className="text-sm font-bold text-content dark:text-zinc-200 truncate">{item.name}</span>
+                      <span className="text-sm font-bold text-content truncate">{item.name}</span>
                       <span className="text-xs text-muted capitalize">{item.category} partner</span>
                     </div>
                   </div>

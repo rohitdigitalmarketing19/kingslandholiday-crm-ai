@@ -1,4 +1,4 @@
-import SalesRepresentativePicker from './components/SalesRepresentativePicker';
+﻿import SalesRepresentativePicker from './components/SalesRepresentativePicker';
 import B2BDataView from './components/B2BDataView';
 import { clearProposalPdfCache } from './services/proposalPdfService';
 
@@ -89,7 +89,7 @@ interface NavItemProps {
   className?: string;
 }
 
-// NavItem component for sidebar — Executive Theme (High Contrast in Light & Dark Modes)
+// NavItem component for sidebar â€” Executive Theme (High Contrast in Light & Dark Modes)
 const NavItem: React.FC<NavItemProps> = ({ 
   id, 
   icon, 
@@ -114,8 +114,8 @@ const NavItem: React.FC<NavItemProps> = ({
         : isSubItem
         ? 'text-secondary hover:text-content hover:bg-subtle dark:hover:text-zinc-200 pl-9'
         : isExpert
-        ? (active ? 'bg-brand text-on-brand font-bold' : 'text-content hover:bg-subtle hover:text-content dark:text-zinc-300 dark:hover:text-zinc-100')
-        : 'text-content hover:bg-subtle hover:text-content dark:text-zinc-300 dark:hover:text-zinc-100'
+        ? (active ? 'bg-brand text-on-brand font-bold' : 'text-content hover:bg-subtle hover:text-content')
+        : 'text-content hover:bg-subtle hover:text-content'
     } ${className}`}
   >
     {icon && (
@@ -404,7 +404,7 @@ const App: React.FC = () => {
   // User Management Actions
   const handleAddUserAccount = async (userData: Partial<UserAccount>) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to create user accounts. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to create user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch('/api/users', {
@@ -422,7 +422,7 @@ const App: React.FC = () => {
 
   const handleUpdateUserAccount = async (id: string, userData: Partial<UserAccount>) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to update user accounts. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to update user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch(`/api/users/${id}`, {
@@ -443,7 +443,7 @@ const App: React.FC = () => {
 
   const handleDeleteUserAccount = async (id: string) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to delete user accounts. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to delete user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch(`/api/users/${id}`, { method: 'DELETE' });
@@ -575,11 +575,11 @@ const App: React.FC = () => {
 
   const openAddAgentModal = () => {
     if (currentUser.role !== 'Admin') {
-      alert('🚫 Access Restricted: Only Administrators can add sales representatives.');
+      alert('ðŸš« Access Restricted: Only Administrators can add sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: Your account is in View-Only mode.');
+      alert('ðŸš« Access Restricted: Your account is in View-Only mode.');
       return;
     }
     setEditingAgentId(null);
@@ -589,11 +589,11 @@ const App: React.FC = () => {
 
   const openEditAgentModal = (agent: Agent) => {
     if (currentUser.role !== 'Admin') {
-      alert('🚫 Access Restricted: Only Administrators can edit sales representatives.');
+      alert('ðŸš« Access Restricted: Only Administrators can edit sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: Your account is in View-Only mode.');
+      alert('ðŸš« Access Restricted: Your account is in View-Only mode.');
       return;
     }
     setEditingAgentId(agent.id);
@@ -647,7 +647,7 @@ const App: React.FC = () => {
         catch { /* Browser cache is optional; retain the successful server response. */ }
       }
     } catch (err) {
-      console.warn('⚠️ Server offline or API failed:', err);
+      console.warn('âš ï¸ Server offline or API failed:', err);
       if (typeof window !== 'undefined') {
         const cached = localStorage.getItem('kingsland_cached_agents');
         if (cached) {
@@ -824,7 +824,7 @@ const App: React.FC = () => {
   const handleFinalizeInquiry = async (immediateQuote = false) => {
     if (inquirySavingRef.current) return;
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to create inquiries. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to create inquiries. Your account is set to View-Only Mode.');
       return;
     }
     if (!formData.name || !formData.destination) {
@@ -886,7 +886,7 @@ const App: React.FC = () => {
       setIsCustomCategory(false);
       setPreviewAnalysis(null);
 
-      alert(`✅ Lead for ${newLead.name} saved successfully!`);
+      alert(`âœ… Lead for ${newLead.name} saved successfully!`);
 
       if (immediateQuote) {
         setQuotingLead(newLead);
@@ -915,7 +915,7 @@ const App: React.FC = () => {
     }
   ) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to update lead status. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to update lead status. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -931,7 +931,7 @@ const App: React.FC = () => {
 
   const handleAddNote = async (leadId: string, text: string, type: LeadNote['type']) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to add notes. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to add notes. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -950,7 +950,7 @@ const App: React.FC = () => {
 
   const handleSaveQuote = async (quote: QuoteData) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to create or edit quotations. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to create or edit quotations. Your account is set to View-Only Mode.');
       return;
     }
     if (!quotingLead) return;
@@ -961,7 +961,7 @@ const App: React.FC = () => {
       if(proposalLead?.id===updated.id)setProposalLead(updated);
       setQuotingLead(null);
       setEditQuoteId(null);
-      alert(`✅ Package Quotation "${quote.packageTitle || 'Proposal'}" saved successfully!`);
+      alert(`âœ… Package Quotation "${quote.packageTitle || 'Proposal'}" saved successfully!`);
     } catch (err: any) {
       console.error('Error saving quote:', err);
       alert(`Failed to save quote: ${err.message || 'Server error'}`);
@@ -970,7 +970,7 @@ const App: React.FC = () => {
 
   const handleDeleteQuote = async (leadId: string, quoteId: string) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: You do not have permission to delete quotations. Your account is set to View-Only Mode.');
+      alert('ðŸš« Access Restricted: You do not have permission to delete quotations. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -1029,11 +1029,11 @@ const App: React.FC = () => {
   const handleAddAgent = async (e: React.FormEvent) => {
     e.preventDefault();
     if (currentUser.role !== 'Admin') {
-      alert('🚫 Access Restricted: Only Administrators can add or edit sales representatives.');
+      alert('ðŸš« Access Restricted: Only Administrators can add or edit sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: Your account is set to View-Only mode.');
+      alert('ðŸš« Access Restricted: Your account is set to View-Only mode.');
       return;
     }
     if (!agentFormData.name.trim()) {
@@ -1079,12 +1079,12 @@ const App: React.FC = () => {
 
   const handleDeleteAgent = async (id: string) => {
     if (currentUser.role !== 'Admin') {
-      alert('🚫 Access Restricted: Only Administrators can remove sales representatives.');
+      alert('ðŸš« Access Restricted: Only Administrators can remove sales representatives.');
       setDeletingAgentId(null);
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('🚫 Access Restricted: Your account is set to View-Only mode.');
+      alert('ðŸš« Access Restricted: Your account is set to View-Only mode.');
       setDeletingAgentId(null);
       return;
     }
@@ -1140,12 +1140,12 @@ const App: React.FC = () => {
         <footer className="bg-[#F4ECE1] border-t border-[#E8E1D5] py-6 text-center text-sm text-[#7A6C5B] font-medium">
           <div className="max-w-4xl mx-auto px-4 space-y-2">
             <div className="flex flex-wrap justify-center items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#7B1D2A] border-b border-[#E3DAC8] pb-3">
-              <span>🔒 256-Bit SSL Encrypted</span>
-              <span>🛡️ PCI-DSS Level 1 Certified</span>
-              <span>⚡ Instant Confirmation</span>
-              <span>💳 Razorpay Gateway Partner</span>
+              <span>ðŸ”’ 256-Bit SSL Encrypted</span>
+              <span>ðŸ›¡ï¸ PCI-DSS Level 1 Certified</span>
+              <span>âš¡ Instant Confirmation</span>
+              <span>ðŸ’³ Razorpay Gateway Partner</span>
             </div>
-            <p className="pt-1">© {new Date().getFullYear()} Kingsland Holidays Services Pvt Ltd. All rights reserved.</p>
+            <p className="pt-1">Â© {new Date().getFullYear()} Kingsland Holidays Services Pvt Ltd. All rights reserved.</p>
             <p className="text-xs text-[#8C7E6C]">Official Secure Payment Portal for Kingsland Holidays Clients worldwide.</p>
           </div>
         </footer>
@@ -1164,7 +1164,7 @@ const App: React.FC = () => {
             </div>
             {!sidebarCollapsed && (
               <div className="leading-tight">
-                <h1 className="text-sm font-bold text-content dark:text-white tracking-tight">Kingsland</h1>
+                <h1 className="text-sm font-bold text-content tracking-tight">Kingsland</h1>
                 <span className="text-xs text-muted font-medium">Holiday CRM</span>
               </div>
             )}
@@ -1519,7 +1519,7 @@ const App: React.FC = () => {
           )}
         </div>
 
-        {/* Sidebar Footer — User Profile, Theme Switcher & Collapse */}
+        {/* Sidebar Footer â€” User Profile, Theme Switcher & Collapse */}
         <div className="mt-auto border-t border-line p-3 bg-subtle/80 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
@@ -1528,7 +1528,7 @@ const App: React.FC = () => {
               </div>
               {!sidebarCollapsed && (
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-content dark:text-zinc-100 truncate">{currentUser.name}</p>
+                  <p className="text-sm font-bold text-content truncate">{currentUser.name}</p>
                   <span className="text-xs text-secondary font-semibold block">{currentUser.role || 'Admin'}</span>
                 </div>
               )}
@@ -1539,7 +1539,7 @@ const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-1.5 rounded-lg text-content dark:text-zinc-300 hover:text-content hover:bg-hover transition-colors cursor-pointer border border-transparent hover:border-line "
+                className="p-1.5 rounded-lg text-content hover:text-content hover:bg-hover transition-colors cursor-pointer border border-transparent hover:border-line "
                 title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
               >
                 {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
@@ -1547,7 +1547,7 @@ const App: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-1.5 rounded-lg text-content dark:text-zinc-300 hover:text-danger-ink hover:bg-hover transition-colors cursor-pointer border border-transparent hover:border-line "
+                className="p-1.5 rounded-lg text-content hover:text-danger-ink hover:bg-hover transition-colors cursor-pointer border border-transparent hover:border-line "
                 title="Lock / Logout"
               >
                 <LogOut size={15} />
@@ -1557,7 +1557,7 @@ const App: React.FC = () => {
 
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="w-full flex items-center justify-center gap-2 py-1.5 rounded-lg text-content dark:text-zinc-300 hover:text-content dark:hover:text-white hover:bg-hover/90 transition-colors text-xs font-bold cursor-pointer border border-line/70 "
+            className="w-full flex items-center justify-center gap-2 py-1.5 rounded-lg text-content hover:text-content hover:bg-hover/90 transition-colors text-xs font-bold cursor-pointer border border-line/70 "
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {sidebarCollapsed ? <ChevronRight size={14} /> : <><ChevronLeft size={14} /><span>Collapse</span></>}
@@ -1572,7 +1572,7 @@ const App: React.FC = () => {
              <div className="h-4 w-px bg-hover hidden sm:block"></div>
              
              <div className="relative flex-1 max-w-sm hidden md:block">
-                <input type="text" placeholder="Search leads, trips, payments..." className="w-full bg-canvas border border-line rounded-xl px-3 pl-9 py-1.5 text-sm text-content dark:text-zinc-200 placeholder:text-muted outline-none focus:ring-1 focus:ring-brand-line/50 focus:border-brand-line transition-all" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} />
+                <input type="text" placeholder="Search leads, trips, payments..." className="w-full bg-canvas border border-line rounded-xl px-3 pl-9 py-1.5 text-sm text-content placeholder:text-muted outline-none focus:ring-1 focus:ring-brand-line/50 focus:border-brand-line transition-all" value={globalSearch} onChange={(e) => setGlobalSearch(e.target.value)} />
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted " />
              </div>
           </div>
@@ -1584,7 +1584,7 @@ const App: React.FC = () => {
                 {currentUser.name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
               <div className="text-left hidden sm:block">
-                <div className="text-sm font-semibold text-content dark:text-zinc-300 leading-tight flex items-center gap-1.5">
+                <div className="text-sm font-semibold text-content leading-tight flex items-center gap-1.5">
                   <span>{currentUser.name}</span>
                   <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-brand/10 text-brand-ink border border-brand-line/20">
                     {currentUser.role}
@@ -1613,7 +1613,7 @@ const App: React.FC = () => {
             </button>
           </div>
         </header>
-        {isLeadLoading && <div role="status" className="px-5 py-2 text-sm bg-brand-soft text-brand-ink">Loading saved leads…</div>}
+        {isLeadLoading && <div role="status" className="px-5 py-2 text-sm bg-brand-soft text-brand-ink">Loading saved leadsâ€¦</div>}
         {leadLoadError && <div role="alert" aria-label="Lead loading error" className="mx-5 mt-3 p-4 rounded-lg border border-danger-line bg-danger-soft text-danger-ink text-sm flex flex-wrap items-center justify-between gap-3"><span>Could not load saved leads. {leadLoadError}</span><button type="button" aria-label="Retry loading leads" disabled={isLeadLoading} onClick={loadLeads} className="px-3 py-2 rounded-lg border border-danger-line font-medium disabled:opacity-50">Retry</button></div>}
 
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar scroll-smooth">
@@ -1650,7 +1650,7 @@ const App: React.FC = () => {
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-md border inline-block mb-2.5 ${stat.badgeClass}`}>
                       {stat.label}
                     </span>
-                    <p className="text-2xl font-bold text-content dark:text-zinc-100 tabular-nums group-hover:text-brand-ink transition-colors">
+                    <p className="text-2xl font-bold text-content tabular-nums group-hover:text-brand-ink transition-colors">
                       {stat.count}
                     </p>
                   </button>
@@ -1663,7 +1663,7 @@ const App: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <CreditCard size={18} className="text-muted " />
-                      <h3 className="text-base font-semibold text-content dark:text-zinc-100">Payment & EMI Tracker</h3>
+                      <h3 className="text-base font-semibold text-content">Payment & EMI Tracker</h3>
                     </div>
                     <p className="text-sm text-secondary mt-0.5 ml-7">EMI schedules, due dates, overdue alerts, and collected revenue</p>
                   </div>
@@ -1672,7 +1672,7 @@ const App: React.FC = () => {
                     onClick={() => { setView('Payments'); setPaymentTab('Installments'); }}
                     className="px-3 py-1.5 rounded-lg bg-brand-soft hover:bg-brand-soft text-brand-ink font-medium text-sm transition-colors"
                   >
-                    Open EMI Management →
+                    Open EMI Management â†’
                   </button>
                 </div>
 
@@ -1683,8 +1683,8 @@ const App: React.FC = () => {
                   <div className="px-4 py-3 rounded-lg bg-canvas border border-line space-y-1">
                     <span className="text-xs font-medium uppercase tracking-wide text-secondary block">Total EMIs</span>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-2xl font-semibold text-content dark:text-zinc-100 tabular-nums">{emiStats.createdCount}</span>
-                      <span className="text-sm font-mono text-secondary tabular-nums">₹{emiStats.createdAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-2xl font-semibold text-content tabular-nums">{emiStats.createdCount}</span>
+                      <span className="text-sm font-mono text-secondary tabular-nums">â‚¹{emiStats.createdAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1693,7 +1693,7 @@ const App: React.FC = () => {
                     <span className="text-xs font-medium uppercase tracking-wide text-warning-ink block">Due (Upcoming)</span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-warning-ink tabular-nums">{emiStats.dueCount}</span>
-                      <span className="text-sm font-mono text-warning-ink tabular-nums">₹{emiStats.dueAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-warning-ink tabular-nums">â‚¹{emiStats.dueAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1705,7 +1705,7 @@ const App: React.FC = () => {
                     </span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-danger-ink tabular-nums">{emiStats.overdueCount}</span>
-                      <span className="text-sm font-mono text-danger-ink tabular-nums">₹{emiStats.overdueAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-danger-ink tabular-nums">â‚¹{emiStats.overdueAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1714,7 +1714,7 @@ const App: React.FC = () => {
                     <span className="text-xs font-medium uppercase tracking-wide text-success-ink block">Collected</span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-success-ink tabular-nums">{emiStats.paidCount}</span>
-                      <span className="text-sm font-mono text-success-ink tabular-nums">₹{emiStats.paidAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-success-ink tabular-nums">â‚¹{emiStats.paidAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1731,10 +1731,10 @@ const App: React.FC = () => {
                       {emiStats.overdueItems.map((item: any, idx: number) => (
                         <div key={idx} className="p-2.5 rounded-md bg-surface border border-danger-line flex items-center justify-between">
                           <div>
-                            <p className="font-medium text-content dark:text-zinc-100 text-sm">{item.customerName}</p>
-                            <p className="text-xs text-secondary ">{item.title} · Due: <strong className="text-danger-ink ">{item.dueDate}</strong></p>
+                            <p className="font-medium text-content text-sm">{item.customerName}</p>
+                            <p className="text-xs text-secondary ">{item.title} Â· Due: <strong className="text-danger-ink ">{item.dueDate}</strong></p>
                           </div>
-                          <span className="font-mono font-semibold text-danger-ink text-sm tabular-nums">₹{item.amount?.toLocaleString('en-IN')}</span>
+                          <span className="font-mono font-semibold text-danger-ink text-sm tabular-nums">â‚¹{item.amount?.toLocaleString('en-IN')}</span>
                         </div>
                       ))}
                     </div>
@@ -1745,7 +1745,7 @@ const App: React.FC = () => {
               {/* Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="bg-surface p-5 rounded-xl border border-line h-[380px] flex flex-col">
-                  <h3 className="text-sm font-semibold text-content dark:text-zinc-100 mb-4 pb-3 border-b border-line ">Conversion Pipeline</h3>
+                  <h3 className="text-sm font-semibold text-content mb-4 pb-3 border-b border-line ">Conversion Pipeline</h3>
                   <div className="flex-1 min-h-0">
                     <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={200}>
                       <BarChart data={funnelData} margin={{ top: 10, right: 20, left: 10, bottom: 10 }}>
@@ -1759,7 +1759,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
                 <div className="bg-surface p-5 rounded-xl border border-line h-[380px] flex flex-col">
-                  <h3 className="text-sm font-semibold text-content dark:text-zinc-100 mb-4 pb-3 border-b border-line ">Market Intent</h3>
+                  <h3 className="text-sm font-semibold text-content mb-4 pb-3 border-b border-line ">Market Intent</h3>
                   <div className="flex-1 min-h-0">
                     <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={200}>
                       <PieChart>
@@ -1783,13 +1783,13 @@ const App: React.FC = () => {
             <div className="max-w-4xl mx-auto animate-in fade-in duration-300 space-y-8">
                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-line ">
                   <div>
-                    <h2 className="text-xl font-semibold text-content dark:text-zinc-100">New Inquiry Center</h2>
+                    <h2 className="text-xl font-semibold text-content">New Inquiry Center</h2>
                     <p className="text-sm text-secondary mt-0.5">Register new travel inquiries, calculate AI intent score, and generate instant quotes.</p>
                   </div>
                </div>
 
                <div className="bg-surface p-6 rounded-xl border border-line shadow-xs space-y-6">
-                  <h3 className="text-sm font-semibold text-content dark:text-zinc-100 pb-3 border-b border-line flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-content pb-3 border-b border-line flex items-center gap-2">
                     <Plus size={16} className="text-brand-ink " />
                     <span>Inquiry Registration Form</span>
                   </h3>
@@ -1797,12 +1797,12 @@ const App: React.FC = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Trip ID (Auto / Custom)</label>
-                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-mono font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" value={formData.tripId} onChange={e => setFormData({...formData, tripId: e.target.value})} placeholder="Auto (Leaves format to Settings)" />
+                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-mono font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" value={formData.tripId} onChange={e => setFormData({...formData, tripId: e.target.value})} placeholder="Auto (Leaves format to Settings)" />
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Lead Source</label>
-                      <select className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.source} onChange={e => setFormData({...formData, source: e.target.value})}>
+                      <select className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.source} onChange={e => setFormData({...formData, source: e.target.value})}>
                         <option value="Google Ads">Google Ads</option>
                         <option value="Meta Ads">Meta Ads</option>
                         <option value="Website">Website</option>
@@ -1814,24 +1814,24 @@ const App: React.FC = () => {
 
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Customer Full Name *</label>
-                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Rahul Sharma" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Rahul Sharma" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Phone / WhatsApp</label>
-                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="+91 00000 00000" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="+91 00000 00000" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Travel Destination *</label>
-                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Kashmir / Dubai / Bali" value={formData.destination} onChange={e => setFormData({...formData, destination: e.target.value})} />
+                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Kashmir / Dubai / Bali" value={formData.destination} onChange={e => setFormData({...formData, destination: e.target.value})} />
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Travel Date</label>
                       <div className="relative flex items-center">
                         <Calendar className="w-4 h-4 text-muted absolute left-3 pointer-events-none z-10" />
-                        <input type="date" className="w-full bg-canvas border border-line rounded-lg pl-9 pr-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.travelDate} onChange={e => setFormData({...formData, travelDate: e.target.value})} />
+                        <input type="date" className="w-full bg-canvas border border-line rounded-lg pl-9 pr-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.travelDate} onChange={e => setFormData({...formData, travelDate: e.target.value})} />
                       </div>
                     </div>
 
@@ -1869,12 +1869,12 @@ const App: React.FC = () => {
                         <div className="flex flex-wrap gap-2">
                           {formData.childAges.map((age, index) => (
                             <div key={index} className="flex items-center gap-1.5 bg-surface px-2.5 py-1 rounded-md border border-brand-line shadow-2xs">
-                              <span className="text-sm text-secondary dark:text-zinc-300">Child {index + 1}:</span>
+                              <span className="text-sm text-secondary">Child {index + 1}:</span>
                               <input
                                 type="number"
                                 min="0"
                                 max="17"
-                                className="w-12 bg-canvas p-1 text-sm text-content dark:text-zinc-100 font-semibold rounded border border-line outline-none text-center"
+                                className="w-12 bg-canvas p-1 text-sm text-content font-semibold rounded border border-line outline-none text-center"
                                 value={age}
                                 onChange={(e) => {
                                   const newAges = [...formData.childAges];
@@ -1906,13 +1906,13 @@ const App: React.FC = () => {
                             type="text"
                             autoFocus
                             placeholder="e.g. 5 Star Luxury, Boutique Heritage, Swiss Tent..."
-                            className="flex-1 bg-canvas border border-brand-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:bg-surface "
+                            className="flex-1 bg-canvas border border-brand-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:bg-surface "
                             value={formData.hotelCategory}
                             onChange={e => setFormData({ ...formData, hotelCategory: e.target.value })}
                           />
                         ) : (
                           <select
-                            className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface "
+                            className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface "
                             value={['5 Star', '4 Star', '4/3 Star', '3 Star', 'Luxury Villa', 'Heritage Resort', 'Budget Stay'].includes(formData.hotelCategory) ? formData.hotelCategory : '__custom__'}
                             onChange={e => {
                               if (e.target.value === '__custom__') {
@@ -1929,10 +1929,10 @@ const App: React.FC = () => {
                             <option value="Luxury Villa">Luxury Private Villa</option>
                             <option value="Heritage Resort">Heritage / Boutique Hotel</option>
                             <option value="Budget Stay">Budget / Standard Hotel</option>
-                            <option value="__custom__">✏️ + Custom (Type manually)...</option>
+                            <option value="__custom__">âœï¸ + Custom (Type manually)...</option>
                           </select>
                         )}
-                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none" value={formData.includeStay} onChange={e => setFormData({...formData, includeStay: e.target.value})}>
+                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeStay} onChange={e => setFormData({...formData, includeStay: e.target.value})}>
                           <option value="Yes">Stay: Yes</option>
                           <option value="No">Stay: No</option>
                         </select>
@@ -1942,11 +1942,11 @@ const App: React.FC = () => {
                     <div>
                       <label className="block text-xs font-medium text-secondary mb-1">Transport Preferences</label>
                       <div className="flex gap-2">
-                        <select className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface " value={formData.includeCab} onChange={e => setFormData({...formData, includeCab: e.target.value})}>
+                        <select className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface " value={formData.includeCab} onChange={e => setFormData({...formData, includeCab: e.target.value})}>
                           <option value="Yes">Private Cab: Included</option>
                           <option value="No">Private Cab: Excluded</option>
                         </select>
-                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none" value={formData.includeFlight} onChange={e => setFormData({...formData, includeFlight: e.target.value})}>
+                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeFlight} onChange={e => setFormData({...formData, includeFlight: e.target.value})}>
                           <option value="No">Flight: No</option>
                           <option value="Yes">Flight: Yes</option>
                         </select>
@@ -1956,12 +1956,12 @@ const App: React.FC = () => {
                     <div className="col-span-1 md:col-span-2 space-y-1">
                       <div className="flex items-center justify-between">
                         <label className="block text-xs font-medium text-secondary ">Special Notes & Requirements</label>
-                        <label className="flex items-center gap-1.5 cursor-pointer text-sm font-medium text-secondary dark:text-zinc-300">
+                        <label className="flex items-center gap-1.5 cursor-pointer text-sm font-medium text-secondary">
                           <input type="checkbox" checked={formData.englishDriver} onChange={e => setFormData({...formData, englishDriver: e.target.checked})} className="rounded text-brand-ink focus:ring-brand-line" />
                           <span>English-Speaking Driver</span>
                         </label>
                       </div>
-                      <textarea rows={3} className="w-full bg-canvas border border-line rounded-lg p-3 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="Enter special requests, dietary preferences, flight numbers, or budget notes..." value={formData.otherInfo} onChange={e => setFormData({...formData, otherInfo: e.target.value})}></textarea>
+                      <textarea rows={3} className="w-full bg-canvas border border-line rounded-lg p-3 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="Enter special requests, dietary preferences, flight numbers, or budget notes..." value={formData.otherInfo} onChange={e => setFormData({...formData, otherInfo: e.target.value})}></textarea>
                     </div>
                   </div>
 
@@ -2000,10 +2000,10 @@ const App: React.FC = () => {
                       disabled={isSavingInquiry}
                       aria-busy={isSavingInquiry}
                       onClick={() => handleFinalizeInquiry(false)}
-                      className="flex-1 py-2.5 bg-surface border border-line text-content dark:text-zinc-300 rounded-lg font-medium text-sm hover:bg-canvas transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                      className="flex-1 py-2.5 bg-surface border border-line text-content rounded-lg font-medium text-sm hover:bg-canvas transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
                     >
                       <Save size={14} className="text-secondary " />
-                      <span>{isSavingInquiry ? 'Saving…' : 'Save Lead'}</span>
+                      <span>{isSavingInquiry ? 'Savingâ€¦' : 'Save Lead'}</span>
                     </button>
 
                     <button
@@ -2033,7 +2033,7 @@ const App: React.FC = () => {
                       className="flex-1 py-2.5 bg-brand hover:bg-brand text-white rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <FileText size={14} />
-                      <span>{isSavingInquiry ? 'Saving…' : 'Save & Give Quote'}</span>
+                      <span>{isSavingInquiry ? 'Savingâ€¦' : 'Save & Give Quote'}</span>
                     </button>
                   </div>
 
@@ -2059,7 +2059,7 @@ const App: React.FC = () => {
 
                <div className="space-y-4">
                   <div className="flex items-center justify-between pb-2 border-b border-line ">
-                     <h3 className="text-sm font-semibold text-content dark:text-zinc-100">Unquoted Inquiries</h3>
+                     <h3 className="text-sm font-semibold text-content">Unquoted Inquiries</h3>
                      <span className="text-xs font-medium text-brand-ink bg-brand-soft px-2 py-0.5 rounded border border-brand-line ">
                         {unquotedLeads.length} Unquoted
                      </span>
@@ -2094,11 +2094,11 @@ const App: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs font-semibold text-brand-ink uppercase tracking-wide">Analysis Pipeline</span>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300">Â·</span>
                       <span className="text-sm text-secondary font-medium">{filteredLeads.length} Inquiries</span>
                     </div>
                     <h2 className="text-xl font-semibold text-content">
-                      {selectedAgentFilter ? `${agents.find(a => a.id === selectedAgentFilter)?.name}${dashboardFilter ? ` • ${dashboardFilter}` : ''}` : (dashboardFilter || 'Active Pipeline')}
+                      {selectedAgentFilter ? `${agents.find(a => a.id === selectedAgentFilter)?.name}${dashboardFilter ? ` â€¢ ${dashboardFilter}` : ''}` : (dashboardFilter || 'Active Pipeline')}
                     </h2>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -2119,17 +2119,17 @@ const App: React.FC = () => {
 
                <div className="bg-surface p-3.5 rounded-xl border border-line shadow-xs flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3 flex-1">
-                     <div className="flex items-center gap-1.5 text-sm text-secondary dark:text-zinc-300">
+                     <div className="flex items-center gap-1.5 text-sm text-secondary">
                         <span className="text-xs font-medium text-secondary ">Destination:</span>
-                        <select value={filterDestination} onChange={e => setFilterDestination(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line cursor-pointer">
+                        <select value={filterDestination} onChange={e => setFilterDestination(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content font-medium outline-none focus:border-brand-line cursor-pointer">
                            <option value="All">All Destinations</option>
                            {uniqueDestinations.map(d => (<option key={d} value={d}>{d}</option>))}
                         </select>
                      </div>
 
-                     <div className="flex items-center gap-1.5 text-sm text-secondary dark:text-zinc-300">
+                     <div className="flex items-center gap-1.5 text-sm text-secondary">
                         <span className="text-xs font-medium text-secondary ">Travel Month:</span>
-                        <select value={filterMonth} onChange={e => setFilterMonth(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line cursor-pointer">
+                        <select value={filterMonth} onChange={e => setFilterMonth(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content font-medium outline-none focus:border-brand-line cursor-pointer">
                            <option value="All">All Months</option>
                            <option value="01">January</option>
                            <option value="02">February</option>
@@ -2146,9 +2146,9 @@ const App: React.FC = () => {
                         </select>
                      </div>
 
-                     <div className="flex items-center gap-1.5 text-sm text-secondary dark:text-zinc-300">
+                     <div className="flex items-center gap-1.5 text-sm text-secondary">
                         <span className="text-xs font-medium text-secondary ">Source:</span>
-                        <select value={filterSource} onChange={e => setFilterSource(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line cursor-pointer">
+                        <select value={filterSource} onChange={e => setFilterSource(e.target.value)} className="bg-canvas border border-line rounded-lg px-2.5 py-1.5 text-sm text-content font-medium outline-none focus:border-brand-line cursor-pointer">
                            <option value="All">All Sources</option>
                            <option value="Google Ads">Google Ads</option>
                            <option value="Meta Ads">Meta Ads</option>
@@ -2189,7 +2189,7 @@ const App: React.FC = () => {
                       <div className="w-10 h-10 bg-subtle rounded-lg flex items-center justify-center mb-3 text-muted ">
                         <Search size={18} />
                       </div>
-                      <h4 className="text-sm font-semibold text-content dark:text-zinc-100 mb-1">No Matching Leads</h4>
+                      <h4 className="text-sm font-semibold text-content mb-1">No Matching Leads</h4>
                       <p className="text-sm text-muted max-w-sm font-medium">Adjust your filters or search keywords to find leads.</p>
                       <button onClick={() => { setGlobalSearch(''); setDashboardFilter(null); setSelectedAgentFilter(null); setFilterDestination('All'); setFilterMonth('All'); setFilterSource('All'); }} className="mt-3 text-sm font-medium text-brand-ink hover:underline">Clear all filters</button>
                     </div>
@@ -2248,7 +2248,7 @@ const App: React.FC = () => {
             <div className="space-y-6 animate-in fade-in duration-300">
               <div className="flex justify-between items-center pb-4 border-b border-line ">
                 <div>
-                  <h2 className="text-xl font-semibold text-content dark:text-zinc-100">Sales Representatives</h2>
+                  <h2 className="text-xl font-semibold text-content">Sales Representatives</h2>
                   <p className="text-sm text-secondary mt-0.5">Manage sales team members, assigned destinations, contact details, and pipeline metrics.</p>
                 </div>
                 {currentUser.role === 'Admin' && currentUser.accessLevel !== 'ViewOnly' && (
@@ -2283,7 +2283,7 @@ const App: React.FC = () => {
                         )}
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1">
-                            <h4 className="text-sm font-semibold text-content dark:text-zinc-100 truncate">{agent.name}</h4>
+                            <h4 className="text-sm font-semibold text-content truncate">{agent.name}</h4>
                             <span className="text-xs font-medium text-brand-ink bg-brand-soft px-1.5 py-0.5 rounded border border-brand-line shrink-0">Sales Expert</span>
                           </div>
                           {(agent.phone || agent.email) && (
@@ -2311,7 +2311,7 @@ const App: React.FC = () => {
                           <div className="flex flex-wrap gap-1">
                             {agent.specialty && agent.specialty.length > 0 ? (
                               agent.specialty.map(s => (
-                                <span key={s} className="px-2 py-0.5 bg-canvas text-secondary dark:text-zinc-300 text-xs font-medium rounded border border-line ">
+                                <span key={s} className="px-2 py-0.5 bg-canvas text-secondary text-xs font-medium rounded border border-line ">
                                   {s}
                                 </span>
                               ))
@@ -2324,7 +2324,7 @@ const App: React.FC = () => {
                         <div className="grid grid-cols-2 gap-2">
                           <div className="bg-canvas p-2.5 rounded-lg border border-line ">
                             <p className="text-xs text-secondary font-medium">Active Leads</p>
-                            <p className="text-base font-semibold text-content dark:text-zinc-100">{leads.filter(l => l.assignedTo === agent.id).length}</p>
+                            <p className="text-base font-semibold text-content">{leads.filter(l => l.assignedTo === agent.id).length}</p>
                           </div>
                           <div className="bg-success-soft/60 p-2.5 rounded-lg border border-success-line ">
                             <p className="text-xs text-success-ink font-medium">Conversion</p>
@@ -2449,7 +2449,7 @@ const App: React.FC = () => {
       </main>
 
 
-      {openingDocument&&<div className="fixed inset-0 z-[200] bg-inverse/40 flex items-center justify-center p-4"><div role="status" className="bg-surface border border-line rounded-xl shadow-xl p-6 text-content">Loading itinerary details…<button type="button" onClick={()=>{documentOpenRequest.current++;setOpeningDocument(false);}} className="ml-4 px-3 py-2 rounded-lg border border-line">Cancel</button></div></div>}
+      {openingDocument&&<div className="fixed inset-0 z-[200] bg-inverse/40 flex items-center justify-center p-4"><div role="status" className="bg-surface border border-line rounded-xl shadow-xl p-6 text-content">Loading itinerary detailsâ€¦<button type="button" onClick={()=>{documentOpenRequest.current++;setOpeningDocument(false);}} className="ml-4 px-3 py-2 rounded-lg border border-line">Cancel</button></div></div>}
       {proposalLead && (<LeadProposalView lead={proposalLead} agentName={agents.find(a => a.id === proposalLead.assignedTo)?.name || 'Alex Thompson'} onClose={() => setProposalLead(null)} onUpdateStatus={handleUpdateLeadStatus} onAddNote={handleAddNote} onDeleteLead={handleDeleteLead} onEditQuote={(lead,qId)=>void openLeadDocument(lead,'quote',qId)} onNewQuote={(lead)=>void openLeadDocument(lead,'quote')} onDeleteQuote={(leadId, qId) => { handleDeleteQuote(leadId, qId); }} isReadOnly={currentUser.accessLevel === 'ViewOnly' || view === 'Accounts'} onUpdateLead={(updated) => { setProposalLead(updated); setLeads(leads.map(l => l.id === updated.id ? updated : l)); }} />)}
       {selectedLead && (<LeadDetails lead={selectedLead} initialTab={selectedLeadTab} agentName={agents.find(a => a.id === selectedLead.assignedTo)?.name || ''} onClose={() => { setSelectedLead(null); setSelectedLeadTab('overview'); }} onUpdateStatus={handleUpdateLeadStatus} onDeleteLead={handleDeleteLead} onUpdateLead={(updated) => { setSelectedLead(updated); setLeads(leads.map(l => l.id === updated.id ? updated : l)); }} />)}
       {quotingLead && (<GiveQuoteView lead={quotingLead} allLeads={leads} editQuoteId={editQuoteId} onClose={() => { setQuotingLead(null); setEditQuoteId(null); }} onSave={handleSaveQuote} />)}
@@ -2459,7 +2459,7 @@ const App: React.FC = () => {
           <div className="bg-surface rounded-xl shadow-sm w-full max-w-md p-6 border border-line animate-in zoom-in-95 duration-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-line ">
               <div>
-                <h3 className="text-base font-semibold text-content dark:text-zinc-100">
+                <h3 className="text-base font-semibold text-content">
                   {editingAgentId ? 'Edit Sales Representative' : 'Add Sales Representative'}
                 </h3>
                 <p className="text-xs text-secondary mt-0.5">
@@ -2472,7 +2472,7 @@ const App: React.FC = () => {
                   setEditingAgentId(null);
                   setAgentFormData({ name: '', specialty: '', avatar: '', phone: '', email: '' });
                 }}
-                className="p-1.5 text-muted hover:text-secondary dark:hover:text-zinc-200 rounded-lg hover:bg-subtle transition-colors"
+                className="p-1.5 text-muted hover:text-secondary rounded-lg hover:bg-subtle transition-colors"
               >
                 <X size={16} />
               </button>
@@ -2481,7 +2481,7 @@ const App: React.FC = () => {
             <form onSubmit={handleAddAgent} className="space-y-4">
               {/* Profile Photo Uploader */}
               <div className="p-3 bg-canvas rounded-xl border border-line/80 space-y-2.5">
-                <label className="block text-xs font-semibold text-content dark:text-zinc-300 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-content uppercase tracking-wider">
                   Profile Photo / Avatar
                 </label>
                 <div className="flex items-center gap-4">
@@ -2533,7 +2533,7 @@ const App: React.FC = () => {
                     <div className="flex flex-wrap gap-1.5">
                       <label
                         htmlFor="agent-avatar-input"
-                        className="px-2.5 py-1.5 bg-surface border border-line hover:border-brand-line text-content dark:text-zinc-300 hover:text-brand-ink rounded-lg text-sm font-medium cursor-pointer transition-all flex items-center gap-1 shadow-2xs"
+                        className="px-2.5 py-1.5 bg-surface border border-line hover:border-brand-line text-content hover:text-brand-ink rounded-lg text-sm font-medium cursor-pointer transition-all flex items-center gap-1 shadow-2xs"
                       >
                         <Upload size={12} />
                         <span>Upload Photo</span>
@@ -2559,14 +2559,14 @@ const App: React.FC = () => {
                     placeholder="Or paste image URL (https://...)"
                     value={agentFormData.avatar.startsWith('data:') ? '' : agentFormData.avatar}
                     onChange={(e) => setAgentFormData(prev => ({ ...prev, avatar: e.target.value }))}
-                    className="w-full bg-surface border border-line rounded-lg px-2.5 py-1.5 text-sm text-content dark:text-zinc-100 outline-none focus:border-brand-line placeholder:text-muted "
+                    className="w-full bg-surface border border-line rounded-lg px-2.5 py-1.5 text-sm text-content outline-none focus:border-brand-line placeholder:text-muted "
                   />
                 </div>
               </div>
 
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-medium text-content dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-medium text-content mb-1">
                   Full Name <span className="text-danger-ink ">*</span>
                 </label>
                 <input
@@ -2575,14 +2575,14 @@ const App: React.FC = () => {
                   placeholder="e.g. Rahul Sharma"
                   value={agentFormData.name}
                   onChange={e => setAgentFormData({...agentFormData, name: e.target.value})}
-                  className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                  className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
                 />
               </div>
 
               {/* Contact Information (Phone & Email) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-content dark:text-zinc-300 mb-1 flex items-center gap-1">
+                  <label className="block text-xs font-medium text-content mb-1 flex items-center gap-1">
                     <Phone size={11} className="text-muted " />
                     <span>Phone / WhatsApp</span>
                   </label>
@@ -2591,11 +2591,11 @@ const App: React.FC = () => {
                     placeholder="e.g. +91 98765 43210"
                     value={agentFormData.phone}
                     onChange={e => setAgentFormData({...agentFormData, phone: e.target.value})}
-                    className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                    className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-content dark:text-zinc-300 mb-1 flex items-center gap-1">
+                  <label className="block text-xs font-medium text-content mb-1 flex items-center gap-1">
                     <Mail size={11} className="text-muted " />
                     <span>Email Address</span>
                   </label>
@@ -2604,14 +2604,14 @@ const App: React.FC = () => {
                     placeholder="e.g. rahul@kingsland.com"
                     value={agentFormData.email}
                     onChange={e => setAgentFormData({...agentFormData, email: e.target.value})}
-                    className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                    className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
                   />
                 </div>
               </div>
 
               {/* Destinations / Specialties */}
               <div>
-                <label className="block text-xs font-medium text-content dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-medium text-content mb-1">
                   Assigned Destinations (Comma-separated)
                 </label>
                 <input
@@ -2619,7 +2619,7 @@ const App: React.FC = () => {
                   placeholder="e.g. Dubai, Bali, Kashmir, Rajasthan, Thailand"
                   value={agentFormData.specialty}
                   onChange={e => setAgentFormData({...agentFormData, specialty: e.target.value})}
-                  className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content dark:text-zinc-100 font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                  className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
                 />
                 <p className="text-xs text-muted mt-1">Separate multiple destinations with commas</p>
               </div>
@@ -2633,7 +2633,7 @@ const App: React.FC = () => {
                     setEditingAgentId(null);
                     setAgentFormData({ name: '', specialty: '', avatar: '', phone: '', email: '' });
                   }}
-                  className="flex-1 py-2.5 bg-subtle hover:bg-hover text-content dark:text-zinc-300 text-sm font-medium rounded-xl transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 bg-subtle hover:bg-hover text-content text-sm font-medium rounded-xl transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2658,11 +2658,11 @@ const App: React.FC = () => {
               <AlertTriangle size={20} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-content dark:text-zinc-100">Remove Representative?</h3>
+              <h3 className="text-sm font-semibold text-content">Remove Representative?</h3>
               <p className="text-sm text-secondary mt-1">This will remove this sales expert from the active assignment roster.</p>
             </div>
             <div className="flex gap-2 pt-2">
-              <button onClick={() => setDeletingAgentId(null)} className="flex-1 py-2 bg-subtle hover:bg-hover text-content dark:text-zinc-300 text-sm font-medium rounded-lg transition-colors">
+              <button onClick={() => setDeletingAgentId(null)} className="flex-1 py-2 bg-subtle hover:bg-hover text-content text-sm font-medium rounded-lg transition-colors">
                 Cancel
               </button>
               <button onClick={() => handleDeleteAgent(deletingAgentId)} className="flex-1 py-2 bg-danger-strong hover:bg-danger-strong text-white text-sm font-medium rounded-lg transition-colors shadow-xs">
@@ -2682,7 +2682,7 @@ const App: React.FC = () => {
                 <Trash2 size={20} />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-semibold text-content dark:text-zinc-100">Delete Lead Inquiry?</h3>
+                <h3 className="text-base font-semibold text-content">Delete Lead Inquiry?</h3>
                 <p className="text-sm text-secondary mt-0.5">
                   This action cannot be undone. Please confirm you want to delete this lead.
                 </p>
@@ -2690,7 +2690,7 @@ const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => !isDeletingLead && setLeadToDelete(null)}
-                className="p-1 text-muted hover:text-secondary dark:hover:text-zinc-200 rounded-md transition-colors"
+                className="p-1 text-muted hover:text-secondary rounded-md transition-colors"
               >
                 <X size={16} />
               </button>
@@ -2699,16 +2699,16 @@ const App: React.FC = () => {
             <div className="p-3 rounded-lg bg-canvas border border-line text-sm space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-secondary font-medium">Inquiry ID:</span>
-                <span className="font-mono font-semibold text-content dark:text-zinc-100 bg-surface px-2 py-0.5 rounded border border-line ">#{leadToDelete.tripId}</span>
+                <span className="font-mono font-semibold text-content bg-surface px-2 py-0.5 rounded border border-line ">#{leadToDelete.tripId}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-secondary font-medium">Guest Name:</span>
-                <span className="font-semibold text-content dark:text-zinc-100">{leadToDelete.name}</span>
+                <span className="font-semibold text-content">{leadToDelete.name}</span>
               </div>
               {leadToDelete.destination && (
                 <div className="flex items-center justify-between">
                   <span className="text-secondary font-medium">Destination:</span>
-                  <span className="text-content dark:text-zinc-200 font-medium">{leadToDelete.destination}</span>
+                  <span className="text-content font-medium">{leadToDelete.destination}</span>
                 </div>
               )}
             </div>
@@ -2725,7 +2725,7 @@ const App: React.FC = () => {
                 type="button"
                 disabled={isDeletingLead}
                 onClick={() => setLeadToDelete(null)}
-                className="px-4 py-2 rounded-lg bg-subtle hover:bg-hover text-content dark:text-zinc-300 text-sm font-medium transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-subtle hover:bg-hover text-content text-sm font-medium transition-colors cursor-pointer"
               >
                 Cancel
               </button>

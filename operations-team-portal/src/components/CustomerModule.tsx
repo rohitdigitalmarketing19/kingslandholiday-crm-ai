@@ -264,22 +264,22 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
       </div>
 
       {/* Live EMI Breakdown Counter Bar */}
-      <div className="p-3 bg-inverse text-white rounded-xl flex flex-wrap items-center justify-between gap-2.5 text-sm shadow-xs">
+      <div className="p-3 bg-surface border border-line text-content rounded-xl flex flex-wrap items-center justify-between gap-2.5 text-sm shadow-2xs">
         <div className="flex items-center gap-2">
           <CreditCard className="w-4 h-4 text-brand-ink" />
-          <span className="font-semibold text-slate-200 text-sm">Operations Milestone Breakdown:</span>
+          <span className="font-semibold text-content text-sm">Operations Milestone Breakdown:</span>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2.5 py-0.5 rounded-md bg-white/10 text-white font-medium">
+          <span className="px-2.5 py-0.5 rounded-md bg-subtle border border-line text-content font-medium">
             Total: <strong className="text-brand-ink font-semibold">{overallFinancials.totalEmiCount}</strong>
           </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-success-strong/20 text-success-ink font-medium border border-success-line/30">
+          <span className="px-2.5 py-0.5 rounded-md bg-success-soft text-success-ink font-medium border border-success-line">
             Paid: <strong className="font-semibold">{overallFinancials.paidEmiCount}</strong>
           </span>
-          <span className={`px-2.5 py-0.5 rounded-md font-medium border ${overallFinancials.overdueEmiCount > 0 ? 'bg-danger-strong/20 text-danger-ink border-danger-line/40' : 'bg-white/10 text-slate-300 border-transparent'}`}>
+          <span className={`px-2.5 py-0.5 rounded-md font-medium border ${overallFinancials.overdueEmiCount > 0 ? 'bg-danger-soft text-danger-ink border-danger-line' : 'bg-subtle text-secondary border-line'}`}>
             Overdue: <strong className="font-semibold">{overallFinancials.overdueEmiCount}</strong>
           </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-warning-strong/20 text-warning-ink font-medium border border-warning-line/30">
+          <span className="px-2.5 py-0.5 rounded-md bg-warning-soft text-warning-ink font-medium border border-warning-line">
             Pending: <strong className="font-semibold">{overallFinancials.pendingEmiCount}</strong>
           </span>
         </div>
@@ -296,7 +296,7 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
             onClick={() => setFilterPayment('all')}
             className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
               filterPayment === 'all'
-                ? 'bg-inverse text-white shadow-2xs'
+                ? 'bg-brand text-on-brand shadow-2xs'
                 : 'bg-subtle text-secondary hover:bg-hover'
             }`}
           >

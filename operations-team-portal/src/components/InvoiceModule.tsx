@@ -675,15 +675,15 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
       )}
 
       {/* Top Banner & Action Controls */}
-      <div className="p-6 rounded-xl bg-inverse text-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-6 rounded-xl bg-surface border border-line text-content shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-brand/20 text-brand-ink border border-brand-line/30">
+            <span className="p-2 rounded-xl bg-brand-soft text-brand-ink border border-brand-line">
               <Receipt className="w-6 h-6" />
             </span>
-            <h2 className="font-semibold text-xl tracking-tight">Invoice Creation & Printing Hub</h2>
+            <h2 className="font-semibold text-xl tracking-tight text-content">Invoice Creation & Printing Hub</h2>
           </div>
-          <p className="text-sm text-muted mt-1 max-w-xl">
+          <p className="text-sm text-secondary mt-1 max-w-xl">
             Create, edit, auto-fill, print, and export 3 official invoice templates (Tax Invoice, Package Description, and Customer Package Invoice) with customizable Logo & Terms Settings.
           </p>
         </div>
@@ -692,14 +692,14 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           {activeType !== 'settings' && (
             isReadOnly ? (
-              <div className="px-3.5 py-2 rounded-xl bg-warning-strong/20 text-warning-ink font-bold text-sm flex items-center gap-1.5 border border-warning-line/30">
+              <div className="px-3.5 py-2 rounded-xl bg-warning-soft text-warning-ink font-bold text-sm flex items-center gap-1.5 border border-warning-line">
                 <span>👁️ View Only (Form Removed)</span>
               </div>
             ) : (
               <button
                 onClick={() => setIsEditMode(!isEditMode)}
-                className={`px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition-all ${
-                  isEditMode ? 'bg-brand text-white shadow-sm' : 'bg-inverse text-slate-300 hover:bg-inverse'
+                className={`px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 transition-all cursor-pointer ${
+                  isEditMode ? 'bg-brand text-on-brand shadow-sm' : 'bg-subtle text-secondary border border-line hover:bg-hover'
                 }`}
               >
                 <Edit3 className="w-4 h-4" />
@@ -712,7 +712,7 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
             <>
               <button
                 onClick={handleDownloadPdf}
-                className="px-3.5 py-2 rounded-xl bg-success-strong hover:bg-success-strong text-content font-semibold text-sm flex items-center gap-1.5 transition-all shadow-sm"
+                className="px-3.5 py-2 rounded-xl bg-success-strong hover:opacity-95 text-white font-semibold text-sm flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF</span>
@@ -720,7 +720,7 @@ export const InvoiceModule: React.FC<InvoiceModuleProps> = ({
 
               <button
                 onClick={handlePrint}
-                className="px-3.5 py-2 rounded-xl bg-inverse hover:bg-inverse text-white font-bold text-sm flex items-center gap-1.5 border border-line transition-all"
+                className="px-3.5 py-2 rounded-xl bg-subtle hover:bg-hover text-content font-bold text-sm flex items-center gap-1.5 border border-line transition-all cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Invoice</span>

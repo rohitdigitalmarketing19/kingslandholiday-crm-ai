@@ -270,7 +270,7 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200 text-slate-100">
+    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-200 text-content">
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-2 border-b border-line">
         <div>
@@ -279,7 +279,7 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
+              <h1 className="text-2xl font-bold tracking-tight text-content flex items-center gap-2" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
                 PDF Themes & Festival Skins
               </h1>
               <p className="text-sm text-muted mt-0.5">
@@ -292,7 +292,7 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setShowHelp(!showHelp)}
-            className="px-3.5 py-2 rounded-xl bg-inverse hover:bg-inverse text-zinc-300 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-line/60"
+            className="px-3.5 py-2 rounded-xl bg-surface hover:bg-hover text-content text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-line"
           >
             <HelpCircle size={14} className="text-[#FF6B35]" />
             <span>{showHelp ? 'Hide Guide' : 'Theme Spec & Guide'}</span>
@@ -315,7 +315,7 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
             <AlertCircle size={16} className="text-danger-ink shrink-0" />
             <span>{errorMsg}</span>
           </div>
-          <button onClick={() => setErrorMsg(null)} className="p-1 hover:text-white">
+          <button onClick={() => setErrorMsg(null)} className="p-1 hover:text-content cursor-pointer">
             <X size={14} />
           </button>
         </div>
@@ -327,7 +327,7 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
             <CheckCircle2 size={16} className="text-success-ink shrink-0" />
             <span>{successMsg}</span>
           </div>
-          <button onClick={() => setSuccessMsg(null)} className="p-1 hover:text-white">
+          <button onClick={() => setSuccessMsg(null)} className="p-1 hover:text-content cursor-pointer">
             <X size={14} />
           </button>
         </div>
@@ -335,26 +335,26 @@ export const PdfThemesView: React.FC<PdfThemesViewProps> = ({ onBack }) => {
 
       {/* Help Panel */}
       {showHelp && (
-        <div className="bg-[#14142B] border border-warning-line/30 rounded-xl p-6 space-y-4 animate-in slide-in-from-top duration-200">
+        <div className="bg-surface border border-warning-line rounded-xl p-6 space-y-4 animate-in slide-in-from-top duration-200">
           <div className="flex items-center justify-between border-b border-line pb-3">
             <div className="flex items-center gap-2 text-[#FF6B35]">
               <Palette size={18} />
-              <h3 className="text-sm font-bold tracking-wide uppercase text-white">Theme Developer Specification</h3>
+              <h3 className="text-sm font-bold tracking-wide uppercase text-content">Theme Developer Specification</h3>
             </div>
-            <button onClick={() => setShowHelp(false)} className="text-muted hover:text-white">
+            <button onClick={() => setShowHelp(false)} className="text-muted hover:text-content cursor-pointer">
               <X size={16} />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-zinc-300">
-            <div className="space-y-2 bg-black/40 p-4 rounded-xl border border-line">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-secondary">
+            <div className="space-y-2 bg-canvas p-4 rounded-xl border border-line">
               <span className="font-bold text-[#FF6B35] flex items-center gap-1.5">
                 <FileArchive size={14} /> A) Theme Pack (.zip)
               </span>
               <p className="text-xs text-muted">
                 A zip archive containing custom HTML templates, CSS, and brand assets:
               </p>
-              <pre className="p-2.5 bg-inverse rounded-lg font-mono text-xs text-warning-ink/90 overflow-x-auto">
+              <pre className="p-2.5 bg-subtle rounded-lg font-mono text-xs text-warning-ink overflow-x-auto border border-line">
 {`theme.json
 cover.html
 page.html
@@ -367,7 +367,7 @@ assets/
               </p>
             </div>
 
-            <div className="space-y-2 bg-black/40 p-4 rounded-xl border border-line">
+            <div className="space-y-2 bg-canvas p-4 rounded-xl border border-line">
               <span className="font-bold text-[#FF6B35] flex items-center gap-1.5">
                 <FileText size={14} /> B) Artwork PDF (3-Page A4)
               </span>
@@ -384,15 +384,15 @@ assets/
               </p>
             </div>
 
-            <div className="space-y-2 bg-black/40 p-4 rounded-xl border border-line">
+            <div className="space-y-2 bg-canvas p-4 rounded-xl border border-line">
               <span className="font-bold text-[#FF6B35] flex items-center gap-1.5">
                 <ImageIcon size={14} /> C) Single Background Image
               </span>
               <p className="text-xs text-muted">
                 PNG, JPG, WebP, or SVG (minimum 1600px wide, max 5 MB).
               </p>
-              <div className="p-2.5 bg-inverse rounded-lg text-xs space-y-1">
-                <div className="text-zinc-300 font-semibold">Smart Layout Rules:</div>
+              <div className="p-2.5 bg-subtle rounded-lg text-xs space-y-1 border border-line">
+                <div className="text-content font-semibold">Smart Layout Rules:</div>
                 <div className="text-muted">• Day cards alternate 3:2 photos left/right</div>
                 <div className="text-muted">• 1-3 day packages merge to single page</div>
                 <div className="text-muted">• Dynamic 30% page-fill injects trust blocks</div>
@@ -403,27 +403,27 @@ assets/
       )}
 
       {/* Active Theme Status Bar */}
-      <div className="bg-gradient-to-r from-[#14142B] to-[#1c1d38] border border-warning-line/20 rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-surface border border-warning-line rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-warning-strong/10 border border-warning-line/30 flex items-center justify-center text-[#FF6B35]">
+          <div className="w-12 h-12 rounded-xl bg-warning-soft border border-warning-line flex items-center justify-center text-[#FF6B35]">
             <Star size={24} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-warning-ink bg-warning-strong/10 px-2 py-0.5 rounded-full border border-warning-line/20">
+              <span className="text-xs font-bold uppercase tracking-wider text-warning-ink bg-warning-soft px-2 py-0.5 rounded-full border border-warning-line">
                 Live Active Theme Today
               </span>
               {activeResolvedTheme?.isDefault || activeResolvedTheme?.is_default ? (
-                <span className="text-xs font-bold text-muted bg-inverse px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-secondary bg-subtle px-2 py-0.5 rounded-full border border-line">
                   System Default
                 </span>
               ) : null}
             </div>
-            <h2 className="text-lg font-bold text-white mt-0.5">
+            <h2 className="text-lg font-bold text-content mt-0.5">
               {activeResolvedTheme?.name || 'Kingsland Brand Default'}
             </h2>
             <p className="text-sm text-muted">
-              Festival: <strong className="text-zinc-200">{activeResolvedTheme?.festival || 'Standard'}</strong> ·{' '}
+              Festival: <strong className="text-content">{activeResolvedTheme?.festival || 'Standard'}</strong> ·{' '}
               {(activeResolvedTheme?.startDate || activeResolvedTheme?.start_date) && (activeResolvedTheme?.endDate || activeResolvedTheme?.end_date)
                 ? `Active window: ${activeResolvedTheme?.startDate || activeResolvedTheme?.start_date} to ${activeResolvedTheme?.endDate || activeResolvedTheme?.end_date}`
                 : 'Active year-round'}
@@ -434,7 +434,7 @@ assets/
         {activeResolvedTheme && (
           <button
             onClick={() => setPreviewTheme(activeResolvedTheme)}
-            className="px-4 py-2 bg-warning-strong/20 hover:bg-warning-strong/30 text-[#FF6B35] hover:text-white border border-warning-line/30 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 bg-warning-soft hover:bg-warning-strong text-warning-ink hover:text-white border border-warning-line rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Eye size={14} />
             <span>Test Live Preview</span>
@@ -445,14 +445,14 @@ assets/
       {/* Themes Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <h2 className="text-base font-bold text-content flex items-center gap-2">
             <span>Configured Themes</span>
             <span className="text-sm font-normal text-secondary">({themes.length})</span>
           </h2>
           <button
             onClick={loadData}
             disabled={isLoading}
-            className="text-sm text-muted hover:text-zinc-200 flex items-center gap-1 cursor-pointer"
+            className="text-sm text-muted hover:text-content flex items-center gap-1 cursor-pointer"
           >
             <RefreshCw size={12} className={isLoading ? 'animate-spin' : ''} />
             <span>Refresh</span>
@@ -464,9 +464,9 @@ assets/
             <RefreshCw className="w-5 h-5 animate-spin text-[#FF6B35]" /> Loading PDF themes...
           </div>
         ) : themes.length === 0 ? (
-          <div className="p-16 bg-inverse/40 border border-dashed border-line rounded-xl text-center space-y-3">
+          <div className="p-16 bg-surface border border-dashed border-line rounded-xl text-center space-y-3">
             <FileArchive className="w-12 h-12 text-secondary mx-auto" />
-            <h3 className="text-sm font-bold text-white">No Themes Configured Yet</h3>
+            <h3 className="text-sm font-bold text-content">No Themes Configured Yet</h3>
             <p className="text-sm text-muted max-w-md mx-auto">
               Upload your first festival theme pack (e.g. Diwali, Holi) or artwork template to customize your PDF proposals.
             </p>
@@ -488,14 +488,14 @@ assets/
               return (
                 <div
                   key={t.id}
-                  className={`bg-inverse/70 border ${
+                  className={`bg-surface border ${
                     isDefaultTheme
                       ? 'border-[#FF6B35]/50 ring-1 ring-[#FF6B35]/20'
                       : 'border-line'
-                  } rounded-xl overflow-hidden flex flex-col justify-between hover:border-line transition-all`}
+                  } rounded-xl overflow-hidden flex flex-col justify-between hover:border-brand-line transition-all`}
                 >
                   {/* Card Thumbnail / Header */}
-                  <div className="relative h-44 bg-gradient-to-br from-[#14142B] to-[#252545] flex items-center justify-center overflow-hidden border-b border-line/80">
+                  <div className="relative h-44 bg-subtle flex items-center justify-center overflow-hidden border-b border-line">
                     {coverImg ? (
                       <img
                         src={coverImg}
@@ -504,7 +504,7 @@ assets/
                       />
                     ) : (
                       <div className="text-center p-6 space-y-2">
-                        <div className="w-12 h-12 mx-auto rounded-full bg-warning-strong/10 border border-warning-line/20 flex items-center justify-center text-[#FF6B35]">
+                        <div className="w-12 h-12 mx-auto rounded-full bg-warning-soft border border-warning-line flex items-center justify-center text-[#FF6B35]">
                           {t.type === 'pack' ? (
                             <FileArchive size={22} />
                           ) : t.type === 'artwork' ? (
@@ -513,7 +513,7 @@ assets/
                             <ImageIcon size={22} />
                           )}
                         </div>
-                        <span className="text-sm font-semibold text-zinc-300 block">
+                        <span className="text-sm font-semibold text-secondary block">
                           {t.festival || 'Theme Template'}
                         </span>
                       </div>
@@ -521,7 +521,7 @@ assets/
 
                     {/* Status & Type Badges */}
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-warning-ink border border-warning-line/30 uppercase tracking-wide">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-surface/90 backdrop-blur-xs text-warning-ink border border-warning-line uppercase tracking-wide">
                         {t.type.toUpperCase()}
                       </span>
                       {isDefaultTheme && (
@@ -533,12 +533,12 @@ assets/
 
                     <div className="absolute top-3 right-3">
                       <span
-                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                           isActive
-                            ? 'bg-success-strong/90 text-white'
+                            ? 'bg-success-soft text-success-ink border-success-line'
                             : isArchived
-                            ? 'bg-inverse text-zinc-300'
-                            : 'bg-warning-strong/90 text-content'
+                            ? 'bg-subtle text-secondary border-line'
+                            : 'bg-warning-soft text-warning-ink border-warning-line'
                         }`}
                       >
                         {t.status.toUpperCase()}
@@ -547,7 +547,7 @@ assets/
 
                     {/* Festival pill at bottom */}
                     <div className="absolute bottom-2 left-3">
-                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-black/60 backdrop-blur-xs text-zinc-200 border border-line/60">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-surface/90 backdrop-blur-xs text-content border border-line">
                         {t.festival}
                       </span>
                     </div>
@@ -556,7 +556,7 @@ assets/
                   {/* Card Body */}
                   <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-sm font-bold text-white line-clamp-1">{t.name}</h3>
+                      <h3 className="text-sm font-bold text-content line-clamp-1">{t.name}</h3>
                       <div className="text-xs text-muted mt-1 flex items-center gap-1">
                         <Calendar size={12} className="text-[#FF6B35]" />
                         <span>
@@ -571,7 +571,7 @@ assets/
                     <div className="pt-3 border-t border-line/80 flex items-center justify-between gap-1.5">
                       <button
                         onClick={() => setPreviewTheme(t)}
-                        className="px-3 py-1.5 rounded-lg bg-inverse hover:bg-inverse text-sm font-semibold text-zinc-200 flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-subtle hover:bg-hover text-sm font-semibold text-content flex items-center gap-1 transition-colors cursor-pointer"
                         title="Live Sample Preview"
                       >
                         <Eye size={13} />
@@ -582,7 +582,7 @@ assets/
                         {!isDefaultTheme && (
                           <button
                             onClick={() => handleSetDefault(t)}
-                            className="p-1.5 rounded-lg text-muted hover:text-warning-ink hover:bg-warning-strong/10 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-muted hover:text-warning-ink hover:bg-warning-soft transition-colors cursor-pointer"
                             title="Set as Default Theme"
                           >
                             <Star size={14} />
@@ -592,7 +592,7 @@ assets/
                         {isActive ? (
                           <button
                             onClick={() => handleArchive(t)}
-                            className="p-1.5 rounded-lg text-muted hover:text-zinc-200 hover:bg-inverse transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-muted hover:text-content hover:bg-hover transition-colors cursor-pointer"
                             title="Archive Theme"
                           >
                             <Archive size={14} />
@@ -628,21 +628,21 @@ assets/
 
       {/* UPLOAD MODAL */}
       {showUploadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-[#14142B] border border-warning-line/30 rounded-xl shadow-sm w-full max-w-xl p-6 my-8 animate-in zoom-in-95 duration-200 space-y-5 text-zinc-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse/70 backdrop-blur-xs overflow-y-auto">
+          <div className="bg-surface border border-line rounded-xl shadow-sm w-full max-w-xl p-6 my-8 animate-in zoom-in-95 duration-200 space-y-5 text-content">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-[#FF6B35]/20 text-[#FF6B35] flex items-center justify-center">
                   <Upload size={16} />
                 </div>
-                <h3 className="text-base font-bold text-white">Upload New PDF Theme</h3>
+                <h3 className="text-base font-bold text-content">Upload New PDF Theme</h3>
               </div>
               <button
                 onClick={() => {
                   setShowUploadModal(false);
                   resetUploadForm();
                 }}
-                className="text-muted hover:text-white cursor-pointer"
+                className="text-muted hover:text-content cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -658,7 +658,7 @@ assets/
             <form onSubmit={handleUploadSubmit} className="space-y-4">
               {/* Theme Type Selector */}
               <div>
-                <label className="block text-sm font-bold text-zinc-300 mb-1.5">
+                <label className="block text-sm font-bold text-secondary mb-1.5">
                   Theme Format Type *
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -667,13 +667,13 @@ assets/
                     onClick={() => setUploadType('pack')}
                     className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
                       uploadType === 'pack'
-                        ? 'border-[#FF6B35] bg-warning-strong/10 text-white'
-                        : 'border-line bg-inverse/60 text-muted hover:border-line'
+                        ? 'border-[#FF6B35] bg-warning-soft text-content'
+                        : 'border-line bg-canvas text-secondary hover:bg-subtle'
                     }`}
                   >
                     <FileArchive size={16} className="text-[#FF6B35] mb-1" />
                     <div className="font-bold text-xs">Theme Pack</div>
-                    <div className="text-xs text-secondary">.zip archive (max 20MB)</div>
+                    <div className="text-xs text-muted">.zip archive (max 20MB)</div>
                   </button>
 
                   <button
@@ -681,13 +681,13 @@ assets/
                     onClick={() => setUploadType('artwork')}
                     className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
                       uploadType === 'artwork'
-                        ? 'border-[#FF6B35] bg-warning-strong/10 text-white'
-                        : 'border-line bg-inverse/60 text-muted hover:border-line'
+                        ? 'border-[#FF6B35] bg-warning-soft text-content'
+                        : 'border-line bg-canvas text-secondary hover:bg-subtle'
                     }`}
                   >
                     <FileText size={16} className="text-[#FF6B35] mb-1" />
                     <div className="font-bold text-xs">Artwork PDF</div>
-                    <div className="text-xs text-secondary">Strictly 3 pages A4</div>
+                    <div className="text-xs text-muted">Strictly 3 pages A4</div>
                   </button>
 
                   <button
@@ -695,20 +695,20 @@ assets/
                     onClick={() => setUploadType('image')}
                     className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
                       uploadType === 'image'
-                        ? 'border-[#FF6B35] bg-warning-strong/10 text-white'
-                        : 'border-line bg-inverse/60 text-muted hover:border-line'
+                        ? 'border-[#FF6B35] bg-warning-soft text-content'
+                        : 'border-line bg-canvas text-secondary hover:bg-subtle'
                     }`}
                   >
                     <ImageIcon size={16} className="text-[#FF6B35] mb-1" />
                     <div className="font-bold text-xs">Single Image</div>
-                    <div className="text-xs text-secondary">Cover backdrop (5MB)</div>
+                    <div className="text-xs text-muted">Cover backdrop (5MB)</div>
                   </button>
                 </div>
               </div>
 
               {/* Theme Name */}
               <div>
-                <label className="block text-sm font-bold text-zinc-300 mb-1">
+                <label className="block text-sm font-bold text-secondary mb-1">
                   Theme Name *
                 </label>
                 <input
@@ -717,20 +717,20 @@ assets/
                   value={themeName}
                   onChange={e => setThemeName(e.target.value)}
                   placeholder="e.g. Diwali Dhamaka 2026 / Winter Snow Elegance"
-                  className="w-full bg-inverse border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-white outline-none"
+                  className="w-full bg-canvas border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-content outline-none"
                 />
               </div>
 
               {/* Festival / Occasion */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-zinc-300 mb-1">
+                  <label className="block text-sm font-bold text-secondary mb-1">
                     Festival / Occasion *
                   </label>
                   <select
                     value={festival}
                     onChange={e => setFestival(e.target.value)}
-                    className="w-full bg-inverse border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-white outline-none"
+                    className="w-full bg-canvas border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-content outline-none"
                   >
                     {FESTIVAL_PRESETS.map(f => (
                       <option key={f} value={f}>
@@ -742,7 +742,7 @@ assets/
 
                 {festival === 'Other' && (
                   <div>
-                    <label className="block text-sm font-bold text-zinc-300 mb-1">
+                    <label className="block text-sm font-bold text-secondary mb-1">
                       Custom Festival Name *
                     </label>
                     <input
@@ -751,7 +751,7 @@ assets/
                       value={customFestival}
                       onChange={e => setCustomFestival(e.target.value)}
                       placeholder="e.g. Valentine Escapes"
-                      className="w-full bg-inverse border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-white outline-none"
+                      className="w-full bg-canvas border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-content outline-none"
                     />
                   </div>
                 )}
@@ -760,25 +760,25 @@ assets/
               {/* Active Date Window */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-zinc-300 mb-1">
+                  <label className="block text-sm font-bold text-secondary mb-1">
                     Active Start Date
                   </label>
                   <input
                     type="date"
                     value={startDate}
                     onChange={e => setStartDate(e.target.value)}
-                    className="w-full bg-inverse border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-white outline-none"
+                    className="w-full bg-canvas border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-content outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-zinc-300 mb-1">
+                  <label className="block text-sm font-bold text-secondary mb-1">
                     Active End Date
                   </label>
                   <input
                     type="date"
                     value={endDate}
                     onChange={e => setEndDate(e.target.value)}
-                    className="w-full bg-inverse border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-white outline-none"
+                    className="w-full bg-canvas border border-line focus:border-[#FF6B35] rounded-xl px-3.5 py-2 text-sm text-content outline-none"
                   />
                 </div>
               </div>
@@ -792,14 +792,14 @@ assets/
                   onChange={e => setIsDefault(e.target.checked)}
                   className="rounded border-line text-[#FF6B35] focus:ring-[#FF6B35] cursor-pointer"
                 />
-                <label htmlFor="isDefaultCheckbox" className="text-sm text-zinc-300 cursor-pointer">
+                <label htmlFor="isDefaultCheckbox" className="text-sm text-secondary cursor-pointer">
                   Set as default fallback theme when no active festival window applies
                 </label>
               </div>
 
               {/* Drag and Drop File Picker */}
               <div>
-                <label className="block text-sm font-bold text-zinc-300 mb-1">
+                <label className="block text-sm font-bold text-secondary mb-1">
                   File Upload *
                 </label>
                 <div
@@ -812,10 +812,10 @@ assets/
                   onClick={() => fileInputRef.current?.click()}
                   className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
                     isDragging
-                      ? 'border-[#FF6B35] bg-warning-strong/10'
+                      ? 'border-[#FF6B35] bg-warning-soft'
                       : selectedFile
-                      ? 'border-success-line/50 bg-success-strong/5'
-                      : 'border-line bg-inverse/60 hover:border-line'
+                      ? 'border-success-line bg-success-soft'
+                      : 'border-line bg-canvas hover:border-brand-line'
                   }`}
                 >
                   <input
@@ -835,7 +835,7 @@ assets/
                   {selectedFile ? (
                     <div className="space-y-1">
                       <CheckCircle2 size={28} className="text-success-ink mx-auto" />
-                      <div className="text-sm font-bold text-white">{selectedFile.name}</div>
+                      <div className="text-sm font-bold text-content">{selectedFile.name}</div>
                       <div className="text-xs text-muted">
                         {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB · Click to choose different file
                       </div>
@@ -843,7 +843,7 @@ assets/
                   ) : (
                     <div className="space-y-1.5">
                       <Upload size={28} className="text-[#FF6B35] mx-auto" />
-                      <div className="text-sm font-bold text-white">
+                      <div className="text-sm font-bold text-content">
                         Drag and drop your file here, or browse
                       </div>
                       <div className="text-xs text-secondary">
@@ -865,7 +865,7 @@ assets/
                     <span>Validating & processing theme...</span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-inverse rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-subtle rounded-full overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-[#FF6B35] to-[#D9582B] transition-all duration-200"
                       style={{ width: `${uploadProgress}%` }}
@@ -883,7 +883,7 @@ assets/
                     setShowUploadModal(false);
                     resetUploadForm();
                   }}
-                  className="px-4 py-2 bg-inverse hover:bg-inverse text-zinc-300 text-sm font-semibold rounded-xl cursor-pointer"
+                  className="px-4 py-2 bg-subtle hover:bg-hover text-content text-sm font-semibold rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -903,18 +903,18 @@ assets/
 
       {/* LIVE PREVIEW MODAL */}
       {previewTheme && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="bg-[#14142B] border border-warning-line/30 rounded-xl shadow-sm w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden text-zinc-200 animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse/75 backdrop-blur-md">
+          <div className="bg-surface border border-line rounded-xl shadow-sm w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden text-content animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-4 bg-black/40">
+            <div className="px-6 py-4 border-b border-line flex flex-wrap items-center justify-between gap-4 bg-canvas">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-warning-strong/20 text-[#FF6B35] flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-warning-soft text-[#FF6B35] flex items-center justify-center font-bold">
                   <Eye size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-content flex items-center gap-2">
                     <span>{previewTheme.name}</span>
-                    <span className="text-xs font-normal px-2 py-0.5 rounded bg-inverse text-zinc-300">
+                    <span className="text-xs font-normal px-2 py-0.5 rounded bg-subtle text-secondary">
                       {previewTheme.festival}
                     </span>
                   </h3>
@@ -925,7 +925,7 @@ assets/
               </div>
 
               {/* Sample Package Duration Switcher */}
-              <div className="flex items-center gap-1.5 bg-inverse p-1 rounded-xl border border-line">
+              <div className="flex items-center gap-1.5 bg-subtle p-1 rounded-xl border border-line">
                 <span className="text-xs font-bold text-secondary uppercase px-2">Sample Days:</span>
                 {([1, 3, 7, 15] as const).map(d => (
                   <button
@@ -934,7 +934,7 @@ assets/
                     className={`px-3 py-1 rounded-lg text-sm font-bold transition-all cursor-pointer ${
                       previewDays === d
                         ? 'bg-[#FF6B35] text-white shadow-xs'
-                        : 'text-muted hover:text-white hover:bg-inverse'
+                        : 'text-secondary hover:text-content hover:bg-hover'
                     }`}
                   >
                     {d} {d === 1 ? 'Day' : 'Days'}
@@ -957,7 +957,7 @@ assets/
                 </button>
                 <button
                   onClick={() => setPreviewTheme(null)}
-                  className="p-2 text-muted hover:text-white rounded-lg cursor-pointer"
+                  className="p-2 text-muted hover:text-content rounded-lg cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -965,7 +965,7 @@ assets/
             </div>
 
             {/* Modal Body / Iframe */}
-            <div className="flex-1 bg-inverse/90 relative overflow-hidden flex items-center justify-center p-4">
+            <div className="flex-1 bg-canvas relative overflow-hidden flex items-center justify-center p-4">
               {isLoadingPreview ? (
                 <div className="text-center space-y-2">
                   <RefreshCw className="w-8 h-8 animate-spin text-[#FF6B35] mx-auto" />
@@ -982,7 +982,7 @@ assets/
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-2.5 bg-black/60 border-t border-line flex items-center justify-between text-xs text-muted">
+            <div className="px-6 py-2.5 bg-canvas border-t border-line flex items-center justify-between text-xs text-muted">
               <div className="flex items-center gap-4">
                 <span>
                   ✓ Page-fill logic: empty spaces &gt; 30% filled with trust/highlights blocks
@@ -991,7 +991,7 @@ assets/
               </div>
               <button
                 onClick={() => setPreviewTheme(null)}
-                className="text-zinc-300 hover:text-white underline cursor-pointer"
+                className="text-secondary hover:text-content underline cursor-pointer"
               >
                 Close Preview
               </button>

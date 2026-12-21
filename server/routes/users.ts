@@ -1,5 +1,5 @@
 import { asyncRouter } from '../utils/asyncRouter';
-import { randomInt } from 'crypto';
+import { randomInt, timingSafeEqual } from 'crypto';
 import { rateLimiterMiddleware } from '../middleware/security';
 import { createSession, endSession, hashPassword, verifyPassword } from '../middleware/auth';
 import { Router } from 'express';
@@ -8,7 +8,7 @@ import { v4 as uuidv4 } from 'uuid';
 import nodemailer from 'nodemailer';
 import { getAgencySettings } from '../controllers/settingsController';
 const router = asyncRouter(Router());
-router.use(['/login', '/send-admin-otp', '/verify-admin-otp'], rateLimiterMiddleware(10, 60000));
+router.use(['/login', '/send-admin-otp', '/verify-admin-otp', '/:id/change-password'], rateLimiterMiddleware(10, 60000));
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || process.env.SMTP_USER || 'rohit.digitalmarketing19@gmail.com').trim().toLowerCase();
 const ADMIN_NAME = (process.env.ADMIN_NAME || 'Rohit (Admin)').trim();
 const ADMIN_PHONE = (process.env.ADMIN_PHONE || '+91 6376983416').trim();
@@ -17,7 +17,13 @@ const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD || 'admin@kingsland123').trim
 const otpStore: Record<string, {
     code: string;
     expiresAt: number;
+    attempts: number;
 }> = {};
+function isValidOtpCode(expected: string, provided: string): boolean {
+    const a = Buffer.from(expected);
+    const b = Buffer.from(provided);
+    return a.length === b.length && timingSafeEqual(a, b);
+}
 // In-memory store for 1-Click Magic Login Links & User OTPs
 interface MagicLoginRecord {
     userId: string;
@@ -182,7 +188,7 @@ router.post('/send-admin-otp', async (req, res) => {
     try {
         const generatedOtp = randomInt(100000, 1000000).toString();
         const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes valid
-        otpStore[ADMIN_EMAIL] = { code: generatedOtp, expiresAt };
+        otpStore[ADMIN_EMAIL] = { code: generatedOtp, expiresAt, attempts: 0 };
         let emailDispatched = false;
         const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
         const rawPass = process.env.SMTP_PASS || process.env.EMAIL_PASS || '';
@@ -247,7 +253,12 @@ router.post('/verify-admin-otp', (req, res) => {
             delete otpStore[ADMIN_EMAIL];
             return res.status(400).json({ error: 'OTP has expired. Please request a new OTP.' });
         }
-        if (record.code !== (otpCode || '').trim()) {
+        if (!isValidOtpCode(record.code, (otpCode || '').trim())) {
+            record.attempts += 1;
+            if (record.attempts >= 5) {
+                delete otpStore[ADMIN_EMAIL];
+                return res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new OTP.' });
+            }
             return res.status(400).json({ error: 'Invalid 6-digit OTP Code. Please verify and try again.' });
         }
         res.json({ success: true, verified: true, message: 'OTP successfully verified by Admin!' });
@@ -262,12 +273,21 @@ router.put('/:id/change-password', async (req, res) => {
     try {
         const { id } = req.params;
         const { newPassword, otpCode } = req.body;
-        if (!newPassword || newPassword.trim().length < 4) {
-            return res.status(400).json({ error: 'New password must be at least 4 characters long.' });
+        if (!newPassword || newPassword.trim().length < 8) {
+            return res.status(400).json({ error: 'New password must be at least 8 characters long.' });
         }
         // Check OTP
         const record = otpStore[ADMIN_EMAIL];
-        if (!record || record.code !== (otpCode || '').trim() || Date.now() > record.expiresAt) {
+        if (!record || Date.now() > record.expiresAt) {
+            delete otpStore[ADMIN_EMAIL];
+            return res.status(400).json({ error: 'OTP Verification Failed! Enter the valid 6-digit code sent to your admin Gmail.' });
+        }
+        if (!isValidOtpCode(record.code, (otpCode || '').trim())) {
+            record.attempts += 1;
+            if (record.attempts >= 5) {
+                delete otpStore[ADMIN_EMAIL];
+                return res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new OTP.' });
+            }
             return res.status(400).json({ error: 'OTP Verification Failed! Enter the valid 6-digit code sent to your admin Gmail.' });
         }
         // Update password in DB by ID or Email
@@ -367,7 +387,7 @@ router.post('/', async (req, res) => {
           </p>
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin: 20px 0;">
             <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Email:</strong> ${email.trim().toLowerCase()}</div>
-            <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Password:</strong> ${userPassword}</div>
+            <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Password:</strong> Set by your administrator (use 1-Click Login below).</div>
             <div style="font-size: 13px; color: #334155;"><strong>Role:</strong> ${userRole} (${userDept})</div>
           </div>
           <div style="text-align: center; margin: 28px 0;">

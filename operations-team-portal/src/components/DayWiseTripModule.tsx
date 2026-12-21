@@ -285,15 +285,15 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
     <div className="space-y-6">
       
       {/* TOP HEADER BAR: TRIP SELECTOR */}
-      <div className="p-6 rounded-xl bg-inverse text-white shadow-sm space-y-4">
+      <div className="p-6 rounded-xl bg-surface border border-line text-content shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-success-ink font-bold text-sm uppercase tracking-wider">
               <Compass className="w-4 h-4 text-success-ink" />
               <span>Operations Day-Wise Itinerary Desk</span>
             </div>
-            <h2 className="text-2xl font-semibold text-white mt-1">Day-Wise Trip Schedule</h2>
-            <p className="text-sm text-muted mt-0.5">
+            <h2 className="text-2xl font-semibold text-content mt-1">Day-Wise Trip Schedule</h2>
+            <p className="text-sm text-secondary mt-0.5">
               View daily travel dates, itinerary titles, hotel payments, operational remarks & multiple cab driver assignments.
             </p>
           </div>
@@ -301,14 +301,14 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
           <div className="flex items-center gap-2.5">
             <button
               onClick={handleShareDayWise}
-              className="px-4 py-2 rounded-xl bg-success-strong hover:bg-success-strong text-white font-semibold text-sm shadow-sm flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-xl bg-success-strong hover:opacity-95 text-white font-semibold text-sm shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               <span>Share Itinerary</span>
             </button>
             <button
               onClick={() => window.print()}
-              className="px-4 py-2 rounded-xl bg-success-strong hover:bg-success-strong text-content font-semibold text-sm shadow-sm flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-xl bg-subtle hover:bg-hover text-content border border-line font-semibold text-sm shadow-2xs flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Print Day Schedule</span>
@@ -325,25 +325,25 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
               </span>
 
               {/* Start Date (From) */}
-              <div className="flex items-center gap-1.5 bg-inverse px-3 py-1.5 rounded-xl border border-line">
+              <div className="flex items-center gap-1.5 bg-canvas px-3 py-1.5 rounded-xl border border-line">
                 <span className="text-xs text-muted font-bold uppercase">From:</span>
                 <input
                   type="date"
                   value={filterStartDate}
                   onChange={(e) => setFilterStartDate(e.target.value)}
-                  className="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer"
+                  className="bg-transparent text-sm font-bold text-content focus:outline-none cursor-pointer"
                   title="Filter by Trip Start Date"
                 />
               </div>
 
               {/* Departure / End Date (To) */}
-              <div className="flex items-center gap-1.5 bg-inverse px-3 py-1.5 rounded-xl border border-line">
+              <div className="flex items-center gap-1.5 bg-canvas px-3 py-1.5 rounded-xl border border-line">
                 <span className="text-xs text-muted font-bold uppercase">To Departure:</span>
                 <input
                   type="date"
                   value={filterEndDate}
                   onChange={(e) => setFilterEndDate(e.target.value)}
-                  className="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer"
+                  className="bg-transparent text-sm font-bold text-content focus:outline-none cursor-pointer"
                   title="Filter by Trip Departure Date"
                 />
               </div>
@@ -352,7 +352,7 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="bg-inverse px-3 py-1.5 rounded-xl border border-line text-sm font-bold text-success-ink focus:outline-none cursor-pointer"
+                className="bg-canvas px-3 py-1.5 rounded-xl border border-line text-sm font-bold text-content focus:outline-none cursor-pointer"
               >
                 <option value="active">Active (In-Transit & Upcoming)</option>
                 <option value="In-Transit">In-Transit Only</option>
@@ -367,7 +367,7 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
                 placeholder="Search trip / name / id..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-inverse px-3 py-1.5 rounded-xl border border-line text-sm font-bold text-white placeholder-secondary focus:outline-none"
+                className="bg-canvas px-3 py-1.5 rounded-xl border border-line text-sm font-bold text-content placeholder-muted focus:outline-none"
               />
 
               {(filterStartDate || filterEndDate || filterStatus !== 'active' || searchQuery) && (
@@ -378,21 +378,21 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
                     setFilterStatus('active');
                     setSearchQuery('');
                   }}
-                  className="px-2.5 py-1.5 bg-danger-strong/20 text-danger-ink hover:bg-danger-strong/30 rounded-xl text-xs font-semibold uppercase transition-all"
+                  className="px-2.5 py-1.5 bg-danger-soft text-danger-ink hover:opacity-90 border border-danger-line rounded-xl text-xs font-semibold uppercase transition-all cursor-pointer"
                 >
                   Reset Filters
                 </button>
               )}
             </div>
 
-            <div className="text-xs font-bold text-muted">
+            <div className="text-xs font-bold text-secondary">
               Showing <span className="text-success-ink font-semibold">{eligibleCustomers.length}</span> of {customers.length} trips
             </div>
           </div>
 
           {/* TRIP SELECTOR CARDS */}
           {eligibleCustomers.length === 0 ? (
-            <div className="p-6 text-center bg-inverse/60 rounded-xl border border-line text-muted text-sm font-medium">
+            <div className="p-6 text-center bg-canvas rounded-xl border border-line text-muted text-sm font-medium">
               No trip leads found matching the selected start/departure dates or status filters.
             </div>
           ) : (
@@ -405,19 +405,19 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
                   <button
                     key={cust.id}
                     onClick={() => setSelectedCustomerId(cust.id)}
-                    className={`p-3.5 rounded-xl text-left border transition-all flex items-center justify-between gap-3 ${
+                    className={`p-3.5 rounded-xl text-left border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                       isSelected
                         ? 'bg-brand border-brand ring-2 ring-brand-line text-on-brand shadow-sm'
-                        : 'bg-inverse/80 border-line/80 text-slate-300 hover:bg-inverse hover:text-white'
+                        : 'bg-canvas border-line text-content hover:bg-subtle'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm truncate text-white">{cust.name}</span>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-white/10 text-success-ink font-bold shrink-0">
+                        <span className={`font-semibold text-sm truncate ${isSelected ? 'text-on-brand' : 'text-content'}`}>{cust.name}</span>
+                        <span className={`text-xs font-mono px-2 py-0.5 rounded-md font-bold shrink-0 ${isSelected ? 'bg-white/20 text-on-brand' : 'bg-success-soft text-success-ink'}`}>
                           {cust.bookingId}
                         </span>
-                        <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${cust.status === 'In-Transit' ? 'bg-warning-strong/20 text-warning-ink border border-warning-line/30' : cust.status === 'Completed' ? 'bg-success-strong/20 text-success-ink' : 'bg-brand/20 text-brand-ink'}`}>
+                        <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-on-brand' : cust.status === 'In-Transit' ? 'bg-warning-soft text-warning-ink border border-warning-line' : cust.status === 'Completed' ? 'bg-success-soft text-success-ink' : 'bg-brand-soft text-brand-ink'}`}>
                           {cust.status}
                         </span>
                       </div>
@@ -549,24 +549,24 @@ export const DayWiseTripModule: React.FC<DayWiseTripModuleProps> = ({
                 role="button" tabIndex={0} aria-expanded={isExpanded}
                 onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDayAccordion(day.dayNumber);}}}
                 onClick={() => toggleDayAccordion(day.dayNumber)}
-                className="p-4 bg-gradient-to-r from-line via-line to-line text-white cursor-pointer flex flex-wrap items-center justify-between gap-3 hover:bg-inverse transition-colors"
+                className="p-4 bg-subtle/70 border-b border-line text-content cursor-pointer flex flex-wrap items-center justify-between gap-3 hover:bg-hover/60 transition-colors"
               >
                 <div className="flex flex-wrap items-center gap-3 min-w-0 flex-1">
-                  <div className="px-3 py-1.5 rounded-xl bg-success-strong text-content font-semibold text-sm font-mono flex items-center gap-1.5 shadow-xs shrink-0">
+                  <div className="px-3 py-1.5 rounded-xl bg-success-strong text-white font-semibold text-sm font-mono flex items-center gap-1.5 shadow-xs shrink-0">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>{dayDateStr}</span>
                   </div>
 
-                  <div className="px-2.5 py-1 rounded-lg bg-white/10 text-warning-ink font-semibold text-sm uppercase tracking-wider shrink-0">
+                  <div className="px-2.5 py-1 rounded-lg bg-warning-soft text-warning-ink border border-warning-line font-semibold text-sm uppercase tracking-wider shrink-0">
                     DAY {day.dayNumber}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-semibold text-sm sm:text-base text-white">
+                    <h4 className="font-semibold text-sm sm:text-base text-content">
                       {day.title}
                     </h4>
                     {day.dayRemark && (
-                      <span className="px-2.5 py-0.5 rounded-lg bg-warning-strong/20 text-warning-ink text-sm font-semibold flex items-center gap-1 border border-warning-line/40 shadow-2xs">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-warning-soft text-warning-ink text-sm font-semibold flex items-center gap-1 border border-warning-line shadow-2xs">
                         💬 <span className="font-normal italic">{day.dayRemark}</span>
                       </span>
                     )}

@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { generateProposalPdf, getCachedProposalPdf, ProposalPdfRequest } from '../services/proposalPdfService';
 import { renderCompleteProposalHtml, QuoteDataModel } from '../services/quoteDesignRenderer';
@@ -36,7 +37,7 @@ const ProposalPdfPreview = forwardRef<ProposalPdfPreviewHandle, Props>(({ quoteD
       source.className = 'doc-preview-protected';
       source.style.cssText = 'position:fixed;left:-100000px;top:0;width:794px;background:#fff;pointer-events:none';
       source.setAttribute('aria-hidden', 'true');
-      source.innerHTML = pages;
+      source.innerHTML = sanitizeHtml(pages);
       document.body.appendChild(source);
       try { return await generateProposalPdf(request, source); } finally { source.remove(); }
     });

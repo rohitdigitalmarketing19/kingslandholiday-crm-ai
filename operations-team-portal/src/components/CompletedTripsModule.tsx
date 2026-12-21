@@ -166,25 +166,25 @@ export const CompletedTripsModule: React.FC<CompletedTripsModuleProps> = ({
     <div className="space-y-6 animate-in fade-in duration-200">
       
       {/* Top Banner */}
-      <div className="p-6 rounded-xl bg-inverse text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-xl bg-surface border border-line text-content shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-success-strong/20 text-success-ink border border-success-line/30">
+            <span className="p-1.5 rounded-lg bg-success-soft text-success-ink border border-success-line">
               <CheckCircle2 className="w-5 h-5" />
             </span>
-            <h3 className="font-semibold text-xl">Completed Trips & Review Desk</h3>
+            <h3 className="font-semibold text-xl text-content">Completed Trips & Review Desk</h3>
           </div>
-          <p className="text-sm text-slate-300 mt-1 max-w-xl leading-relaxed">
+          <p className="text-sm text-secondary mt-1 max-w-xl leading-relaxed">
             Archived journey logs, guest remarks, operational audit, and automated Google Review requests via WhatsApp & Gmail.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="px-5 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
-            <span className="text-xs uppercase font-bold text-slate-300 block">Completed Trips</span>
-            <span className="text-2xl font-semibold text-white">{completedCustomers.length}</span>
+          <div className="px-5 py-2.5 rounded-xl bg-subtle border border-line text-center">
+            <span className="text-xs uppercase font-bold text-secondary block">Completed Trips</span>
+            <span className="text-2xl font-semibold text-content">{completedCustomers.length}</span>
           </div>
-          <div className="px-5 py-2.5 rounded-xl bg-warning-strong/20 backdrop-blur-md border border-warning-line/40 text-center">
+          <div className="px-5 py-2.5 rounded-xl bg-warning-soft border border-warning-line text-center">
             <span className="text-xs uppercase font-bold text-warning-ink block">Avg Rating</span>
             <span className="text-2xl font-semibold text-warning-ink">5.0 ★</span>
           </div>

@@ -559,18 +559,18 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-inverse/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-surface w-full max-w-xl rounded-xl shadow-sm border border-line overflow-hidden animate-in zoom-in-95 duration-200 my-8">
-            <div className="bg-inverse text-white px-6 py-5 flex items-center justify-between">
+            <div className="bg-subtle border-b border-line text-content px-6 py-5 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold">
+                <h3 className="text-base font-semibold text-content">
                   {editingUser ? `Edit User: ${editingUser.name}` : 'Create New Team Member'}
                 </h3>
-                <p className="text-sm text-muted mt-0.5">
+                <p className="text-sm text-secondary mt-0.5">
                   Configure account credentials, department, and section permissions.
                 </p>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-muted hover:text-white hover:bg-inverse transition-colors"
+                className="p-1.5 rounded-lg text-muted hover:text-content hover:bg-hover transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -622,12 +622,14 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-secondary mb-1">Account Password *</label>
+                  <label className="block text-xs font-medium text-secondary mb-1">
+                    {editingUser ? 'New Password (Optional)' : 'Account Password *'}
+                  </label>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
-                      required
-                      placeholder="Set account password"
+                      required={!editingUser}
+                      placeholder={editingUser ? '•••••••• (Leave blank to keep current)' : 'Set account password (min 8 chars)'}
                       value={formData.password}
                       onChange={e => setFormData({ ...formData, password: e.target.value })}
                       className="w-full bg-canvas border border-line rounded-lg pl-3 pr-9 py-2 text-sm font-mono font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
@@ -635,11 +637,16 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-secondary"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-secondary cursor-pointer"
                     >
                       {showPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                     </button>
                   </div>
+                  {editingUser && (
+                    <p className="text-[11px] text-muted mt-1">
+                      Current password is encrypted on server. Leave blank to keep it unchanged.
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -741,19 +748,19 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
         <div className="fixed inset-0 z-50 bg-inverse/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-surface w-full max-w-md rounded-xl shadow-sm border border-line overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Header */}
-            <div className="bg-inverse text-white px-6 py-5 flex items-center justify-between">
+            <div className="bg-subtle border-b border-line text-content px-6 py-5 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold flex items-center gap-2">
+                <h3 className="text-base font-semibold text-content flex items-center gap-2">
                   <Key size={16} className="text-warning-ink" />
                   <span>Admin OTP Password Reset</span>
                 </h3>
-                <p className="text-sm text-muted mt-0.5">
-                  Resetting password for: <strong className="text-white">{otpTargetUser.name}</strong> ({otpTargetUser.email})
+                <p className="text-sm text-secondary mt-0.5">
+                  Resetting password for: <strong className="text-content">{otpTargetUser.name}</strong> ({otpTargetUser.email})
                 </p>
               </div>
               <button
                 onClick={() => setIsOtpModalOpen(false)}
-                className="p-1.5 rounded-lg text-muted hover:text-white hover:bg-inverse transition-colors"
+                className="p-1.5 rounded-lg text-muted hover:text-content hover:bg-hover transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -785,7 +792,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
                   type="button"
                   onClick={handleSendAdminOtp}
                   disabled={isSendingOtp || otpCountdown > 0}
-                  className="w-full py-2 bg-inverse hover:bg-inverse text-white rounded-lg text-sm font-medium shadow-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2 bg-brand hover:bg-brand-hover text-on-brand rounded-lg text-sm font-medium shadow-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RefreshCw size={12} className={isSendingOtp ? 'animate-spin' : ''} />
                   <span>

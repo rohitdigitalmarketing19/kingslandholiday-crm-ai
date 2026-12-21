@@ -112,15 +112,15 @@ export const PendingVouchersModule: React.FC<PendingVouchersModuleProps> = ({
     <div className="space-y-6">
       
       {/* Top Banner & Alert Stats */}
-      <div className="p-6 rounded-xl bg-gradient-to-r from-line via-success-strong to-line text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-success-line/40">
+      <div className="p-6 rounded-xl bg-surface text-content shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-line">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-success-strong/20 text-success-ink backdrop-blur-xs border border-success-line/30">
+            <span className="p-2 rounded-xl bg-success-soft text-success-ink border border-success-line">
               <FileClock className="w-5 h-5" />
             </span>
-            <h3 className="font-semibold text-xl">Package Hotel Vouchers Action Desk</h3>
+            <h3 className="font-semibold text-xl text-content">Package Hotel Vouchers Action Desk</h3>
           </div>
-          <p className="text-sm text-slate-300 mt-1 max-w-xl">
+          <p className="text-sm text-secondary mt-1 max-w-xl">
             Track hotel voucher requirements per customer package. Easily create & upload confirmed hotel vouchers matching package hotels.
           </p>
         </div>
@@ -129,18 +129,18 @@ export const PendingVouchersModule: React.FC<PendingVouchersModuleProps> = ({
           {onOpenCreateVoucherClick && (
             <button
               onClick={() => onOpenCreateVoucherClick()}
-              className="px-4 py-2.5 rounded-xl bg-success-strong hover:bg-success-strong text-content font-semibold text-sm shadow-sm transition-all flex items-center gap-2"
+              className="px-4 py-2.5 rounded-xl bg-success-strong hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-content" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Create Hotel Voucher (PDF)</span>
             </button>
           )}
 
-          <div className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
+          <div className="px-4 py-2 rounded-xl bg-subtle border border-line text-center">
             <span className="text-xs uppercase font-bold text-success-ink block">Total Pending</span>
-            <span className="text-xl font-semibold">{totalPendingCount}</span>
+            <span className="text-xl font-semibold text-content">{totalPendingCount}</span>
           </div>
-          <div className="px-4 py-2 rounded-xl bg-danger-soft/50 backdrop-blur-md border border-danger-line/30 text-center">
+          <div className="px-4 py-2 rounded-xl bg-danger-soft border border-danger-line text-center">
             <span className="text-xs uppercase font-bold text-danger-ink block">Urgent</span>
             <span className="text-xl font-semibold text-danger-ink">{urgentCount}</span>
           </div>
@@ -197,7 +197,7 @@ export const PendingVouchersModule: React.FC<PendingVouchersModuleProps> = ({
               onClick={() => setUrgencyFilter(level)}
               className={`px-3 py-1 rounded-lg font-bold text-xs transition-all ${
                 urgencyFilter === level
-                  ? 'bg-inverse text-white shadow-xs'
+                  ? 'bg-brand text-on-brand shadow-xs'
                   : 'bg-subtle text-secondary hover:bg-hover'
               }`}
             >
@@ -231,40 +231,40 @@ export const PendingVouchersModule: React.FC<PendingVouchersModuleProps> = ({
                 className="border-2 border-line rounded-xl bg-surface shadow-sm overflow-hidden space-y-0"
               >
                 {/* PACKAGE VOUCHER HEADER BANNER (Shows exact status e.g. 2 of 4 vouchers created) */}
-                <div className="p-5 bg-gradient-to-r from-line via-line to-line text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="p-5 bg-subtle/70 border-b border-line text-content flex flex-col md:flex-row md:items-center justify-between gap-4">
                   
                   {/* Left: Package Info */}
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-success-strong/20 text-success-ink font-mono text-sm font-semibold border border-success-line/30">
+                      <span className="px-2.5 py-0.5 rounded-md bg-success-soft text-success-ink font-mono text-sm font-semibold border border-success-line">
                         {pkg.bookingId}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 font-bold text-sm">
+                      <span className="px-2.5 py-0.5 rounded-md bg-surface border border-line text-secondary font-bold text-sm">
                         Guest: {pkg.customerName}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-warning-strong/20 text-warning-ink font-bold text-sm flex items-center gap-1">
+                      <span className="px-2.5 py-0.5 rounded-md bg-warning-soft text-warning-ink border border-warning-line font-bold text-sm flex items-center gap-1">
                         <Hotel className="w-3.5 h-3.5" />
                         {totalRequired} {totalRequired === 1 ? 'Hotel' : 'Hotels'} in Package
                       </span>
                     </div>
 
-                    <h4 className="text-lg font-semibold text-white flex items-center gap-2">
+                    <h4 className="text-lg font-semibold text-content flex items-center gap-2">
                       <span>Package for {pkg.customerName}</span>
                       <span className="text-muted text-sm font-medium">({pkg.city || 'Tour Circuit'})</span>
                     </h4>
                   </div>
 
                   {/* Right: Package Voucher Status Badge & Progress Bar */}
-                  <div className="min-w-[240px] space-y-1.5 p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/10 text-right">
+                  <div className="min-w-[240px] space-y-1.5 p-3 rounded-xl bg-surface border border-line text-right">
                     <div className="flex items-center justify-between text-sm font-semibold">
-                      <span className="text-slate-300">Voucher Status:</span>
+                      <span className="text-secondary">Voucher Status:</span>
                       <span className={isFullyCreated ? 'text-success-ink' : 'text-warning-ink'}>
                         {createdCount} of {totalRequired} Vouchers Created ({percentCreated}%)
                       </span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-hover h-2 rounded-full overflow-hidden">
                       <div 
                         className={`h-full rounded-full transition-all duration-300 ${
                           isFullyCreated ? 'bg-success-strong' : 'bg-warning-strong'
