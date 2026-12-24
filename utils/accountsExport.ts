@@ -9,8 +9,16 @@ export interface ExportTableSpec {
   summaryRows?: (string | number)[][];
 }
 
+function neutralizeFormulaCell(val: string | number): string {
+  const s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) {
+    return `'${s}`;
+  }
+  return s;
+}
+
 function escapeHtml(val: string | number): string {
-  return String(val ?? '')
+  return neutralizeFormulaCell(val)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -19,7 +27,7 @@ function escapeHtml(val: string | number): string {
 }
 
 function escapeCsvCell(val: string | number): string {
-  const s = String(val ?? '');
+  const s = neutralizeFormulaCell(val);
   return `"${s.replace(/"/g, '""')}"`;
 }
 

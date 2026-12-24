@@ -12,7 +12,15 @@ router.use(['/login', '/send-admin-otp', '/verify-admin-otp', '/:id/change-passw
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || process.env.SMTP_USER || 'rohit.digitalmarketing19@gmail.com').trim().toLowerCase();
 const ADMIN_NAME = (process.env.ADMIN_NAME || 'Rohit (Admin)').trim();
 const ADMIN_PHONE = (process.env.ADMIN_PHONE || '+91 6376983416').trim();
-const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD || 'admin@kingsland123').trim();
+
+function escapeHtml(val: unknown): string {
+    return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 // In-memory OTP store for password resets (Admin verification)
 const otpStore: Record<string, {
     code: string;
@@ -159,7 +167,7 @@ router.post('/login', async (req, res) => {
         const cleanEmail = email.trim().toLowerCase();
         const rows = await queryAll('SELECT * FROM users WHERE LOWER(email) = ?', [cleanEmail]);
         if (!rows || rows.length === 0) {
-            return res.status(401).json({ error: 'No CRM account found with this email address.' });
+            return res.status(401).json({ error: 'Invalid email or password.' });
         }
         const userRow = rows[0];
         if (userRow.status !== 'Active') {
@@ -167,7 +175,7 @@ router.post('/login', async (req, res) => {
         }
         const storedPassword = userRow.password || '';
         if (!verifyPassword(password.trim(), storedPassword)) {
-            return res.status(401).json({ error: 'Incorrect password. Please try again.' });
+            return res.status(401).json({ error: 'Invalid email or password.' });
         }
         if (!storedPassword.startsWith('scrypt$'))
             await runQuery('UPDATE users SET password=? WHERE id=?', [hashPassword(password.trim()), userRow.id]);
@@ -381,14 +389,14 @@ router.post('/', async (req, res) => {
             <h1 style="color: #0f172a; font-size: 22px; font-weight: 800; margin: 0;">🏰 Kingsland Holidays CRM</h1>
             <p style="color: #64748b; font-size: 13px; margin-top: 4px; font-weight: 500;">Team Member Account Created</p>
           </div>
-          <p style="font-size: 15px; color: #334155;">Hello <strong>${name.trim()}</strong>,</p>
+          <p style="font-size: 15px; color: #334155;">Hello <strong>${escapeHtml(name.trim())}</strong>,</p>
           <p style="font-size: 14px; color: #475569; line-height: 1.5;">
-            An account has been created for you on the <strong>Kingsland Holidays CRM</strong> portal under the <strong>${userRole}</strong> team.
+            An account has been created for you on the <strong>Kingsland Holidays CRM</strong> portal under the <strong>${escapeHtml(userRole)}</strong> team.
           </p>
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin: 20px 0;">
-            <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Email:</strong> ${email.trim().toLowerCase()}</div>
+            <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Email:</strong> ${escapeHtml(email.trim().toLowerCase())}</div>
             <div style="font-size: 13px; color: #334155; margin-bottom: 6px;"><strong>Password:</strong> Set by your administrator (use 1-Click Login below).</div>
-            <div style="font-size: 13px; color: #334155;"><strong>Role:</strong> ${userRole} (${userDept})</div>
+            <div style="font-size: 13px; color: #334155;"><strong>Role:</strong> ${escapeHtml(userRole)} (${escapeHtml(userDept)})</div>
           </div>
           <div style="text-align: center; margin: 28px 0;">
             <a href="${magicLinkUrl}" style="background-color: #4f46e5; color: #ffffff; text-decoration: none; padding: 14px 32px; font-size: 15px; font-weight: 700; border-radius: 12px; display: inline-block;">
@@ -406,7 +414,7 @@ router.post('/', async (req, res) => {
     }
     catch (err: any) {
         console.error('Error creating user:', err);
-        res.status(500).json({ error: err.message || 'Failed to create user' });
+        res.status(500).json({ error: 'Failed to create user' });
     }
 });
 // PUT /api/users/:id - Update user details or permissions
@@ -436,6 +444,9 @@ router.put('/:id', async (req, res) => {
         await runQuery(`UPDATE users
        SET name = ?, email = ?, phone = ?, password = ?, role = ?, department = ?, status = ?, access_level = ?, permissions = ?
        WHERE id = ?`, [newName, newEmail, newPhone, newPassword, newRole, newDept, newStatus, newAccessLevel, newPermissions, id]);
+        if (newStatus !== 'Active') {
+            await runQuery('DELETE FROM auth_sessions WHERE user_id = ?', [id]);
+        }
         const updated = await queryAll('SELECT * FROM users WHERE id = ?', [id]);
         res.json(formatUserRow(updated[0]));
     }
@@ -448,6 +459,7 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     try {
         const { id } = req.params;
+        await runQuery('DELETE FROM auth_sessions WHERE user_id = ?', [id]);
         await runQuery('DELETE FROM users WHERE id = ?', [id]);
         res.json({ success: true, message: 'User deleted successfully' });
     }

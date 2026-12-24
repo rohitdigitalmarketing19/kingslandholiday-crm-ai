@@ -46,7 +46,7 @@ router.post('/', async (req: Request, res: Response) => {
     }
     catch (err: any) {
         console.error(err);
-        res.status(500).json({ error: err.message || 'Failed to create agent' });
+        res.status(500).json({ error: 'Failed to create agent' });
     }
 });
 router.put('/:id', async (req: Request, res: Response) => {
@@ -58,7 +58,7 @@ router.put('/:id', async (req: Request, res: Response) => {
     }
     catch (err: any) {
         console.error(err);
-        res.status(500).json({ error: err.message || 'Failed to update agent' });
+        res.status(500).json({ error: 'Failed to update agent' });
     }
 });
 router.delete('/:id', async (req: Request, res: Response) => {
@@ -72,7 +72,7 @@ router.delete('/:id', async (req: Request, res: Response) => {
     }
     catch (err: any) {
         console.error(err);
-        res.status(500).json({ error: err.message || 'Failed to delete agent' });
+        res.status(500).json({ error: 'Failed to delete agent' });
     }
 });
 export default router;

@@ -135,7 +135,7 @@ async function initializeDatabaseSchema(): Promise<void> {
         `ALTER TABLE ops_vouchers ADD COLUMN payment_logs_json TEXT DEFAULT '[]'`,
         `ALTER TABLE ops_customers ADD COLUMN cab_payment_logs_json TEXT DEFAULT '[]'`,
         `ALTER TABLE users ADD COLUMN access_level TEXT DEFAULT 'Editor'`,
-        `ALTER TABLE users ADD COLUMN password TEXT DEFAULT 'kingsland123'`,
+        `ALTER TABLE users ADD COLUMN password TEXT DEFAULT ''`,
         `CREATE TABLE IF NOT EXISTS masters_data (id TEXT PRIMARY KEY, category TEXT NOT NULL, name TEXT NOT NULL, code TEXT DEFAULT '', description TEXT DEFAULT '', is_enabled INTEGER DEFAULT 1, sort_order INTEGER DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
         `CREATE INDEX IF NOT EXISTS idx_masters_category ON masters_data(category)`,
         `CREATE TABLE IF NOT EXISTS pdf_designs (id TEXT PRIMARY KEY, title TEXT NOT NULL, theme_preset TEXT DEFAULT 'minimal_dark', primary_color TEXT DEFAULT '#c6f135', secondary_color TEXT DEFAULT '#161713', header_banner_url TEXT DEFAULT '', agency_stamp_url TEXT DEFAULT '', signature_url TEXT DEFAULT '', watermark_text TEXT DEFAULT 'KINGSLAND HOLIDAYS', font_family TEXT DEFAULT 'Inter', cover_style TEXT DEFAULT 'Modern Grid', is_active INTEGER DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,

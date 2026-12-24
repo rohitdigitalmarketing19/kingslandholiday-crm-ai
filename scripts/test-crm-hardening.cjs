@@ -16,6 +16,7 @@ const root = path.resolve(__dirname, '..');
     for (const [id, role, access, permissions] of [['admin', 'Admin', 'Editor', []], ['view', 'Admin', 'ViewOnly', []], ['sales', 'Sales', 'Editor', ['Leads', 'New Inquiry', 'Payments']], ['ops', 'Operations', 'Editor', ['Operations', 'Payments']]])
         await db.runQuery('INSERT INTO users(id,name,email,password,role,status,access_level,permissions) VALUES(?,?,?,?,?,?,?,?)', [id, 'QA ' + id, id + '@example.test', 'test-passphrase', role, 'Active', access, JSON.stringify(permissions)]);
     const express = (await import('express')).default, app = express();
+    app.use((await load('server/middleware/security.ts')).securityHeadersMiddleware);
     app.use(express.json());
     app.use('/api', (await load('server/middleware/auth.ts')).apiAuthorization);
     for (const [route, file] of [['users', 'users'], ['leads', 'leads'], ['leads', 'quotes'], ['ops', 'ops'], ['payments', 'payments'], ['settings', 'settings'], ['hotel-rates', 'hotelRates']])
@@ -110,6 +111,42 @@ const root = path.resolve(__dirname, '..');
         finally {
             global.fetch = fetchOriginal;
         } });
+        await check('Login returns generic error for unknown email and wrong password', async () => {
+            const unknown = await request('/users/login', 'POST', { email: 'nobody@example.test', password: 'wrong' });
+            const wrongPw = await request('/users/login', 'POST', { email: 'admin@example.test', password: 'wrong' });
+            assert.equal(unknown.status, 401);
+            assert.equal(wrongPw.status, 401);
+            assert.equal(unknown.data.error, wrongPw.data.error);
+        });
+        await check('Security headers and HSTS over HTTPS are present', async () => {
+            const res = await request('/users/me', 'GET', null, admin, { 'X-Forwarded-Proto': 'https' });
+            assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+            assert.equal(res.headers.get('x-frame-options'), 'SAMEORIGIN');
+            assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+            assert.match(res.headers.get('content-security-policy') || '', /default-src 'self'/);
+            assert.match(res.headers.get('strict-transport-security') || '', /max-age=/);
+        });
+        await check('Deleting a user revokes their active sessions', async () => {
+            const created = await request('/users', 'POST', { name: 'Temp User', email: 'tempuser@example.test', password: 'test-passphrase' }, admin);
+            assert.equal(created.status, 201);
+            const tempCookie = await login('tempuser');
+            assert.equal((await request('/users/me', 'GET', null, tempCookie)).status, 200);
+            assert.equal((await request('/users/' + created.data.id, 'DELETE', null, admin)).status, 200);
+            assert.equal((await request('/users/me', 'GET', null, tempCookie)).status, 401);
+        });
+        await check('Login endpoint is rate limited after repeated failures', async () => {
+            let lastStatus = 0;
+            for (let i = 0; i < 12; i++) {
+                lastStatus = (await request('/users/login', 'POST', { email: 'ratelimit@example.test', password: 'wrong' })).status;
+                if (lastStatus === 429) break;
+            }
+            assert.equal(lastStatus, 429);
+        });
+        await check('Export utility neutralizes spreadsheet formula injection', async () => {
+            const src = fs.readFileSync(path.join(root, 'utils', 'accountsExport.ts'), 'utf8');
+            assert.ok(src.includes('neutralizeFormulaCell'));
+            assert.ok(src.includes('/^[=+\\-@\\t\\r]/'));
+        });
     }
     finally {
         server.close();

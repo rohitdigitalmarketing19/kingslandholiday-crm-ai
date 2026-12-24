@@ -54,7 +54,7 @@ router.get('/', async (_req, res) => {
         res.json({ ...safe, smtp_pass: '', has_smtp_password: !!smtp_pass });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to fetch settings' });
+        res.status(500).json({ error: 'Failed to fetch settings' });
     }
 });
 router.post('/', async (req, res) => {
@@ -64,7 +64,7 @@ router.post('/', async (req, res) => {
         res.json({ ...safe, smtp_pass: '', has_smtp_password: !!smtp_pass });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to update settings' });
+        res.status(500).json({ error: 'Failed to update settings' });
     }
 });
 router.put('/', async (req, res) => {
@@ -74,7 +74,7 @@ router.put('/', async (req, res) => {
         res.json({ ...safe, smtp_pass: '', has_smtp_password: !!smtp_pass });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to update settings' });
+        res.status(500).json({ error: 'Failed to update settings' });
     }
 });
 router.post('/test-email', async (req, res) => {
@@ -99,7 +99,7 @@ router.get('/backup/download', async (_req, res) => {
         res.download(dbPath, filename);
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to download database backup.' });
+        res.status(500).json({ error: 'Failed to download database backup.' });
     }
 });
 // List all automated backup snapshots
@@ -109,7 +109,7 @@ router.get('/backup/snapshots', (_req, res) => {
         res.json({ snapshots });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to list snapshots.' });
+        res.status(500).json({ error: 'Failed to list snapshots.' });
     }
 });
 // Create an immediate manual snapshot
@@ -122,7 +122,7 @@ router.post('/backup/create-snapshot', (_req, res) => {
         res.json({ success: true, message: `Backup snapshot ${filename} created successfully.`, filename });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to create snapshot.' });
+        res.status(500).json({ error: 'Failed to create snapshot.' });
     }
 });
 // Restore from a snapshot by filename
@@ -140,7 +140,7 @@ router.post('/backup/restore-snapshot', async (req, res) => {
         res.json({ success: true, message: `Successfully restored database from ${filename}.` });
     }
     catch (err: any) {
-        res.status(500).json({ error: err.message || 'Failed to restore snapshot.' });
+        res.status(500).json({ error: 'Failed to restore snapshot.' });
     }
 });
 // Restore from uploaded base64 data

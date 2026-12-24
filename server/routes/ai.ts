@@ -10,7 +10,7 @@ router.post('/analyze-lead', async (req: Request, res: Response) => {
     res.json(await analyzeLeadInquiry(req.body, apiKey));
   } catch (err: any) {
     console.error('AI analysis error:', err);
-    res.status(500).json({ error: 'AI analysis failed', message: err.message });
+    res.status(500).json({ error: 'AI analysis failed' });
   }
 });
 
@@ -20,7 +20,7 @@ router.post('/generate-itinerary', async (req: Request, res: Response) => {
     res.json(await generateItinerary(req.body, apiKey));
   } catch (err: any) {
     console.error('AI itinerary error:', err);
-    res.status(500).json({ error: 'AI itinerary generation failed', message: err.message });
+    res.status(500).json({ error: 'AI itinerary generation failed' });
   }
 });
 
@@ -31,7 +31,7 @@ router.post('/draft-email', async (req: Request, res: Response) => {
     res.json(result);
   } catch (err: any) {
     console.error('AI email error:', err);
-    res.status(500).json({ error: 'AI email drafting failed', message: err.message });
+    res.status(500).json({ error: 'AI email drafting failed' });
   }
 });
 

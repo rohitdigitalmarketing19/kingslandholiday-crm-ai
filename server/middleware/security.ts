@@ -31,6 +31,28 @@ export function securityHeadersMiddleware(req: Request, res: Response, next: Nex
   // Restrict browser features
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+  // Enforce HTTPS when served over TLS / reverse-proxy HTTPS
+  if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+
+  // Content Security Policy for CRM SPA + Razorpay + Google Fonts
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "img-src 'self' data: blob: https:",
+      "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
+      "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
+      "frame-ancestors 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+    ].join('; '),
+  );
+
   // Prevent caching of sensitive API responses
   if (req.path.startsWith('/api')) {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
@@ -47,7 +69,7 @@ export function securityHeadersMiddleware(req: Request, res: Response, next: Nex
 export function rateLimiterMiddleware(maxRequests: number = 200, windowMs: number = 60 * 1000) {
   return (req: Request, res: Response, next: NextFunction) => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown-ip';
-    const key = `${ip}:${req.baseUrl || req.path}`;
+    const key = `${ip}:${req.baseUrl}${req.path}`;
     const now = Date.now();
     rateLimitPruneCounter++;
     if (rateLimitPruneCounter >= 500) {
