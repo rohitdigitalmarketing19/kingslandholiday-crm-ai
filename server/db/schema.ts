@@ -262,7 +262,33 @@ async function initializeDatabaseSchema(): Promise<void> {
       FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE
     )`,
         `CREATE INDEX IF NOT EXISTS idx_lead_travellers_lead ON lead_travellers(lead_id)`,
-        `CREATE UNIQUE INDEX IF NOT EXISTS idx_lead_travellers_mobile ON lead_travellers(lead_id, mobile) WHERE mobile IS NOT NULL AND mobile != ''`
+        `CREATE UNIQUE INDEX IF NOT EXISTS idx_lead_travellers_mobile ON lead_travellers(lead_id, mobile) WHERE mobile IS NOT NULL AND mobile != ''`,
+        `CREATE TABLE IF NOT EXISTS bank_cash_entries (
+      id TEXT PRIMARY KEY,
+      entry_date TEXT NOT NULL,
+      entry_type TEXT NOT NULL,
+      entry_type_custom TEXT NOT NULL DEFAULT '',
+      note TEXT NOT NULL DEFAULT '',
+      party_kind TEXT NOT NULL,
+      party_name TEXT NOT NULL,
+      lead_id TEXT DEFAULT NULL,
+      trip_id TEXT NOT NULL DEFAULT '',
+      hotel_id TEXT DEFAULT NULL,
+      bank_cash TEXT NOT NULL,
+      credit_paise INTEGER NOT NULL DEFAULT 0,
+      debit_paise INTEGER NOT NULL DEFAULT 0,
+      created_by TEXT NOT NULL DEFAULT '',
+      created_by_name TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT '',
+      updated_by TEXT NOT NULL DEFAULT '',
+      updated_by_name TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL DEFAULT '',
+      deleted_at TEXT NOT NULL DEFAULT '',
+      deleted_by TEXT NOT NULL DEFAULT ''
+    )`,
+        `CREATE INDEX IF NOT EXISTS idx_bank_cash_date ON bank_cash_entries(entry_date)`,
+        `CREATE INDEX IF NOT EXISTS idx_bank_cash_deleted ON bank_cash_entries(deleted_at)`,
+        `CREATE INDEX IF NOT EXISTS idx_bank_cash_lead ON bank_cash_entries(lead_id)`
     ];
     for (const mSql of migrations) {
         try {

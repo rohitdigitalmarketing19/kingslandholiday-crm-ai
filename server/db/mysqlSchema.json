@@ -5656,5 +5656,34 @@
     ],
     "foreignKeys": [],
     "indexes": []
+  },
+  {
+    "name": "bank_cash_entries",
+    "sql": "CREATE TABLE bank_cash_entries (id TEXT PRIMARY KEY, entry_date TEXT NOT NULL, entry_type TEXT NOT NULL, entry_type_custom TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', party_kind TEXT NOT NULL, party_name TEXT NOT NULL, lead_id TEXT DEFAULT NULL, trip_id TEXT NOT NULL DEFAULT '', hotel_id TEXT DEFAULT NULL, bank_cash TEXT NOT NULL, credit_paise INTEGER NOT NULL DEFAULT 0, debit_paise INTEGER NOT NULL DEFAULT 0, created_by TEXT NOT NULL DEFAULT '', created_by_name TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT '', updated_by TEXT NOT NULL DEFAULT '', updated_by_name TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT '', deleted_at TEXT NOT NULL DEFAULT '', deleted_by TEXT NOT NULL DEFAULT '')",
+    "columns": [
+      { "cid": 0, "name": "id", "type": "TEXT", "notnull": 0, "dflt_value": null, "pk": 1 },
+      { "cid": 1, "name": "entry_date", "type": "TEXT", "notnull": 1, "dflt_value": null, "pk": 0 },
+      { "cid": 2, "name": "entry_type", "type": "TEXT", "notnull": 1, "dflt_value": null, "pk": 0 },
+      { "cid": 3, "name": "entry_type_custom", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 4, "name": "note", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 5, "name": "party_kind", "type": "TEXT", "notnull": 1, "dflt_value": null, "pk": 0 },
+      { "cid": 6, "name": "party_name", "type": "TEXT", "notnull": 1, "dflt_value": null, "pk": 0 },
+      { "cid": 7, "name": "lead_id", "type": "TEXT", "notnull": 0, "dflt_value": null, "pk": 0 },
+      { "cid": 8, "name": "trip_id", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 9, "name": "hotel_id", "type": "TEXT", "notnull": 0, "dflt_value": null, "pk": 0 },
+      { "cid": 10, "name": "bank_cash", "type": "TEXT", "notnull": 1, "dflt_value": null, "pk": 0 },
+      { "cid": 11, "name": "credit_paise", "type": "INTEGER", "notnull": 1, "dflt_value": "0", "pk": 0 },
+      { "cid": 12, "name": "debit_paise", "type": "INTEGER", "notnull": 1, "dflt_value": "0", "pk": 0 },
+      { "cid": 13, "name": "created_by", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 14, "name": "created_by_name", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 15, "name": "created_at", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 16, "name": "updated_by", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 17, "name": "updated_by_name", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 18, "name": "updated_at", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 19, "name": "deleted_at", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 },
+      { "cid": 20, "name": "deleted_by", "type": "TEXT", "notnull": 1, "dflt_value": "''", "pk": 0 }
+    ],
+    "foreignKeys": [],
+    "indexes": []
   }
 ]

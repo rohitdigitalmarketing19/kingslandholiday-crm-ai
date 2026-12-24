@@ -164,7 +164,9 @@ export async function testSmtpConnection(params: {
     const host = (params.smtp_host || settings.smtp_host || process.env.SMTP_HOST || 'smtp.gmail.com').trim();
     const port = Number(params.smtp_port || settings.smtp_port || process.env.SMTP_PORT || 587);
     const user = (params.smtp_user || settings.smtp_user || process.env.SMTP_USER || process.env.EMAIL_USER || 'rohit.digitalmarketing19@gmail.com').trim();
-    const rawPass = params.smtp_pass !== undefined ? params.smtp_pass : (settings.smtp_pass || process.env.SMTP_PASS || process.env.EMAIL_PASS || '');
+    const rawPass = (params.smtp_pass && params.smtp_pass.trim())
+        ? params.smtp_pass
+        : (settings.smtp_pass || process.env.SMTP_PASS || process.env.EMAIL_PASS || '');
     const pass = rawPass.replace(/\s+/g, '');
     const fromName = params.smtp_from_name || settings.smtp_from_name || 'Kingsland Holidays';
     if (!user || !pass) {

@@ -32,6 +32,7 @@ export const SettingsView: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [showSmtpPass, setShowSmtpPass] = useState(false);
+  const [hasSmtpPassword, setHasSmtpPassword] = useState(false);
   const [testEmailTarget, setTestEmailTarget] = useState('rohit.digitalmarketing19@gmail.com');
   const [isTestingSmtp, setIsTestingSmtp] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
@@ -93,9 +94,11 @@ Cancellation Policy (Land Package):
     try {
       const data = await api.fetchAgencySettings();
       if (data) {
+        setHasSmtpPassword(Boolean(data.has_smtp_password));
         setFormData(prev => ({
           ...prev,
-          ...data
+          ...data,
+          smtp_pass: ''
         }));
         if (data.favicon_url) {
           updateBrowserFavicon(data.favicon_url);
@@ -145,7 +148,7 @@ Cancellation Policy (Land Package):
       setSmtpTestMsg({ type: 'error', text: 'Please enter a valid recipient email address to test.' });
       return;
     }
-    if (!formData.smtp_pass.trim()) {
+    if (!formData.smtp_pass.trim() && !hasSmtpPassword) {
       setSmtpTestMsg({ type: 'error', text: 'Please enter your 16-digit Gmail App Password in the field above first.' });
       return;
     }
@@ -161,7 +164,7 @@ Cancellation Policy (Land Package):
           smtp_host: formData.smtp_host,
           smtp_port: formData.smtp_port,
           smtp_user: formData.smtp_user,
-          smtp_pass: formData.smtp_pass,
+          ...(formData.smtp_pass.trim() ? { smtp_pass: formData.smtp_pass.trim() } : {}),
           smtp_from_name: formData.smtp_from_name,
           to_email: testEmailTarget.trim()
         })
@@ -184,7 +187,9 @@ Cancellation Policy (Land Package):
     e.preventDefault();
     setSaving(true);
     try {
-      await api.updateAgencySettings(formData);
+      const updated = await api.updateAgencySettings(formData);
+      setHasSmtpPassword(Boolean(updated?.has_smtp_password || formData.smtp_pass.trim()));
+      setFormData(prev => ({ ...prev, smtp_pass: '' }));
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
@@ -604,6 +609,8 @@ Cancellation Policy (Land Package):
               <input
                 type="email"
                 required
+                name="smtp_sender_email"
+                autoComplete="off"
                 value={formData.smtp_user}
                 onChange={e => handleChange('smtp_user', e.target.value)}
                 placeholder="rohit.digitalmarketing19@gmail.com"
@@ -613,15 +620,22 @@ Cancellation Policy (Land Package):
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-content mb-1.5">
-                Gmail App Password (16-Digit) *
+              <label className="flex items-center justify-between gap-2 text-sm font-bold text-content mb-1.5">
+                <span>Gmail App Password (16-Digit) *</span>
+                {hasSmtpPassword && (
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-success-soft text-success-ink border border-success-line">
+                    Saved
+                  </span>
+                )}
               </label>
               <div className="relative">
                 <input
                   type={showSmtpPass ? 'text' : 'password'}
+                  name="smtp_app_password"
+                  autoComplete="new-password"
                   value={formData.smtp_pass}
                   onChange={e => handleChange('smtp_pass', e.target.value)}
-                  placeholder="e.g. abcd efgh ijkl mnop"
+                  placeholder={hasSmtpPassword ? '•••••••••••••••• (Saved — type new password to change)' : 'e.g. abcd efgh ijkl mnop'}
                   className="w-full bg-canvas border border-line/80 focus:border-brand-line rounded-xl pl-4 pr-10 py-2.5 text-sm font-mono text-content placeholder:text-secondary outline-none transition-all focus:ring-1 focus:ring-brand-line/30"
                 />
                 <button

@@ -1,4 +1,4 @@
-﻿import SalesRepresentativePicker from './components/SalesRepresentativePicker';
+import SalesRepresentativePicker from './components/SalesRepresentativePicker';
 import B2BDataView from './components/B2BDataView';
 import { clearProposalPdfCache } from './services/proposalPdfService';
 
@@ -18,6 +18,8 @@ import { PublicClientDetailsView } from './components/PublicClientDetailsView';
 import OperationsPortal from './operations-team-portal/src/App';
 import FollowUpsView from './components/FollowUpsView';
 import { AccountsView } from './components/AccountsView';
+import { BankCashEntryView } from './components/accounts/BankCashEntryView';
+import { AdvanceGstView } from './components/accounts/AdvanceGstView';
 import { HotelVouchersView } from './components/HotelVouchersView';
 import { UserManagementView } from './components/UserManagementView';
 import SalesDeskView from './components/SalesDeskView';
@@ -229,11 +231,13 @@ const App: React.FC = () => {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(() => {
     return !localStorage.getItem('kingsland_active_user_id');
   });
+  const [isAuthChecked, setIsAuthChecked] = useState<boolean>(false);
 
   const handleLogout = async () => {
     await fetch('/api/users/logout',{method:'POST'}).catch(()=>{});
     localStorage.removeItem('kingsland_cached_leads'); localStorage.removeItem('kingsland_cached_agents');
     setLeads([]); setAgents([]);
+    setLeadLoadError('');
     clearProposalPdfCache();
     localStorage.removeItem('kingsland_active_user_id');
     setIsLoginModalOpen(true);
@@ -242,8 +246,8 @@ const App: React.FC = () => {
   useEffect(() => {
     fetch('/api/users/me').then(async response => {
       if (!response.ok) throw new Error('Session expired');
-      const user=await response.json();setCurrentUser(user);localStorage.setItem('kingsland_active_user_id',user.id);setIsLoginModalOpen(false);
-    }).catch(() => {localStorage.removeItem('kingsland_active_user_id');localStorage.removeItem('kingsland_cached_leads');localStorage.removeItem('kingsland_cached_agents');setLeads([]);setAgents([]);setIsLoginModalOpen(true);});
+      const user=await response.json();setCurrentUser(user);localStorage.setItem('kingsland_active_user_id',user.id);setIsLoginModalOpen(false);setIsAuthChecked(true);
+    }).catch(() => {localStorage.removeItem('kingsland_active_user_id');localStorage.removeItem('kingsland_cached_leads');localStorage.removeItem('kingsland_cached_agents');setLeads([]);setAgents([]);setLeadLoadError('');setIsLoginModalOpen(true);setIsAuthChecked(true);});
   }, []);
   const [theme, setTheme] = useState<Theme>(readTheme);
 
@@ -296,6 +300,23 @@ const App: React.FC = () => {
   };
 
   const [opsCounts, setOpsCounts] = useState({ customers: 6, pendingVouchers: 3, upcomingTrips: 3 });
+  const [isAccountsOpen, setIsAccountsOpen] = useState(false);
+  type AccountsTab = 'BankCash' | 'CustomerAdvance' | 'AdvanceGst' | 'Reimbursement' | 'HotelPayment' | 'OfficeExpense' | 'Miscellaneous' | 'Settlement';
+  const [accountsTab, setAccountsTabState] = useState<AccountsTab>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kingsland_accounts_tab');
+      if (saved && ['BankCash', 'CustomerAdvance', 'AdvanceGst', 'Reimbursement', 'HotelPayment', 'OfficeExpense', 'Miscellaneous', 'Settlement'].includes(saved)) {
+        return saved as AccountsTab;
+      }
+    }
+    return 'BankCash';
+  });
+  const setAccountsTab = (tab: AccountsTab) => {
+    setAccountsTabState(tab);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('kingsland_accounts_tab', tab);
+    }
+  };
   const [isPaymentsOpen, setIsPaymentsOpen] = useState(false);
   
   const [paymentTab, setPaymentTabState] = useState<PaymentTab>(() => {
@@ -664,8 +685,14 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // Initial data load
+  // Initial data load (only after session is verified)
   useEffect(() => {
+    if (!isAuthChecked) return;
+    if (isLoginModalOpen) {
+      setIsLoading(false);
+      return;
+    }
+
     const loadData = async () => {
       setIsLoading(true);
       try {
@@ -677,7 +704,9 @@ const App: React.FC = () => {
       }
     };
     loadData();
+  }, [isAuthChecked, isLoginModalOpen, loadLeads, loadAgents]);
 
+  useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash || '';
       if (hash.includes('payment')) {
@@ -692,7 +721,7 @@ const App: React.FC = () => {
     handleHash();
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
-  }, [loadLeads, loadAgents]);
+  }, []);
 
   // Set default salesPersonId once agents are loaded
   useEffect(() => {
@@ -1308,13 +1337,74 @@ const App: React.FC = () => {
 
             {/* Accounts Desk */}
             {hasAccess('Accounts') && (
-              <NavItem 
-                id="Accounts" 
-                icon={<Wallet size={18} />} 
-                active={view === 'Accounts'} 
-                onClick={() => { setView('Accounts'); setDashboardFilter(null); setSelectedAgentFilter(null); }} 
-                count={opsCustomersList.filter((c: any) => c.status === 'Completed').length || leads.filter(l => (l.status || '').toLowerCase() === 'completed').length}
-              />
+              <>
+                <NavItem 
+                  id="Accounts" 
+                  icon={<Wallet size={18} />} 
+                  active={view === 'Accounts'} 
+                  onClick={() => {
+                    setView('Accounts');
+                    setIsAccountsOpen(!isAccountsOpen);
+                    setDashboardFilter(null);
+                    setSelectedAgentFilter(null);
+                  }}
+                  hasDropdown
+                  isOpen={isAccountsOpen}
+                />
+                {isAccountsOpen && !sidebarCollapsed && (
+                  <div className="space-y-0.5 mt-0.5">
+                    <NavItem
+                      id="Bank & Cash Entry"
+                      active={view === 'Accounts' && accountsTab === 'BankCash'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('BankCash'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Customer Advance Payment"
+                      active={view === 'Accounts' && accountsTab === 'CustomerAdvance'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('CustomerAdvance'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Advance GST"
+                      active={view === 'Accounts' && accountsTab === 'AdvanceGst'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('AdvanceGst'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Reimbursement"
+                      active={view === 'Accounts' && accountsTab === 'Reimbursement'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('Reimbursement'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Hotel Payment"
+                      active={view === 'Accounts' && accountsTab === 'HotelPayment'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('HotelPayment'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Office Expense"
+                      active={view === 'Accounts' && accountsTab === 'OfficeExpense'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('OfficeExpense'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Miscellaneous"
+                      active={view === 'Accounts' && accountsTab === 'Miscellaneous'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('Miscellaneous'); }}
+                      isSubItem
+                    />
+                    <NavItem
+                      id="Summary"
+                      active={view === 'Accounts' && accountsTab === 'Settlement'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('Settlement'); }}
+                      count={leads.filter(l => l.status === 'Closed Won').length}
+                      isSubItem
+                    />
+                  </div>
+                )}
+              </>
             )}
           </div>
 
@@ -2223,14 +2313,60 @@ const App: React.FC = () => {
           )}
           {view === 'Accounts' && (
             <div className="animate-in fade-in duration-500">
-              <AccountsView
-                leads={leads}
-                isReadOnly={currentUser.accessLevel === 'ViewOnly'}
-                onUpdateLead={(updated) => {
-                  setLeads(prev => prev.map(l => l.id === updated.id ? updated : l));
-                }}
-                onViewProposal={openProposal}
-              />
+              {accountsTab === 'BankCash' && (
+                <BankCashEntryView isViewOnly={currentUser.accessLevel === 'ViewOnly'} />
+              )}
+              {accountsTab === 'CustomerAdvance' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Advance Payment"
+                  title="Customer Advance Payment"
+                  subtitle="Bank & Cash entries filtered by Advance Payment."
+                />
+              )}
+              {accountsTab === 'AdvanceGst' && <AdvanceGstView />}
+              {accountsTab === 'Reimbursement' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Reimbursement"
+                  title="Reimbursement"
+                  subtitle="Bank & Cash entries filtered by Reimbursement."
+                />
+              )}
+              {accountsTab === 'HotelPayment' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Hotel"
+                  title="Hotel Payment"
+                  subtitle="Bank & Cash entries filtered by Hotel."
+                />
+              )}
+              {accountsTab === 'OfficeExpense' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Office Expense"
+                  title="Office Expense"
+                  subtitle="Bank & Cash entries filtered by Office Expense."
+                />
+              )}
+              {accountsTab === 'Miscellaneous' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Miscellaneous"
+                  title="Miscellaneous"
+                  subtitle="Bank & Cash entries filtered by Miscellaneous."
+                />
+              )}
+              {accountsTab === 'Settlement' && (
+                <AccountsView
+                  leads={leads}
+                  isReadOnly={currentUser.accessLevel === 'ViewOnly'}
+                  onUpdateLead={(updated) => {
+                    setLeads(prev => prev.map(l => l.id === updated.id ? updated : l));
+                  }}
+                  onViewProposal={openProposal}
+                />
+              )}
             </div>
           )}
           {view === 'Saved Itinerary' && <ItineraryLibrary />}
@@ -2785,10 +2921,11 @@ const App: React.FC = () => {
         users={users}
         onLoginSuccess={(user) => {
           clearProposalPdfCache();
+          setLeadLoadError('');
           setCurrentUser(user);
           localStorage.setItem('kingsland_active_user_id', user.id);
+          setIsAuthChecked(true);
           setIsLoginModalOpen(false);
-          window.location.reload();
         }}
       />
     </div>

@@ -87,7 +87,7 @@ export async function apiAuthorization(req: Request, res: Response, next: NextFu
         permissions = JSON.parse(user.permissions || '[]');
     }
     catch { }
-    const section = route === '/settings/invoices' ? ['Invoices', 'Operations', 'Accounts'] : route.startsWith('/leads') ? ['Leads', 'New Inquiry', 'Follow-ups', 'Sales Desk', 'Operations', 'Accounts'] : route.startsWith('/ops') ? ['Operations', 'Accounts', 'HotelVouchers'] : route.startsWith('/payments') ? ['Payments', 'Operations', 'Accounts'] : route.startsWith('/agents') ? ['Sales Team', 'Leads', 'New Inquiry'] : route.startsWith('/templates') ? ['Saved Itinerary'] : ['Leads', 'New Inquiry', 'Saved Itinerary', 'Operations', 'Accounts'];
+    const section = route === '/settings/invoices' ? ['Invoices', 'Operations', 'Accounts'] : route.startsWith('/accounts') ? ['Accounts'] : route.startsWith('/leads') ? ['Leads', 'New Inquiry', 'Follow-ups', 'Sales Desk', 'Operations', 'Accounts'] : route.startsWith('/ops') ? ['Operations', 'Accounts', 'HotelVouchers'] : route.startsWith('/payments') ? ['Payments', 'Operations', 'Accounts'] : route.startsWith('/agents') ? ['Sales Team', 'Leads', 'New Inquiry'] : route.startsWith('/templates') ? ['Saved Itinerary'] : ['Leads', 'New Inquiry', 'Saved Itinerary', 'Operations', 'Accounts'];
     if (!admin && !section.some(name => permissions.includes(name)))
         return res.status(403).json({ error: 'This account cannot access this desk.' });
     if (!admin && user.role === 'Accounts' && req.method !== 'GET' && !route.includes('/accounts') && !route.startsWith('/payments'))
