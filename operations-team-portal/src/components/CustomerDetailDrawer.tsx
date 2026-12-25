@@ -221,86 +221,6 @@ export const CustomerDetailDrawer: React.FC<CustomerDetailDrawerProps> = ({
             )}
           </div>
 
-          {/* CAB DRIVER LOGISTICS SECTION (OPERATIONS ONLY) */}
-          <div className="space-y-3 p-4 rounded-xl bg-success-soft/40 border border-success-line">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-success-ink flex items-center gap-1.5">
-              <Car className="w-4 h-4 text-success-ink" /> Assigned Cab Driver & Vehicle Details
-            </h4>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2.5 rounded-xl bg-surface border border-success-line">
-                <span className="text-xs text-secondary font-bold block">Driver Name</span>
-                <strong className="text-content font-semibold">{customer.driverName || ''}</strong>
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-surface border border-success-line">
-                <span className="text-xs text-secondary font-bold block">Driver Mobile</span>
-                {customer.driverPhone ? (
-                  <a href={`tel:${customer.driverPhone}`} className="text-success-ink font-mono font-bold hover:underline">
-                    {customer.driverPhone}
-                  </a>
-                ) : (
-                  <span className="text-muted">—</span>
-                )}
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-surface border border-success-line">
-                <span className="text-xs text-secondary font-bold block">Vehicle Model</span>
-                <strong className="text-content font-bold">{customer.cabModel || ''}</strong>
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-surface border border-success-line">
-                <span className="text-xs text-secondary font-bold block">Cab Reg No</span>
-                <strong className="text-content font-mono">{customer.cabNumber || ''}</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* PAYMENT CONFIRMATION BOXES (HOTEL & CAB) */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-content flex items-center gap-1.5">
-              <CreditCard className="w-4 h-4 text-success-ink" /> Vendor Payment Confirmation Boxes
-            </h4>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              {/* Hotel Payment Box */}
-              <div className="p-3 rounded-xl bg-canvas border border-line space-y-1">
-                <div className="flex items-center justify-between font-bold">
-                  <span className="text-content flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5 text-success-ink" /> Hotel Payment
-                  </span>
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                    customer.hotelPaymentStatus === 'Paid to Hotel' ? 'bg-success-soft text-success-ink' : 'bg-warning-soft text-warning-ink'
-                  }`}>
-                    {customer.hotelPaymentStatus || 'Pending'}
-                  </span>
-                </div>
-                <p className="text-xs font-semibold text-content">
-                  ₹{(computedHotelTotalCost || customer.hotelPaymentAmount || 0).toLocaleString()}
-                </p>
-                <p className="text-xs text-secondary">Mode: {customer.hotelPaymentMode || ''}</p>
-              </div>
-
-              {/* Cab Payment Box */}
-              <div className="p-3 rounded-xl bg-canvas border border-line space-y-1">
-                <div className="flex items-center justify-between font-bold">
-                  <span className="text-content flex items-center gap-1">
-                    <Car className="w-3.5 h-3.5 text-success-ink" /> Cab Payment
-                  </span>
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                    customer.cabPaymentStatus === 'Paid to Driver' ? 'bg-success-soft text-success-ink' : 'bg-warning-soft text-warning-ink'
-                  }`}>
-                    {customer.cabPaymentStatus || 'Pending'}
-                  </span>
-                </div>
-                <p className="text-xs font-semibold text-content">
-                  ₹{(customer.cabTotalCost || customer.cabPaymentAmount || 0).toLocaleString()}
-                </p>
-                <p className="text-xs text-secondary">Mode: {customer.cabPaymentMode || ''}</p>
-              </div>
-            </div>
-          </div>
-
           {/* INTERNAL OPERATIONS REMARKS */}
           <div className="space-y-2">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-content flex items-center gap-1.5">
@@ -308,38 +228,6 @@ export const CustomerDetailDrawer: React.FC<CustomerDetailDrawerProps> = ({
             </h4>
             <div className="p-3 rounded-xl bg-canvas border border-line text-sm text-content font-medium italic">
               {customer.opsRemarks || customer.specialRequests || ''}
-            </div>
-          </div>
-
-          {/* Contact Details & Emergency */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-secondary">
-              Contact & Emergency Information
-            </h4>
-            
-            <div className="p-4 rounded-xl border border-line space-y-2 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-secondary flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-brand-ink" /> Phone:
-                </span>
-                <strong className="text-content">{customer.phone}</strong>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-secondary flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-brand-ink" /> Email:
-                </span>
-                <strong className="text-content">{customer.email}</strong>
-              </div>
-
-              {customer.emergencyContact && (
-                <div className="flex items-center justify-between pt-2 border-t border-line">
-                  <span className="text-secondary flex items-center gap-1.5 text-danger-ink font-semibold">
-                    <ShieldAlert className="w-3.5 h-3.5" /> Emergency Contact:
-                  </span>
-                  <strong className="text-content">{customer.emergencyContact}</strong>
-                </div>
-              )}
             </div>
           </div>
 

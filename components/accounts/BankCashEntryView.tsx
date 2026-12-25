@@ -38,6 +38,8 @@ const ENTRY_TYPES: BankCashEntryType[] = [
   'Hotel',
   'Reimbursement',
   'Office Expense',
+  'Salary',
+  'Other Expenses',
   'Miscellaneous',
   'Manual Entry',
 ];
@@ -115,6 +117,10 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
   const [selectedTripId, setSelectedTripId] = useState('');
   const [selectedHotelId, setSelectedHotelId] = useState<string | null>(null);
+  const [tripLinkQuery, setTripLinkQuery] = useState('');
+  const [showTripSuggestions, setShowTripSuggestions] = useState(false);
+  const [tripSuggestions, setTripSuggestions] = useState<LeadLookupItem[]>([]);
+  const tripLinkBoxRef = useRef<HTMLDivElement>(null);
   const [bankCash, setBankCash] = useState('');
   const [creditInput, setCreditInput] = useState('');
   const [debitInput, setDebitInput] = useState('');
@@ -162,6 +168,9 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
       if (lookupBoxRef.current && !lookupBoxRef.current.contains(e.target as Node)) {
         setShowSuggestions(false);
       }
+      if (tripLinkBoxRef.current && !tripLinkBoxRef.current.contains(e.target as Node)) {
+        setShowTripSuggestions(false);
+      }
     };
     document.addEventListener('mousedown', onDocClick);
     return () => document.removeEventListener('mousedown', onDocClick);
@@ -184,6 +193,14 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
     }
   }, [isModalOpen, partyKind, partyName]);
 
+  useEffect(() => {
+    if (!isModalOpen || entryType !== 'Other Expenses' || partyKind === 'Customer') return;
+    const t = setTimeout(() => {
+      searchAccountLeads(tripLinkQuery).then(setTripSuggestions).catch(() => setTripSuggestions([]));
+    }, 150);
+    return () => clearTimeout(t);
+  }, [isModalOpen, entryType, partyKind, tripLinkQuery]);
+
   const openAddModal = () => {
     const initialType: BankCashEntryType = lockedEntryType || 'Customer';
     const initialPartyKind: BankCashPartyKind =
@@ -198,6 +215,7 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
     setSelectedLeadId(null);
     setSelectedTripId('');
     setSelectedHotelId(null);
+    setTripLinkQuery('');
     setBankCash('');
     setCreditInput('');
     setDebitInput('');
@@ -220,6 +238,7 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
     setSelectedLeadId(entry.leadId);
     setSelectedTripId(entry.tripId || '');
     setSelectedHotelId(entry.hotelId);
+    setTripLinkQuery(entry.tripId ? entry.tripId : '');
     setBankCash(entry.bankCash);
     setCreditInput(entry.credit > 0 ? String(entry.credit) : '');
     setDebitInput(entry.debit > 0 ? String(entry.debit) : '');
@@ -321,8 +340,8 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
         note: note.trim(),
         partyKind,
         partyName: partyName.trim(),
-        leadId: partyKind === 'Customer' ? selectedLeadId : null,
-        tripId: partyKind === 'Customer' ? selectedTripId : '',
+        leadId: partyKind === 'Customer' || entryType === 'Other Expenses' ? selectedLeadId : null,
+        tripId: partyKind === 'Customer' || entryType === 'Other Expenses' ? selectedTripId : '',
         hotelId: partyKind === 'Hotel' ? selectedHotelId : null,
         bankCash: bankCash.trim(),
         credit: creditInput.trim() || 0,
@@ -962,6 +981,74 @@ export const BankCashEntryView: React.FC<BankCashEntryViewProps> = ({
                   )}
                 </div>
               </div>
+
+              {/* 3. Optional Trip Link when Entry Type is Other Expenses and Party is not Customer */}
+              {entryType === 'Other Expenses' && partyKind !== 'Customer' && (
+                <div className="space-y-1.5" ref={tripLinkBoxRef}>
+                  <label className="block text-xs font-semibold text-secondary">
+                    Link to Trip (Optional — shows in Trip Detailed Audit)
+                  </label>
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={tripLinkQuery}
+                      onFocus={() => setShowTripSuggestions(true)}
+                      onChange={(e) => {
+                        setTripLinkQuery(e.target.value);
+                        setSelectedLeadId(null);
+                        setSelectedTripId('');
+                        setShowTripSuggestions(true);
+                      }}
+                      placeholder="Search Customer Name or Trip ID..."
+                      className="w-full bg-canvas border border-line rounded-lg pl-8 pr-8 py-2 text-sm text-content outline-none focus:border-brand-line"
+                    />
+                    {selectedTripId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTripLinkQuery('');
+                          setSelectedLeadId(null);
+                          setSelectedTripId('');
+                        }}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-content cursor-pointer"
+                        title="Clear linked trip"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {showTripSuggestions && tripSuggestions.length > 0 && (
+                      <div className="absolute z-30 left-0 right-0 mt-1 max-h-44 overflow-y-auto bg-surface border border-line rounded-lg shadow-md divide-y divide-line">
+                        {tripSuggestions.map((lead) => (
+                          <button
+                            key={lead.leadId}
+                            type="button"
+                            onClick={() => {
+                              setSelectedLeadId(lead.leadId);
+                              setSelectedTripId(lead.tripId);
+                              setTripLinkQuery(`${lead.name} - ${lead.tripId}`);
+                              setShowTripSuggestions(false);
+                            }}
+                            className="w-full text-left px-3 py-2 text-sm hover:bg-subtle flex items-center justify-between gap-2 cursor-pointer"
+                          >
+                            <span className="font-medium text-content truncate">
+                              {lead.name} - <span className="font-mono text-brand-ink">{lead.tripId}</span>
+                            </span>
+                            {lead.destination && (
+                              <span className="text-xs text-muted shrink-0">{lead.destination}</span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {selectedTripId && (
+                    <p className="text-[11px] text-success-ink font-medium">
+                      Linked Trip: <span className="font-mono font-semibold">{selectedTripId}</span>
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* 3. Bank / Cash */}
               <div className="space-y-2">

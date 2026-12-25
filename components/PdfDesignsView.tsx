@@ -63,10 +63,10 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
   services: "Cab, Hotel, Sightseeing",
   travellers: "6 Adults",
   priceNote: "Private Vehicle & Handpicked Stays",
-  price: "â‚¹52,500",
+  price: "₹52,500",
   rawPrice: 52500,
   discountPercent: 5,
-  cutPrice: "â‚¹55,125",
+  cutPrice: "₹55,125",
   flightDetails: "Indigo 6E 2134 (DEL-IXC) & Return 6E 2135 Included",
   cabDetails: "Private AC Innova Crysta for all transfers and sightseeing",
   hotel: {
@@ -98,7 +98,7 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
   advisor: {
     name: "MOHIT AHLAWAT",
     role: "Senior Trip Advisor",
-    phones: "+91 6376983416 Â· +91 7014939068",
+    phones: "+91 6376983416 · +91 7014939068",
     email: "official.kingslandholidays@gmail.com"
   },
   stats: [
@@ -124,10 +124,10 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
     "GST as applicable",
     "Tips to driver & guides"
   ],
-  note: "Rohtang Pass (if open) can replace Sissu: the Sissu visit is removed and an additional â‚¹2,000 applies.",
+  note: "Rohtang Pass (if open) can replace Sissu: the Sissu visit is removed and an additional ₹2,000 applies.",
   days: [
     {
-      title: "Arrival in Delhi â€“ Transfer to Manali",
+      title: "Arrival in Delhi – Transfer to Manali",
       text: "Arrive in Delhi as per scheduled arrival time. Meet our representative and proceed towards Manali by private vehicle, enjoying the scenic journey through the Himalayan mountains. Check in to hotel and relax. Evening at leisure.",
       img: ""
     },
@@ -147,7 +147,7 @@ const SAMPLE_QUOTE_DATA: QuoteDataModel = {
       img: ""
     },
     {
-      title: "Manali â€“ Delhi Departure",
+      title: "Manali – Delhi Departure",
       text: "Breakfast and check-out from hotel. Scenic return drive to Delhi with drop-off at Airport / Railway Station for onward journey with cherished memories.",
       img: ""
     }
@@ -357,7 +357,7 @@ export const PdfDesignsView: React.FC = () => {
       });
       setAgencySettings(updated);
       setIsLogoModalOpen(false);
-      showMsg('âœ“ Company Logo saved successfully! It will now appear on all PDF proposals.');
+      showMsg('✓ Company Logo saved successfully! It will now appear on all PDF proposals.');
     } catch (err) {
       console.error('Failed to update company logo:', err);
       alert('Failed to save company logo.');
@@ -428,7 +428,7 @@ export const PdfDesignsView: React.FC = () => {
         tags: title
       });
       setSavedPhotos(prev => [created, ...prev]);
-      showMsg(`âœ“ Photo "${title}" saved to library! It is now searchable in Day-wise itinerary.`);
+      showMsg(`✓ Photo "${title}" saved to library! It is now searchable in Day-wise itinerary.`);
       setIsAddPhotoOpen(false);
       setNewPhotoTitle('');
       setNewPhotoUrl('');setNewPhotoFilename('');
@@ -446,7 +446,7 @@ export const PdfDesignsView: React.FC = () => {
     try {
       await api.deleteDestinationPhoto(id);
       setSavedPhotos(prev => prev.filter(p => p.id !== id));
-      showMsg('âœ“ Photo removed from library.');
+      showMsg('✓ Photo removed from library.');
     } catch (err) {
       console.error('Error deleting photo:', err);
       alert('Failed to delete photo.');
@@ -464,7 +464,7 @@ export const PdfDesignsView: React.FC = () => {
         width: 794,
         scale: 2
       });
-      showMsg(`âœ“ Downloaded ${designName} PDF successfully!`);
+      showMsg(`✓ Downloaded ${designName} PDF successfully!`);
     } catch (err) {
       console.error("Failed to generate PDF:", err);
       alert("Failed to export PDF.");
@@ -487,7 +487,7 @@ export const PdfDesignsView: React.FC = () => {
     try {
       await api.setActivePdfDesign(id);
       const name = AVAILABLE_QUOTE_DESIGNS.find(d => d.id === id)?.name || id;
-      showMsg(`âœ“ Template "${name}" is now active and selected for all proposals!`);
+      showMsg(`✓ Template "${name}" is now active and selected for all proposals!`);
       await loadDesigns();
     } catch (err) {
       console.error("Failed to persist active design:", err);
@@ -908,7 +908,7 @@ export const PdfDesignsView: React.FC = () => {
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
-                aria-label="Search saved photos" placeholder="Search filename, title, city or tagsâ€¦"
+                aria-label="Search saved photos" placeholder="Search filename, title, city or tags…"
                 value={photoSearchFilter}
                 onChange={(e) => setPhotoSearchFilter(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-line text-sm font-medium focus:ring-2 focus:ring-brand-line outline-none"
@@ -974,7 +974,7 @@ export const PdfDesignsView: React.FC = () => {
           <div>
             <h4 className="text-sm font-bold text-content uppercase tracking-wider">A4 Page Protection</h4>
             <p className="text-sm text-secondary mt-1 leading-relaxed">
-              Every page is rendered as an isolated 794Ã—1123px sheet. Sections, day cards, and pricing never get sliced in half across pages.
+              Every page is rendered as an isolated 794×1123px sheet. Sections, day cards, and pricing never get sliced in half across pages.
             </p>
           </div>
         </div>
@@ -1130,7 +1130,7 @@ export const PdfDesignsView: React.FC = () => {
                   onClick={() => {
                     setSampleCoverImage('');
                     setSampleDayImages({});
-                    showMsg('âœ“ All custom images removed from preview.');
+                    showMsg('✓ All custom images removed from preview.');
                   }}
                   className="px-3 py-1 rounded-lg bg-danger-soft hover:bg-danger-soft text-danger-ink text-sm font-bold transition-all flex items-center gap-1 cursor-pointer"
                 >

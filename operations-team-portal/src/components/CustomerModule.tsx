@@ -410,111 +410,119 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
                     : 'border-line hover:border-line hover:shadow-xs shadow-2xs'
                 }`}
               >
-                {/* Compact Row (Always visible - click to toggle complete card) */}
-                <div 
+                {/* Classic Aligned Row (Click to toggle expanded details) */}
+                <div
                   onClick={() => toggleCustomerExpanded(cust.id)}
-                  className={`px-4 py-3 cursor-pointer select-none transition-colors flex flex-wrap items-center justify-between gap-3 ${
-                    isExpanded 
-                      ? 'bg-brand-soft/40 border-b border-brand-line' 
+                  className={`px-4 py-3.5 cursor-pointer select-none transition-colors grid grid-cols-1 lg:grid-cols-[minmax(200px,1.4fr)_minmax(160px,1.1fr)_minmax(130px,0.9fr)_minmax(130px,0.9fr)_auto] items-center gap-3 lg:gap-4 ${
+                    isExpanded
+                      ? 'bg-brand-soft/30 border-b border-brand-line'
                       : 'bg-surface hover:bg-canvas/70'
                   }`}
                 >
-                  {/* Left Side: Chevron, Booking ID, Name, Destination, Travel Dates, Financial Pills */}
-                  <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+                  {/* 1. Guest & Booking Identity */}
+                  <div className="flex items-center gap-3 min-w-0">
                     <button
                       type="button"
-                      className="p-1 rounded-md text-muted hover:text-secondary hover:bg-hover/60 transition-transform duration-200"
-                      title={isExpanded ? "Collapse card" : "Expand full card"}
+                      className="p-1 rounded-md text-muted hover:text-content hover:bg-hover/60 shrink-0 cursor-pointer"
+                      title={isExpanded ? 'Collapse card' : 'Expand full card'}
                     >
                       {isExpanded ? (
-                        <ChevronDown size={16} className="text-brand-ink transform rotate-180 transition-transform duration-200" />
+                        <ChevronDown size={16} className="text-brand-ink" />
                       ) : (
-                        <ChevronRight size={16} className="text-muted group-hover:text-secondary transition-transform duration-200" />
+                        <ChevronRight size={16} />
                       )}
                     </button>
 
-                    <span className="text-sm font-mono font-semibold text-content bg-subtle px-2 py-0.5 rounded border border-line shrink-0">
-                      #{cust.bookingId}
-                    </span>
-
-                    {isNewTrip && (
-                      <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-warning-soft text-warning-ink border border-warning-line shrink-0">
-                        New
-                      </span>
-                    )}
-
-                    <span className={`text-xs px-2 py-0.5 rounded font-medium border shrink-0 ${statusBadge}`}>
-                      {cust.status}
-                    </span>
-
-                    {/* Customer Avatar & Name */}
-                    <div className="flex items-center gap-1.5 min-w-0 pr-1">
-                      <div className="w-5 h-5 rounded-full bg-brand-soft text-brand-ink font-semibold text-xs flex items-center justify-center shrink-0">
-                        {cust.name.charAt(0).toUpperCase()}
-                      </div>
-                      <span className="font-semibold text-content text-sm truncate max-w-[150px] sm:max-w-[200px]">
-                        {cust.name}
-                      </span>
+                    <div className="w-8 h-8 rounded-lg bg-brand-soft text-brand-ink border border-brand-line font-semibold text-xs flex items-center justify-center shrink-0">
+                      {cust.name.charAt(0).toUpperCase()}
                     </div>
 
-                    {/* Destination Badge */}
-                    <div className="hidden sm:flex items-center gap-1 text-sm text-brand-ink font-medium bg-brand-soft/70 border border-brand-line px-2 py-0.5 rounded shrink-0">
-                      <MapPin size={11} className="text-brand-ink" />
-                      <span>{cust.destination}</span>
-                    </div>
-
-                    {/* Travel Dates & Pax (Compact row summary) */}
-                    <div className="hidden md:flex items-center gap-2 text-xs text-secondary shrink-0">
-                      <span>📅 {cust.startDate}</span>
-                      <span>·</span>
-                      <span>{cust.paxAdults} Adults{cust.paxChildren > 0 ? `, ${cust.paxChildren} Kids` : ''}</span>
-                    </div>
-
-                    {/* Quick Financial Status Badge in Row */}
-                    {cust.totalAmount > 0 ? (
-                      <div className="hidden lg:flex items-center gap-1.5 shrink-0">
-                        <span className="text-xs font-semibold text-content">
-                          ₹{cust.totalAmount.toLocaleString('en-IN')}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-content text-sm truncate">
+                          {cust.name}
                         </span>
-                        <span className={`text-xs px-2 py-0.5 rounded font-medium border ${
-                          m.overdueCount > 0 
-                            ? 'bg-danger-soft text-danger-ink border-danger-line'
-                            : m.overallPaymentStatus === 'Fully Paid'
-                            ? 'bg-success-soft text-success-ink border-success-line'
-                            : 'bg-warning-soft text-warning-ink border-warning-line'
+                        {isNewTrip && (
+                          <span className="px-1.5 py-0.2 rounded text-[11px] font-semibold bg-warning-soft text-warning-ink border border-warning-line shrink-0">
+                            New
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 mt-0.5 text-xs text-secondary">
+                        <span className="font-mono font-semibold text-content">#{cust.bookingId}</span>
+                        <span>·</span>
+                        <span className={`font-medium ${
+                          cust.status === 'Upcoming' ? 'text-success-ink' :
+                          cust.status === 'In-Transit' ? 'text-brand-ink' : 'text-secondary'
                         }`}>
-                          {m.overdueCount > 0 ? `${m.overdueCount} Overdue` : m.overallPaymentStatus === 'Fully Paid' ? 'Fully Paid' : `Paid ₹${m.paidAmount.toLocaleString('en-IN')}`}
+                          {cust.status}
                         </span>
                       </div>
-                    ) : (
-                      <span className="hidden lg:inline text-xs text-warning-ink bg-warning-soft px-2 py-0.5 rounded border border-warning-line shrink-0">
-                        EMI Pending
-                      </span>
-                    )}
-
-                    {/* Quick Voucher Badge */}
-                    <div className="hidden xl:flex items-center gap-1 shrink-0">
-                      {vouchSummary.pending > 0 ? (
-                        <span className="text-xs font-semibold text-warning-ink bg-warning-soft px-2 py-0.5 rounded border border-warning-line flex items-center gap-1">
-                          <AlertCircle className="w-3 h-3" /> {vouchSummary.pending} Vouchers Pending
-                        </span>
-                      ) : (
-                        <span className="text-xs font-semibold text-success-ink bg-success-soft px-2 py-0.5 rounded border border-success-line flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> All Vouchers Uploaded
-                        </span>
-                      )}
                     </div>
                   </div>
 
-                  {/* Right Side: Quick Action Buttons */}
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  {/* 2. Destination & Travel Dates */}
+                  <div className="min-w-0 pl-9 lg:pl-0">
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-content truncate">
+                      <MapPin size={13} className="text-brand-ink shrink-0" />
+                      <span className="truncate">{cust.destination}</span>
+                    </div>
+                    <div className="text-xs text-secondary mt-0.5 truncate">
+                      {cust.startDate} · {cust.paxAdults} Adults{cust.paxChildren > 0 ? `, ${cust.paxChildren} Kids` : ''}
+                    </div>
+                  </div>
+
+                  {/* 3. Payment Summary */}
+                  <div className="pl-9 lg:pl-0">
+                    {cust.totalAmount > 0 ? (
+                      <>
+                        <div className="text-sm font-semibold text-content font-mono tabular-nums">
+                          ₹{cust.totalAmount.toLocaleString('en-IN')}
+                        </div>
+                        <div className={`text-xs font-medium mt-0.5 ${
+                          m.overdueCount > 0
+                            ? 'text-danger-ink'
+                            : m.overallPaymentStatus === 'Fully Paid'
+                            ? 'text-success-ink'
+                            : 'text-warning-ink'
+                        }`}>
+                          {m.overdueCount > 0
+                            ? `${m.overdueCount} Overdue`
+                            : m.overallPaymentStatus === 'Fully Paid'
+                            ? 'Fully Paid'
+                            : `Paid ₹${m.paidAmount.toLocaleString('en-IN')}`}
+                        </div>
+                      </>
+                    ) : (
+                      <span className="text-xs font-medium text-warning-ink">EMI Pending</span>
+                    )}
+                  </div>
+
+                  {/* 4. Vouchers Status */}
+                  <div className="pl-9 lg:pl-0">
+                    <div className="text-[11px] uppercase tracking-wider text-muted font-semibold">Vouchers</div>
+                    {vouchSummary.pending > 0 ? (
+                      <div className="text-xs font-semibold text-warning-ink flex items-center gap-1 mt-0.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{vouchSummary.pending} Pending</span>
+                      </div>
+                    ) : (
+                      <div className="text-xs font-semibold text-success-ink flex items-center gap-1 mt-0.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>All Uploaded</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 5. Actions */}
+                  <div className="flex items-center justify-end gap-1.5 pl-9 lg:pl-0 shrink-0">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectCustomer(cust);
                       }}
-                      className="px-2.5 py-1.5 text-sm font-medium rounded-lg bg-subtle hover:bg-hover text-content transition-colors cursor-pointer"
+                      className="h-8 px-3 text-xs font-semibold rounded-lg bg-subtle hover:bg-hover text-content border border-line transition-colors cursor-pointer"
                     >
                       Details
                     </button>
@@ -525,7 +533,7 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
                         e.stopPropagation();
                         onNavigateToDayWise(cust.id);
                       }}
-                      className="px-2.5 py-1.5 text-sm font-medium rounded-lg bg-brand-soft hover:bg-brand-soft text-brand-ink border border-brand-line transition-colors flex items-center gap-1 cursor-pointer"
+                      className="h-8 px-3 text-xs font-semibold rounded-lg bg-brand-soft hover:bg-hover text-brand-ink border border-brand-line transition-colors flex items-center gap-1 cursor-pointer"
                       title="View Day Wise Trip Itinerary"
                     >
                       <span>Day Wise</span>
@@ -533,8 +541,8 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
                     </button>
 
                     {cust.status === 'Completed' ? (
-                      <span className="text-xs font-medium py-1 px-2 rounded-lg bg-success-soft text-success-ink border border-success-line flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3 text-success-ink" /> Done
+                      <span className="h-8 px-2.5 text-xs font-semibold rounded-lg bg-success-soft text-success-ink border border-success-line flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Done
                       </span>
                     ) : (
                       <button
@@ -543,10 +551,10 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
                           e.stopPropagation();
                           if (onCompleteTrip) onCompleteTrip(cust);
                         }}
-                        className="text-sm font-medium py-1.5 px-2.5 rounded-lg bg-success-strong hover:bg-success-strong text-white shadow-2xs transition-colors flex items-center gap-1 cursor-pointer"
+                        className="h-8 px-3 text-xs font-semibold rounded-lg bg-success-strong hover:opacity-95 text-white transition-opacity flex items-center gap-1 cursor-pointer"
                         title="Mark Trip as Complete"
                       >
-                        <CheckCircle2 className="w-3 h-3" />
+                        <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Complete</span>
                       </button>
                     )}
@@ -557,7 +565,7 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({
                         e.stopPropagation();
                         onOpenShareCustomer(cust);
                       }}
-                      className="p-1.5 rounded-lg bg-canvas hover:bg-subtle text-secondary border border-line transition-colors cursor-pointer"
+                      className="h-8 w-8 rounded-lg bg-canvas hover:bg-subtle text-secondary border border-line transition-colors flex items-center justify-center cursor-pointer"
                       title="Share Details"
                     >
                       <Share2 className="w-3.5 h-3.5" />

@@ -753,15 +753,15 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
       services: servicesStr,
       travellers: `${lead.travelers?.adults || 2} Adults${lead.travelers?.children ? `, ${lead.travelers.children} Children` : ''}`,
       priceNote: 'Private Vehicle & Handpicked Stays',
-      price: `â‚¹${(pricingData.finalPrice || currentQuote.finalSellingPrice || 50000).toLocaleString('en-IN')}`,
+      price: `₹${(pricingData.finalPrice || currentQuote.finalSellingPrice || 50000).toLocaleString('en-IN')}`,
       rawPrice: pricingData.finalPrice || currentQuote.finalSellingPrice || 50000,
       discountPercent: pricingData.discount || 0,
-      cutPrice: pricingData.discount > 0 ? `â‚¹${pricingData.cutPrice.toLocaleString('en-IN')}` : undefined,
+      cutPrice: pricingData.discount > 0 ? `₹${pricingData.cutPrice.toLocaleString('en-IN')}` : undefined,
       coverImage: (currentQuote as any)?.coverImage || (lead as any)?.coverImage || '',
       hotel: mappedHotels[0],
       hotels: mappedHotels,
       hotelAlternative: currentQuote.hotelAlternative ? {
-        price: `â‚¹${currentQuote.hotelAlternative.price.toLocaleString('en-IN')}`,
+        price: `₹${currentQuote.hotelAlternative.price.toLocaleString('en-IN')}`,
         hotels: currentQuote.hotelAlternative.hotels.map(h => ({ nights: `${h.nights} Night${h.nights === 1 ? '' : 's'}`, name: h.hotelName, type: h.category, room: h.roomType, rooms: h.comments || '', city: h.city, mealPlan: h.mealPlan || quoteMealPlan(currentQuote), notes: h.comments || '' }))
       } : null,
       flightDetails: effectiveFlightDetails,
@@ -804,7 +804,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
               </span>
               <span className="text-sm font-semibold text-muted">#{lead?.tripId}</span>
             </div>
-            <h1 className="text-2xl font-semibold text-content tracking-tight mt-1">{lead?.name} â€” {lead?.destination}</h1>
+            <h1 className="text-2xl font-semibold text-content tracking-tight mt-1">{lead?.name} — {lead?.destination}</h1>
           </div>
         </div>
 
@@ -835,7 +835,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
               >
                 {AVAILABLE_QUOTE_DESIGNS.map(d => (
                   <option key={d.id} value={d.id} className="text-content bg-surface dark:text-zinc-100">
-                    {d.name} {selectedDesign?.id === d.id ? 'âœ“' : ''}
+                    {d.name} {selectedDesign?.id === d.id ? '✓' : ''}
                   </option>
                 ))}
               </select>
@@ -969,7 +969,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-inverse/60 backdrop-blur-sm">
              <div className="bg-surface rounded-xl shadow-sm w-full max-w-sm p-10 text-center animate-in zoom-in-95 duration-300">
                <div className={`w-16 h-16 mx-auto rounded-xl ${pendingStatus.bg} flex items-center justify-center mb-6 text-2xl`}>
-                 {pendingStatus.status === 'Postponed' ? 'ðŸ“…' : pendingStatus.status === 'Follow-up' ? 'â°' : 'ðŸ“Œ'}
+                 {pendingStatus.status === 'Postponed' ? '📅' : pendingStatus.status === 'Follow-up' ? '⏰' : '📌'}
                </div>
                <h3 className="text-xl font-semibold text-content mb-2 tracking-tight">
                  {pendingStatus.status === 'Postponed' ? 'Postpone Lead Trip' : pendingStatus.status === 'Follow-up' ? 'Schedule Follow-up' : 'Update Lead Status?'}
@@ -979,14 +979,14 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                    ? 'Please select the next follow-up or postponed travel date for this lead.' 
                    : pendingStatus.status === 'Follow-up'
                    ? 'Set scheduled customer touchpoint date, time & action note.'
-                   : pendingStatus.status === 'Closed Won' ? <>Confirm that the customer accepted <strong>{currentQuote?.packageTitle || 'this quotation'}</strong> at â‚¹{Number(currentQuote?.finalSellingPrice || 0).toLocaleString('en-IN')}. This locks the accepted quotation and creates the operations booking.</> : <>Change status to <span className={`font-semibold ${pendingStatus.color}`}>{pendingStatus.label}</span>.</>}
+                   : pendingStatus.status === 'Closed Won' ? <>Confirm that the customer accepted <strong>{currentQuote?.packageTitle || 'this quotation'}</strong> at ₹{Number(currentQuote?.finalSellingPrice || 0).toLocaleString('en-IN')}. This locks the accepted quotation and creates the operations booking.</> : <>Change status to <span className={`font-semibold ${pendingStatus.color}`}>{pendingStatus.label}</span>.</>}
                </p>
 
                {pendingStatus.status === 'Postponed' && (
                  <div className="space-y-4 mb-6 text-left">
                    <div>
                      <label className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1.5">
-                       ðŸ“… Postponed Date <span className="text-danger-ink">*</span>
+                       📅 Postponed Date <span className="text-danger-ink">*</span>
                      </label>
                      <input 
                        type="date" 
@@ -999,7 +999,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                    </div>
                    <div>
                      <label className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1.5">
-                       ðŸ“ Reason / Notes (Optional)
+                       📝 Reason / Notes (Optional)
                      </label>
                      <input 
                        type="text" 
@@ -1017,7 +1017,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                    <div className="grid grid-cols-2 gap-3">
                      <div>
                        <label className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1.5">
-                         ðŸ“… Date <span className="text-danger-ink">*</span>
+                         📅 Date <span className="text-danger-ink">*</span>
                        </label>
                        <input 
                          type="date" 
@@ -1030,7 +1030,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                      </div>
                      <div>
                        <label className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1.5">
-                         â° Time <span className="text-danger-ink">*</span>
+                         ⏰ Time <span className="text-danger-ink">*</span>
                        </label>
                        <input 
                          type="time" 
@@ -1058,7 +1058,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                : 'bg-subtle text-secondary hover:bg-hover'
                            }`}
                          >
-                           {t === 'Call' ? 'ðŸ“ž Call' : t === 'WhatsApp' ? 'ðŸ’¬ WA' : t === 'Email' ? 'âœ‰ï¸ Mail' : 'ðŸ¤ Meet'}
+                           {t === 'Call' ? '📞 Call' : t === 'WhatsApp' ? '💬 WA' : t === 'Email' ? '✉️ Mail' : '🤝 Meet'}
                          </button>
                        ))}
                      </div>
@@ -1066,7 +1066,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
 
                    <div>
                      <label className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1.5">
-                       ðŸ“ Note / Agenda
+                       📝 Note / Agenda
                      </label>
                      <textarea 
                        rows={2}
@@ -1091,7 +1091,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
          {isConfirmingDelete && (
            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-inverse/60 backdrop-blur-sm">
              <div className="bg-surface rounded-xl shadow-sm w-full max-w-sm p-10 text-center animate-in zoom-in-95 duration-300">
-               <div className="w-16 h-16 mx-auto rounded-xl bg-danger-soft flex items-center justify-center mb-6 text-2xl text-danger-ink">âš ï¸</div>
+               <div className="w-16 h-16 mx-auto rounded-xl bg-danger-soft flex items-center justify-center mb-6 text-2xl text-danger-ink">⚠️</div>
                <h3 className="text-xl font-semibold text-content mb-2 tracking-tight">Delete Quotation?</h3>
                <p className="text-sm text-secondary mb-8 font-medium">This quote option will be permanently removed.</p>
                <div className="flex gap-4">
@@ -1106,7 +1106,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
          {pendingReminder && (
            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-inverse/60 backdrop-blur-sm">
              <div className="bg-surface rounded-xl shadow-sm w-full max-w-sm p-10 text-center animate-in zoom-in-95 duration-300 space-y-6">
-               <div className="w-16 h-16 mx-auto rounded-xl bg-brand-soft flex items-center justify-center text-2xl text-brand-ink">â°</div>
+               <div className="w-16 h-16 mx-auto rounded-xl bg-brand-soft flex items-center justify-center text-2xl text-brand-ink">⏰</div>
                <h3 className="text-xl font-semibold text-content tracking-tight">Schedule Call Reminder</h3>
                <div className="space-y-4">
                  <input type="date" min={todayStr} value={pendingReminder.date} onChange={e => setPendingReminder({ ...pendingReminder, date: e.target.value })} className="w-full bg-canvas border border-line rounded-xl px-4 py-3 text-sm font-bold" />
@@ -1161,7 +1161,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                             }`}
                           >
                             <span>{opt.label}</span>
-                            {isCurrent && <span className="text-xs">âœ“ Active</span>}
+                            {isCurrent && <span className="text-xs">✓ Active</span>}
                           </button>
                         );
                       })}
@@ -1179,7 +1179,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                           onClick={() => setIsEditingReqs(true)}
                           className="px-3 py-1 bg-brand-soft text-brand-ink rounded-lg text-xs font-semibold uppercase hover:bg-brand-soft transition-colors"
                         >
-                          âœï¸ Edit Reqs
+                          ✏️ Edit Reqs
                         </button>
                       )}
                    </div>
@@ -1273,7 +1273,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                <option value="Luxury Villa">Luxury Villa</option>
                                <option value="Heritage Resort">Heritage Resort</option>
                                <option value="Budget Stay">Budget Stay</option>
-                               <option value="__custom__">âœï¸ + Custom (Type manually)...</option>
+                               <option value="__custom__">✏️ + Custom (Type manually)...</option>
                              </select>
                            )}
                          </div>
@@ -1362,10 +1362,10 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
 
                         <div className="grid grid-cols-2 gap-3 pt-2">
                            {[
-                             { l: 'Accommodation', v: lead.includeStay || 'N/A', icon: 'ðŸ¨' },
-                             { l: 'Flights', v: lead.includeFlight || 'N/A', icon: 'âœˆï¸' },
-                             { l: 'Private Cab', v: lead.includeCab || 'N/A', icon: 'ðŸš—' },
-                             { l: 'Hotel Star', v: lead.hotelCategory || 'N/A', icon: 'â­' },
+                             { l: 'Accommodation', v: lead.includeStay || 'N/A', icon: '🏨' },
+                             { l: 'Flights', v: lead.includeFlight || 'N/A', icon: '✈️' },
+                             { l: 'Private Cab', v: lead.includeCab || 'N/A', icon: '🚗' },
+                             { l: 'Hotel Star', v: lead.hotelCategory || 'N/A', icon: '⭐' },
                            ].map((pref, i) => (
                              <div key={i} className="p-3 bg-canvas rounded-xl border border-line">
                                 <span className="text-sm block mb-1">{pref.icon}</span>
@@ -1394,11 +1394,11 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                       type="button"
                       onClick={() => {
                         onAddNote(lead.id, 'CNP (Call Not Picked)', 'Action');
-                        alert(`ðŸ“ž CNP (Call Not Picked) logged for ${lead.name}.`);
+                        alert(`📞 CNP (Call Not Picked) logged for ${lead.name}.`);
                       }} 
                       className="py-4 px-4 bg-canvas hover:bg-danger-soft text-danger-ink font-semibold text-xs uppercase tracking-wider rounded-xl border border-line shadow-2xs flex items-center justify-center gap-2 transition-all group"
                     >
-                      <span className="text-base group-hover:scale-110 transition-transform">ðŸ“ž</span>
+                      <span className="text-base group-hover:scale-110 transition-transform">📞</span>
                       <span>CNP (NO PICK)</span>
                     </button>
 
@@ -1407,7 +1407,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                       onClick={() => setPendingReminder({ date: new Date().toISOString().split('T')[0], time: '14:00' })} 
                       className="py-4 px-4 bg-canvas hover:bg-brand-soft text-content hover:text-brand-ink font-semibold text-xs uppercase tracking-wider rounded-xl border border-line shadow-2xs flex items-center justify-center gap-2 transition-all group"
                     >
-                      <span className="text-base group-hover:scale-110 transition-transform">â°</span>
+                      <span className="text-base group-hover:scale-110 transition-transform">⏰</span>
                       <span>SCHEDULE CALL</span>
                     </button>
                   </div>
@@ -1464,7 +1464,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                     ? 'bg-brand-soft text-brand-ink border border-brand-line' 
                                     : 'bg-hover text-content'
                               }`}>
-                                {isCnp ? 'ðŸ“ž CNP (No Pick)' : isReminder ? 'â° Scheduled Call' : note.type}
+                                {isCnp ? '📞 CNP (No Pick)' : isReminder ? '⏰ Scheduled Call' : note.type}
                               </span>
                               <span className="text-xs font-bold text-muted">
                                 {new Date(note.timestamp).toLocaleDateString()} at {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -1514,7 +1514,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                {currentQuote ? (
                  <div className="space-y-8 animate-in fade-in duration-500">
                    
-                   {/* PACKAGE OPTIONS MANAGEMENT CARD â€” 3 ACTION BUTTONS (PDF, EDIT, DELETE) */}
+                   {/* PACKAGE OPTIONS MANAGEMENT CARD — 3 ACTION BUTTONS (PDF, EDIT, DELETE) */}
                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-surface p-8 rounded-xl border border-line shadow-sm">
                       <div className="flex-1">
                          <p className="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-1">Viewing Package {activeQuoteIndex + 1}</p>
@@ -1522,7 +1522,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                          <div className="flex items-center gap-6 mt-3">
                             <div className="flex flex-col">
                                <span className="text-xs font-semibold text-muted uppercase tracking-widest">Investment</span>
-                               <span className="text-xl font-semibold text-success-ink">â‚¹{pricingData.finalPrice.toLocaleString()}</span>
+                               <span className="text-xl font-semibold text-success-ink">₹{pricingData.finalPrice.toLocaleString()}</span>
                             </div>
                             <div className="w-px h-7 bg-subtle"></div>
                             <div className="flex flex-col">
@@ -1555,7 +1555,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                     itinerary: daysWithImages
                                   }
                                 });
-                                alert(`âœ… Itinerary package saved to "Saved Itineraries" section with title:\n\n"${title}"`);
+                                alert(`✅ Itinerary package saved to "Saved Itineraries" section with title:\n\n"${title}"`);
                               } catch (err) {
                                 console.error('Failed to save to template library:', err);
                                 alert('Error saving itinerary draft.');
@@ -1734,11 +1734,11 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                               }}
                               className="bg-inverse border border-line text-white rounded-xl px-3 py-1.5 text-sm font-bold outline-none focus:border-warning-line cursor-pointer"
                             >
-                              <option value="">âœ¨ Choose Festival Theme Pack...</option>
-                              <option value="diwali-preset">ðŸª” Diwali theme (Diwali) {selectedDesign?.id === 'diwali' ? 'âœ“' : ''}</option>
+                              <option value="">✨ Choose Festival Theme Pack...</option>
+                              <option value="diwali-preset">🪔 Diwali theme (Diwali) {selectedDesign?.id === 'diwali' ? '✓' : ''}</option>
                               {uploadedThemes.map(t => (
                                 <option key={t.id} value={t.id}>
-                                  ðŸŽ¨ {t.name} ({t.festival}) {selectedDesign?.id === t.id ? 'âœ“' : ''}
+                                  🎨 {t.name} ({t.festival}) {selectedDesign?.id === t.id ? '✓' : ''}
                                 </option>
                               ))}
                             </select>
@@ -1785,11 +1785,11 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-5 border-b-[3px] gap-4 avoid-page-break relative z-10" style={{ borderColor: designColors.secondary }}>
                        <div>
                          <h2 className="text-2xl sm:text-3xl font-black" style={{ color: designColors.secondary, fontFamily: designColors.fontFamily }}>Kingsland Holidays</h2>
-                         <p className="text-[10px] tracking-[2px] uppercase font-semibold mt-1" style={{ color: designColors.primary }}>Registered Tour Operator Â· North India & International Journeys</p>
+                         <p className="text-[10px] tracking-[2px] uppercase font-semibold mt-1" style={{ color: designColors.primary }}>Registered Tour Operator · North India & International Journeys</p>
                        </div>
                        <div className="sm:text-right">
                          <span className="text-xs font-bold tracking-[2px] uppercase block" style={{ color: designColors.primary }}>Travel Quotation</span>
-                         <span className="text-xs text-slate-500 mt-1 block">Ref. No. {lead.tripId} Â· {currentQuote.packageTitle || lead.destination}</span>
+                         <span className="text-xs text-slate-500 mt-1 block">Ref. No. {lead.tripId} · {currentQuote.packageTitle || lead.destination}</span>
                          {selectedDesign && (
                            <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 inline-block mt-1">Theme: {selectedDesign.title}</span>
                          )}
@@ -1833,7 +1833,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                             {currentQuote.packageTitle || `${lead.destination} Trip Package`}
                           </h3>
                           <p className="text-xs text-slate-500 mt-2 font-medium">
-                            {lead.travelers?.adults || 2} Adults{lead.travelers?.children ? `, ${lead.travelers.children} Children` : ''} Â· Private Vehicle & Handpicked Stays
+                            {lead.travelers?.adults || 2} Adults{lead.travelers?.children ? `, ${lead.travelers.children} Children` : ''} · Private Vehicle & Handpicked Stays
                           </p>
                         </div>
                         <div className="text-white p-4 md:p-5 flex flex-col items-center justify-center text-center md:min-w-[220px]" style={{ backgroundColor: designColors.secondary }}>
@@ -1843,10 +1843,10 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                 {pricingData.discount}% DISCOUNT APPLIED
                               </span>
                               <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-none" style={{ fontFamily: designColors.fontFamily }}>
-                                â‚¹{pricingData.finalPrice.toLocaleString()}
+                                ₹{pricingData.finalPrice.toLocaleString()}
                               </div>
                               <div className="text-xs text-slate-300 line-through mt-1.5 leading-tight">
-                                â‚¹{pricingData.mrp.toLocaleString()}
+                                ₹{pricingData.mrp.toLocaleString()}
                               </div>
                             </div>
                           ) : (
@@ -1855,7 +1855,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                 ALL-INCLUSIVE QUOTE
                               </span>
                               <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-none" style={{ fontFamily: designColors.fontFamily }}>
-                                â‚¹{pricingData.finalPrice.toLocaleString()}
+                                ₹{pricingData.finalPrice.toLocaleString()}
                               </div>
                             </div>
                           )}
@@ -1907,7 +1907,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                                      <span className="text-[10px] font-semibold" style={{ color: designColors.primary }}>{hotel.category || '4 Star'}</span>
                                      {hotel.comments && (
                                        <span className="block text-[11px] text-amber-700 font-medium mt-0.5">
-                                         âœ¨ {hotel.comments}
+                                         ✨ {hotel.comments}
                                        </span>
                                      )}
                                    </div>
@@ -1949,9 +1949,9 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
 
                      {/* Testimonial Quote */}
                      <div className="bg-[#F4F7FA] border-l-4 p-5 rounded-r-xl text-xs italic text-slate-700 avoid-page-break relative z-10" style={{ borderColor: designColors.primary }}>
-                       â€œEvery hotel, cab and guide was exactly as promised â€” Kingsland made our trip effortless and truly memorable.â€
+                       “Every hotel, cab and guide was exactly as promised — Kingsland made our trip effortless and truly memorable.”
                        <div className="mt-2 font-bold not-italic text-[10px] text-slate-500">
-                         â€” Verified Client Review Â· Kingsland Holidays
+                         — Verified Client Review · Kingsland Holidays
                       </div>
                      </div>
 
@@ -1964,24 +1964,24 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                          <div className="border rounded-xl p-5 bg-white space-y-3" style={{ borderColor: designColors.primary + '30' }}>
                            <h5 className="text-xs font-bold uppercase tracking-wider" style={{ color: designColors.secondary }}>INCLUDED</h5>
                            <ul className="space-y-2 text-xs text-slate-700">
-                             <li><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> {getAccommodationInclusion(currentQuote)}</li>
-                             <li><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> {getMealInclusion(currentQuote)}</li>
-                             {currentQuote.inclusions?.transfer?.arrival?.included && <li><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> Airport / Station Transfers Included</li>}
-                             {currentQuote.inclusions?.sightseeing?.included && <li><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> All Sightseeing as per itinerary</li>}
-                             {currentQuote.inclusions?.taxes?.included && <li><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> Government Taxes & Service Charges</li>}
+                             <li><span className="text-emerald-600 font-bold mr-1.5">✓</span> {getAccommodationInclusion(currentQuote)}</li>
+                             <li><span className="text-emerald-600 font-bold mr-1.5">✓</span> {getMealInclusion(currentQuote)}</li>
+                             {currentQuote.inclusions?.transfer?.arrival?.included && <li><span className="text-emerald-600 font-bold mr-1.5">✓</span> Airport / Station Transfers Included</li>}
+                             {currentQuote.inclusions?.sightseeing?.included && <li><span className="text-emerald-600 font-bold mr-1.5">✓</span> All Sightseeing as per itinerary</li>}
+                             {currentQuote.inclusions?.taxes?.included && <li><span className="text-emerald-600 font-bold mr-1.5">✓</span> Government Taxes & Service Charges</li>}
                              {currentQuote.otherInclusions && parseCustomItems(currentQuote.otherInclusions).map((inc, i) => (
-                               <li key={i}><span className="text-emerald-600 font-bold mr-1.5">âœ“</span> {inc}</li>
+                               <li key={i}><span className="text-emerald-600 font-bold mr-1.5">✓</span> {inc}</li>
                              ))}
                            </ul>
                          </div>
                          <div className="border rounded-xl p-5 bg-white space-y-3" style={{ borderColor: designColors.primary + '30' }}>
                            <h5 className="text-xs font-bold uppercase tracking-wider" style={{ color: designColors.secondary }}>EXCLUDED</h5>
                            <ul className="space-y-2 text-xs text-slate-700">
-                             <li><span className="text-rose-600 font-bold mr-1.5">âœ•</span> Personal Expenses (Laundry, Drinks, Tips)</li>
-                             <li><span className="text-rose-600 font-bold mr-1.5">âœ•</span> Optional Tours & Activities</li>
-                             {currentQuote.flightsNotIncluded && <li><span className="text-rose-600 font-bold mr-1.5">âœ•</span> Airfare / Train Tickets</li>}
+                             <li><span className="text-rose-600 font-bold mr-1.5">✕</span> Personal Expenses (Laundry, Drinks, Tips)</li>
+                             <li><span className="text-rose-600 font-bold mr-1.5">✕</span> Optional Tours & Activities</li>
+                             {currentQuote.flightsNotIncluded && <li><span className="text-rose-600 font-bold mr-1.5">✕</span> Airfare / Train Tickets</li>}
                              {currentQuote.otherExclusions && parseCustomItems(currentQuote.otherExclusions).map((exc, i) => (
-                               <li key={i}><span className="text-rose-600 font-bold mr-1.5">âœ•</span> {exc}</li>
+                               <li key={i}><span className="text-rose-600 font-bold mr-1.5">✕</span> {exc}</li>
                              ))}
                            </ul>
                          </div>
@@ -2012,7 +2012,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                        {manualTermsInput}
                        {PROPOSAL_TERM_SECTIONS.map(({ key, title }) => {
                          const content = key === 'cancellation' && !manualTerms.trim() && !resolvedTerms.cancellation.trim()
-                           ? [...DEFAULT_TERMS.fees.map(([period, fee]) => period + ' Â· ' + fee), ...DEFAULT_TERMS.feeNotes].join('\n')
+                           ? [...DEFAULT_TERMS.fees.map(([period, fee]) => period + ' · ' + fee), ...DEFAULT_TERMS.feeNotes].join('\n')
                            : resolvedTerms[key];
                          return content.trim() && <section key={key} className="rounded-xl border border-line p-4">
                            <h5 className="font-bold text-content">{title}</h5>
@@ -2064,11 +2064,11 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                      {/* Footer Banner */}
                      <div className="text-white p-5 rounded-xl flex flex-col sm:flex-row justify-between items-center text-xs gap-3 relative z-10 shadow-md" style={{ backgroundColor: designColors.secondary }}>
                        <div>
-                         <span className="text-slate-300">Trip Advisor:</span> <strong>{agentName}</strong> Â· Senior Trip Advisor
+                         <span className="text-slate-300">Trip Advisor:</span> <strong>{agentName}</strong> · Senior Trip Advisor
                        </div>
                        {(agencySettings?.phone || agencySettings?.email) && (
                          <div>
-                           <span className="text-slate-300">Contact:</span> {[agencySettings?.phone, agencySettings?.email].filter(Boolean).join(' Â· ')}
+                           <span className="text-slate-300">Contact:</span> {[agencySettings?.phone, agencySettings?.email].filter(Boolean).join(' · ')}
                          </div>
                        )}
                      </div>
@@ -2079,7 +2079,7 @@ const LeadProposalView: React.FC<LeadProposalViewProps> = ({ lead, agentName, on
                ) : (
                  <div className="py-32 flex flex-col items-center justify-center text-center px-12 bg-surface rounded-xl border border-dashed border-line">
                      <div className="w-24 h-24 bg-canvas rounded-[2rem] flex items-center justify-center mb-8 shadow-sm">
-                       <span className="text-5xl grayscale opacity-30">ðŸ“œ</span>
+                       <span className="text-5xl grayscale opacity-30">📜</span>
                      </div>
                      <h4 className="text-2xl font-semibold text-content mb-3 tracking-tighter uppercase">No Packages Found</h4>
                      <p className="text-sm text-muted max-w-sm font-bold leading-relaxed mb-10">Start by creating your first itinerary proposal for this customer.</p>

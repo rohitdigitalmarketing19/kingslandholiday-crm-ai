@@ -504,7 +504,7 @@ export const SalesDeskView: React.FC<SalesDeskViewProps> = ({
                           <div className="flex items-center gap-2 mt-0.5 text-xs text-secondary ">
                             <span className="font-mono text-brand-ink font-semibold">{lead.tripId}</span>
                             {lead.phone && (
-                              <span className="text-muted">Â· {lead.phone}</span>
+                              <span className="text-muted">· {lead.phone}</span>
                             )}
                           </div>
                         </div>

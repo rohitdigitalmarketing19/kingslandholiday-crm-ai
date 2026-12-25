@@ -179,7 +179,7 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                           <MapPin size={11} className="text-brand-ink shrink-0" />
                           <span className="truncate">{lead.destination || 'India'}</span>
                         </span>
-                        <span>Â·</span>
+                        <span>·</span>
                         <span>{lead.travelers?.adults || 2}A{lead.travelers?.children ? `+${lead.travelers.children}C` : ''}</span>
                       </div>
                     </div>
@@ -217,9 +217,9 @@ export const AdminClientHubView: React.FC<AdminClientHubViewProps> = ({
                         </span>
                       </div>
                       <p className="text-sm text-secondary mt-0.5 flex items-center gap-3">
-                        <span>ðŸ“± {selectedLead.phone || 'No phone'}</span>
-                        <span>âœ‰ï¸ {selectedLead.email || 'No email'}</span>
-                        <span>ðŸ“ {selectedLead.destination || 'Unassigned'}</span>
+                        <span>📱 {selectedLead.phone || 'No phone'}</span>
+                        <span>✉️ {selectedLead.email || 'No email'}</span>
+                        <span>📍 {selectedLead.destination || 'Unassigned'}</span>
                       </p>
                     </div>
                   </div>

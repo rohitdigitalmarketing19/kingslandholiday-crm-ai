@@ -418,7 +418,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 Upload Client Documents
               </h3>
             </div>
-            <span className="text-xs text-muted font-bold">Max 10 MB per file Â· JPG, PNG, WebP, PDF</span>
+            <span className="text-xs text-muted font-bold">Max 10 MB per file · JPG, PNG, WebP, PDF</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -451,7 +451,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 <option value="">General / Lead Customer ({leadName || 'Primary'})</option>
                 {travellers.map((t, idx) => (
                   <option key={t.id || idx} value={t.id || ''}>
-                    {t.name} ({t.type === 'child' ? 'Child' : 'Adult'}{t.is_primary ? ' Â· Primary' : ''})
+                    {t.name} ({t.type === 'child' ? 'Child' : 'Adult'}{t.is_primary ? ' · Primary' : ''})
                   </option>
                 ))}
               </select>
@@ -514,7 +514,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                 )}
               </p>
               <p className="text-xs text-muted mt-1">
-                Supports multiple images or PDFs (Passport front/back, Aadhaar, Visa, PAN) Â· Paste with Ctrl+V
+                Supports multiple images or PDFs (Passport front/back, Aadhaar, Visa, PAN) · Paste with Ctrl+V
               </p>
             </div>
           </div>
@@ -763,7 +763,7 @@ export const ClientDocumentsSection: React.FC<ClientDocumentsSectionProps> = ({
                     {previewDoc.original_filename}
                   </h4>
                   <p className="text-xs text-muted">
-                    {formatBytes(previewDoc.size_bytes)} Â· Uploaded by {previewDoc.uploaded_by} on {new Date(previewDoc.created_at).toLocaleDateString()}
+                    {formatBytes(previewDoc.size_bytes)} · Uploaded by {previewDoc.uploaded_by} on {new Date(previewDoc.created_at).toLocaleDateString()}
                   </p>
                 </div>
               </div>

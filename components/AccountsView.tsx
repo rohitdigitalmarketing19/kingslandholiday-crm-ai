@@ -128,6 +128,8 @@ interface CompletedTripItem {
   bankCashCustomerEntries: BankCashEntry[];
   bankCashHotelEntries: BankCashEntry[];
   bankCashCabEntries: BankCashEntry[];
+  bankCashOtherExpensesEntries: BankCashEntry[];
+  otherExpensesPaidAmount: number;
 }
 
 export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = false, onViewProposal }) => {
@@ -385,8 +387,13 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
           return !e.tripId && pName.length > 0 && tripHotelNames.has(pName);
         });
 
+        const bankCashOtherExpensesEntries = tripBankCashEntries.filter(
+          (e) => e.entryType === 'Other Expenses' && Number(e.debit || 0) > 0,
+        );
+        const otherExpensesPaidAmount = bankCashOtherExpensesEntries.reduce((sum, e) => sum + Number(e.debit || 0), 0);
+
         const bankCashCabEntries = tripBankCashEntries.filter(
-          (e) => e.entryType !== 'Hotel' && Number(e.debit || 0) > 0,
+          (e) => e.entryType !== 'Hotel' && e.entryType !== 'Other Expenses' && Number(e.debit || 0) > 0,
         );
 
         const totalPkg = Number(c.totalAmount || 0);
@@ -641,6 +648,8 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
           bankCashCustomerEntries,
           bankCashHotelEntries,
           bankCashCabEntries,
+          bankCashOtherExpensesEntries,
+          otherExpensesPaidAmount,
         };
       });
 
@@ -1462,10 +1471,11 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
                                 Total Disbursed Outflow
                               </span>
                               <div className="text-2xl font-semibold text-warning-ink font-mono">
-                                ₹{(selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount).toLocaleString('en-IN')}
+                                ₹{(selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount + selectedAuditTrip.otherExpensesPaidAmount).toLocaleString('en-IN')}
                               </div>
                               <div className="text-xs text-secondary font-medium">
                                 Hotels: ₹{selectedAuditTrip.hotelPaidAmount.toLocaleString('en-IN')} · Cab: ₹{selectedAuditTrip.cabPaidAmount.toLocaleString('en-IN')}
+                                {selectedAuditTrip.otherExpensesPaidAmount > 0 ? ` · Other: ₹${selectedAuditTrip.otherExpensesPaidAmount.toLocaleString('en-IN')}` : ''}
                               </div>
                             </div>
 
@@ -1474,11 +1484,11 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
                                 Realized Gross Margin
                               </span>
                               <div className="text-2xl font-semibold text-white font-mono">
-                                ₹{(selectedAuditTrip.receivedAmount - (selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount)).toLocaleString('en-IN')}
+                                ₹{(selectedAuditTrip.receivedAmount - (selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount + selectedAuditTrip.otherExpensesPaidAmount)).toLocaleString('en-IN')}
                               </div>
                               <div className="text-xs text-warning-ink font-bold">
                                 {selectedAuditTrip.receivedAmount > 0
-                                  ? Math.round(((selectedAuditTrip.receivedAmount - (selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount)) / selectedAuditTrip.receivedAmount) * 100)
+                                  ? Math.round(((selectedAuditTrip.receivedAmount - (selectedAuditTrip.hotelPaidAmount + selectedAuditTrip.cabPaidAmount + selectedAuditTrip.otherExpensesPaidAmount)) / selectedAuditTrip.receivedAmount) * 100)
                                   : 0}% Gross Margin
                               </div>
                             </div>
@@ -1674,6 +1684,59 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ leads, isReadOnly = 
                                         <td className="py-2.5 px-3 text-secondary">{entry.note || entry.partyName || '—'}</td>
                                         <td className="py-2.5 px-3 font-medium text-content">{entry.bankCash || '—'}</td>
                                         <td className="py-2.5 px-3 text-right font-mono font-semibold text-success-ink">
+                                          ₹{Number(entry.debit || 0).toLocaleString('en-IN')}
+                                        </td>
+                                      </tr>
+                                    ))
+                                  )}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+
+                          {/* Section 4: Other Trip Expenses (Bank & Cash Entry) */}
+                          <div className="border border-line rounded-xl p-5 space-y-3 bg-surface">
+                            <div className="flex items-center justify-between border-b border-line pb-2">
+                              <div>
+                                <h4 className="font-semibold text-sm text-content flex items-center gap-2">
+                                  <FileText className="w-4 h-4 text-brand-ink" />
+                                  <span>Other Trip Expenses (Bank &amp; Cash Entry)</span>
+                                </h4>
+                                <p className="text-xs text-secondary font-medium">
+                                  Additional trip-linked expenses recorded under Other Expenses.
+                                </p>
+                              </div>
+                              <span className="font-mono font-semibold text-danger-ink text-sm">
+                                Total: ₹{selectedAuditTrip.otherExpensesPaidAmount.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-left text-xs border-collapse">
+                                <thead>
+                                  <tr className="bg-subtle text-content font-bold uppercase text-xs">
+                                    <th className="py-2.5 px-3">Date</th>
+                                    <th className="py-2.5 px-3">Party Name</th>
+                                    <th className="py-2.5 px-3">Note</th>
+                                    <th className="py-2.5 px-3">Bank / Cash</th>
+                                    <th className="py-2.5 px-3 text-right">Amount Paid (₹)</th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-line">
+                                  {selectedAuditTrip.bankCashOtherExpensesEntries.length === 0 ? (
+                                    <tr>
+                                      <td colSpan={5} className="py-6 px-3 text-center text-secondary">
+                                        No Other Expenses entries linked to {selectedAuditTrip.bookingId}.
+                                      </td>
+                                    </tr>
+                                  ) : (
+                                    selectedAuditTrip.bankCashOtherExpensesEntries.map((entry) => (
+                                      <tr key={entry.id} className="hover:bg-canvas">
+                                        <td className="py-2.5 px-3 font-mono text-secondary whitespace-nowrap">{entry.entryDate}</td>
+                                        <td className="py-2.5 px-3 font-semibold text-content">{entry.partyName}</td>
+                                        <td className="py-2.5 px-3 text-secondary">{entry.note || '—'}</td>
+                                        <td className="py-2.5 px-3 font-medium text-content">{entry.bankCash || '—'}</td>
+                                        <td className="py-2.5 px-3 text-right font-mono font-semibold text-danger-ink">
                                           ₹{Number(entry.debit || 0).toLocaleString('en-IN')}
                                         </td>
                                       </tr>

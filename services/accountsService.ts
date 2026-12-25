@@ -4,6 +4,8 @@ export type BankCashEntryType =
   | 'Hotel'
   | 'Reimbursement'
   | 'Office Expense'
+  | 'Salary'
+  | 'Other Expenses'
   | 'Miscellaneous'
   | 'Manual Entry';
 

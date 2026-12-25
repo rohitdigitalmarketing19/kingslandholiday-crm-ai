@@ -120,10 +120,10 @@ const LeadCard: React.FC<LeadCardProps> = ({
           {/* Quick Date & Travelers preview in row */}
           {!isExpanded && (
             <div className="hidden md:flex items-center gap-3 text-xs text-secondary shrink-0">
-              <span>ðŸ“… {formatDate(lead.travelDate)}</span>
-              <span>Â·</span>
+              <span>📅 {formatDate(lead.travelDate)}</span>
+              <span>·</span>
               <span>{lead.durationDays || 0}D/{Math.max(0, (lead.durationDays || 1) - 1)}N</span>
-              <span>Â·</span>
+              <span>·</span>
               <span>{lead.travelers?.adults || 0} Adults</span>
             </div>
           )}

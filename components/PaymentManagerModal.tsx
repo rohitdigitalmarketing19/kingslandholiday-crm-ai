@@ -1202,7 +1202,7 @@ const PaymentManagerModal: React.FC<PaymentManagerModalProps> = ({
               {!confirmPaymentModal.link.submissionId && <label className="block text-sm text-secondary">Amount received now (INR)<input type="number" min="0.01" step="0.01" aria-label="Amount received now" value={confirmAmount} onChange={e=>setConfirmAmount(e.target.value)} className="mt-2 w-full border border-line bg-canvas text-content rounded-lg p-3"/><span className="block text-xs mt-2">Already received: {money(confirmPaymentModal.link.paid_amount || 0)}. Enter only this new receipt.</span></label>}
               {confirmationError && <p role="alert" className="text-sm text-danger-ink">{confirmationError}</p>}
               <div className="space-y-1.5">
-                <label htmlFor="payment-reference" className="block text-xs font-semibold text-secondary">Transaction reference / UTR *</label>
+                <label htmlFor="payment-reference" className="block text-xs font-semibold text-secondary">Transaction reference / UTR (Optional)</label>
                 <input
                   type="text"
                   readOnly={!!confirmPaymentModal.link.submissionId} id="payment-reference" value={confirmRef}
@@ -1256,7 +1256,7 @@ const PaymentManagerModal: React.FC<PaymentManagerModalProps> = ({
                 Cancel
               </button>
               <button
-                disabled={!confirmRef.trim() || isConfirmingPayment}
+                disabled={isConfirmingPayment}
                 onClick={async () => {
                   const link = confirmPaymentModal.link;
                   if(actionLock.current)return;actionLock.current=true;

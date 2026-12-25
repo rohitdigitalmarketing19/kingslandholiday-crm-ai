@@ -91,7 +91,7 @@ interface NavItemProps {
   className?: string;
 }
 
-// NavItem component for sidebar â€” Executive Theme (High Contrast in Light & Dark Modes)
+// NavItem component for sidebar — Executive Theme (High Contrast in Light & Dark Modes)
 const NavItem: React.FC<NavItemProps> = ({ 
   id, 
   icon, 
@@ -287,7 +287,9 @@ const App: React.FC = () => {
   const [opsTab, setOpsTabState] = useState<TabType>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('kingsland_ops_tab');
-      if (saved) return saved as any;
+      if (saved && ['customer', 'pending-vouchers', 'upcoming-trips', 'day-wise-trip', 'invoices'].includes(saved)) {
+        return saved as TabType;
+      }
     }
     return 'customer';
   });
@@ -301,11 +303,11 @@ const App: React.FC = () => {
 
   const [opsCounts, setOpsCounts] = useState({ customers: 6, pendingVouchers: 3, upcomingTrips: 3 });
   const [isAccountsOpen, setIsAccountsOpen] = useState(false);
-  type AccountsTab = 'BankCash' | 'CustomerAdvance' | 'AdvanceGst' | 'Reimbursement' | 'HotelPayment' | 'OfficeExpense' | 'Miscellaneous' | 'Settlement';
+  type AccountsTab = 'BankCash' | 'CustomerAdvance' | 'AdvanceGst' | 'Reimbursement' | 'HotelPayment' | 'OfficeExpense' | 'Salary' | 'Miscellaneous' | 'Settlement';
   const [accountsTab, setAccountsTabState] = useState<AccountsTab>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('kingsland_accounts_tab');
-      if (saved && ['BankCash', 'CustomerAdvance', 'AdvanceGst', 'Reimbursement', 'HotelPayment', 'OfficeExpense', 'Miscellaneous', 'Settlement'].includes(saved)) {
+      if (saved && ['BankCash', 'CustomerAdvance', 'AdvanceGst', 'Reimbursement', 'HotelPayment', 'OfficeExpense', 'Salary', 'Miscellaneous', 'Settlement'].includes(saved)) {
         return saved as AccountsTab;
       }
     }
@@ -322,8 +324,7 @@ const App: React.FC = () => {
   const [paymentTab, setPaymentTabState] = useState<PaymentTab>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('kingsland_payment_tab');
-      if(saved==='Submissions')return 'Confirmation';
-      if(saved && ['Dashboard','Completed','Links','Installments','Confirmation','CreateLink','Settings','Portal'].includes(saved))return saved as PaymentTab;
+      if (saved && ['Dashboard', 'Completed', 'Installments', 'CreateLink', 'Settings'].includes(saved)) return saved as PaymentTab;
     }
     return 'Dashboard';
   });
@@ -425,7 +426,7 @@ const App: React.FC = () => {
   // User Management Actions
   const handleAddUserAccount = async (userData: Partial<UserAccount>) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to create user accounts. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to create user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch('/api/users', {
@@ -443,7 +444,7 @@ const App: React.FC = () => {
 
   const handleUpdateUserAccount = async (id: string, userData: Partial<UserAccount>) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to update user accounts. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to update user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch(`/api/users/${id}`, {
@@ -464,7 +465,7 @@ const App: React.FC = () => {
 
   const handleDeleteUserAccount = async (id: string) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to delete user accounts. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to delete user accounts. Your account is set to View-Only Mode.');
       return;
     }
     const res = await fetch(`/api/users/${id}`, { method: 'DELETE' });
@@ -596,11 +597,11 @@ const App: React.FC = () => {
 
   const openAddAgentModal = () => {
     if (currentUser.role !== 'Admin') {
-      alert('ðŸš« Access Restricted: Only Administrators can add sales representatives.');
+      alert('🚫 Access Restricted: Only Administrators can add sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: Your account is in View-Only mode.');
+      alert('🚫 Access Restricted: Your account is in View-Only mode.');
       return;
     }
     setEditingAgentId(null);
@@ -610,11 +611,11 @@ const App: React.FC = () => {
 
   const openEditAgentModal = (agent: Agent) => {
     if (currentUser.role !== 'Admin') {
-      alert('ðŸš« Access Restricted: Only Administrators can edit sales representatives.');
+      alert('🚫 Access Restricted: Only Administrators can edit sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: Your account is in View-Only mode.');
+      alert('🚫 Access Restricted: Your account is in View-Only mode.');
       return;
     }
     setEditingAgentId(agent.id);
@@ -668,7 +669,7 @@ const App: React.FC = () => {
         catch { /* Browser cache is optional; retain the successful server response. */ }
       }
     } catch (err) {
-      console.warn('âš ï¸ Server offline or API failed:', err);
+      console.warn('⚠️ Server offline or API failed:', err);
       if (typeof window !== 'undefined') {
         const cached = localStorage.getItem('kingsland_cached_agents');
         if (cached) {
@@ -853,7 +854,7 @@ const App: React.FC = () => {
   const handleFinalizeInquiry = async (immediateQuote = false) => {
     if (inquirySavingRef.current) return;
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to create inquiries. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to create inquiries. Your account is set to View-Only Mode.');
       return;
     }
     if (!formData.name || !formData.destination) {
@@ -915,7 +916,7 @@ const App: React.FC = () => {
       setIsCustomCategory(false);
       setPreviewAnalysis(null);
 
-      alert(`âœ… Lead for ${newLead.name} saved successfully!`);
+      alert(`✅ Lead for ${newLead.name} saved successfully!`);
 
       if (immediateQuote) {
         setQuotingLead(newLead);
@@ -944,7 +945,7 @@ const App: React.FC = () => {
     }
   ) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to update lead status. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to update lead status. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -960,7 +961,7 @@ const App: React.FC = () => {
 
   const handleAddNote = async (leadId: string, text: string, type: LeadNote['type']) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to add notes. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to add notes. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -979,7 +980,7 @@ const App: React.FC = () => {
 
   const handleSaveQuote = async (quote: QuoteData) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to create or edit quotations. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to create or edit quotations. Your account is set to View-Only Mode.');
       return;
     }
     if (!quotingLead) return;
@@ -990,7 +991,7 @@ const App: React.FC = () => {
       if(proposalLead?.id===updated.id)setProposalLead(updated);
       setQuotingLead(null);
       setEditQuoteId(null);
-      alert(`âœ… Package Quotation "${quote.packageTitle || 'Proposal'}" saved successfully!`);
+      alert(`✅ Package Quotation "${quote.packageTitle || 'Proposal'}" saved successfully!`);
     } catch (err: any) {
       console.error('Error saving quote:', err);
       alert(`Failed to save quote: ${err.message || 'Server error'}`);
@@ -999,7 +1000,7 @@ const App: React.FC = () => {
 
   const handleDeleteQuote = async (leadId: string, quoteId: string) => {
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: You do not have permission to delete quotations. Your account is set to View-Only Mode.');
+      alert('🚫 Access Restricted: You do not have permission to delete quotations. Your account is set to View-Only Mode.');
       return;
     }
     try {
@@ -1058,11 +1059,11 @@ const App: React.FC = () => {
   const handleAddAgent = async (e: React.FormEvent) => {
     e.preventDefault();
     if (currentUser.role !== 'Admin') {
-      alert('ðŸš« Access Restricted: Only Administrators can add or edit sales representatives.');
+      alert('🚫 Access Restricted: Only Administrators can add or edit sales representatives.');
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: Your account is set to View-Only mode.');
+      alert('🚫 Access Restricted: Your account is set to View-Only mode.');
       return;
     }
     if (!agentFormData.name.trim()) {
@@ -1108,12 +1109,12 @@ const App: React.FC = () => {
 
   const handleDeleteAgent = async (id: string) => {
     if (currentUser.role !== 'Admin') {
-      alert('ðŸš« Access Restricted: Only Administrators can remove sales representatives.');
+      alert('🚫 Access Restricted: Only Administrators can remove sales representatives.');
       setDeletingAgentId(null);
       return;
     }
     if (currentUser.accessLevel === 'ViewOnly') {
-      alert('ðŸš« Access Restricted: Your account is set to View-Only mode.');
+      alert('🚫 Access Restricted: Your account is set to View-Only mode.');
       setDeletingAgentId(null);
       return;
     }
@@ -1169,12 +1170,12 @@ const App: React.FC = () => {
         <footer className="bg-[#F4ECE1] border-t border-[#E8E1D5] py-6 text-center text-sm text-[#7A6C5B] font-medium">
           <div className="max-w-4xl mx-auto px-4 space-y-2">
             <div className="flex flex-wrap justify-center items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#7B1D2A] border-b border-[#E3DAC8] pb-3">
-              <span>ðŸ”’ 256-Bit SSL Encrypted</span>
-              <span>ðŸ›¡ï¸ PCI-DSS Level 1 Certified</span>
-              <span>âš¡ Instant Confirmation</span>
-              <span>ðŸ’³ Razorpay Gateway Partner</span>
+              <span>🔒 256-Bit SSL Encrypted</span>
+              <span>🛡️ PCI-DSS Level 1 Certified</span>
+              <span>⚡ Instant Confirmation</span>
+              <span>💳 Razorpay Gateway Partner</span>
             </div>
-            <p className="pt-1">Â© {new Date().getFullYear()} Kingsland Holidays Services Pvt Ltd. All rights reserved.</p>
+            <p className="pt-1">© {new Date().getFullYear()} Kingsland Holidays Services Pvt Ltd. All rights reserved.</p>
             <p className="text-xs text-[#8C7E6C]">Official Secure Payment Portal for Kingsland Holidays Clients worldwide.</p>
           </div>
         </footer>
@@ -1300,22 +1301,10 @@ const App: React.FC = () => {
                     <NavItem 
                       id="Payment dashboard" active={view==='Payments' && paymentTab==='Dashboard'} onClick={()=>{setView('Payments');setPaymentTab('Dashboard');}} isSubItem />
                     <NavItem id="Completed payments" active={view==='Payments' && paymentTab==='Completed'} onClick={()=>{setView('Payments');setPaymentTab('Completed');}} isSubItem />
-                    <NavItem id="Review payments" active={view==='Payments' && paymentTab==='Confirmation'} onClick={()=>{setView('Payments');setPaymentTab('Confirmation');}} isSubItem />
-                    <NavItem id="Payment Links" 
-                      active={view === 'Payments' && paymentTab === 'Links'} 
-                      onClick={() => { setView('Payments'); setPaymentTab('Links'); }} 
-                      isSubItem
-                    />
                     <NavItem 
                       id="EMI & Installments" 
                       active={view === 'Payments' && paymentTab === 'Installments'} 
                       onClick={() => { setView('Payments'); setPaymentTab('Installments'); }} 
-                      isSubItem
-                    />
-                    <NavItem 
-                      id="Customer payment proofs" 
-                      active={view === 'Payments' && paymentTab === 'Submissions'} 
-                      onClick={() => { setView('Payments'); setPaymentTab('Submissions'); }} 
                       isSubItem
                     />
                     <NavItem 
@@ -1390,6 +1379,12 @@ const App: React.FC = () => {
                       isSubItem
                     />
                     <NavItem
+                      id="Salary"
+                      active={view === 'Accounts' && accountsTab === 'Salary'}
+                      onClick={() => { setView('Accounts'); setAccountsTab('Salary'); }}
+                      isSubItem
+                    />
+                    <NavItem
                       id="Miscellaneous"
                       active={view === 'Accounts' && accountsTab === 'Miscellaneous'}
                       onClick={() => { setView('Accounts'); setAccountsTab('Miscellaneous'); }}
@@ -1445,12 +1440,6 @@ const App: React.FC = () => {
                       isSubItem
                     />
                     <NavItem 
-                      id="Uploaded Vouchers" 
-                      active={view === 'Operations' && opsTab === 'uploaded-vouchers'} 
-                      onClick={() => { setView('Operations'); setOpsTab('uploaded-vouchers'); }} 
-                      isSubItem
-                    />
-                    <NavItem 
                       id="Upcoming Trips" 
                       active={view === 'Operations' && opsTab === 'upcoming-trips'} 
                       onClick={() => { setView('Operations'); setOpsTab('upcoming-trips'); }} 
@@ -1461,18 +1450,6 @@ const App: React.FC = () => {
                       id="Day-Wise Trip" 
                       active={view === 'Operations' && opsTab === 'day-wise-trip'} 
                       onClick={() => { setView('Operations'); setOpsTab('day-wise-trip'); }} 
-                      isSubItem
-                    />
-                    <NavItem 
-                      id="Payment Management" 
-                      active={view === 'Operations' && opsTab === 'cab-logistics'} 
-                      onClick={() => { setView('Operations'); setOpsTab('cab-logistics'); }} 
-                      isSubItem
-                    />
-                    <NavItem 
-                      id="Completed Trips" 
-                      active={view === 'Operations' && opsTab === 'completed-trips'} 
-                      onClick={() => { setView('Operations'); setOpsTab('completed-trips'); }} 
                       isSubItem
                     />
                   </div>
@@ -1609,7 +1586,7 @@ const App: React.FC = () => {
           )}
         </div>
 
-        {/* Sidebar Footer â€” User Profile, Theme Switcher & Collapse */}
+        {/* Sidebar Footer — User Profile, Theme Switcher & Collapse */}
         <div className="mt-auto border-t border-line p-3 bg-subtle/80 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
@@ -1703,7 +1680,7 @@ const App: React.FC = () => {
             </button>
           </div>
         </header>
-        {isLeadLoading && <div role="status" className="px-5 py-2 text-sm bg-brand-soft text-brand-ink">Loading saved leadsâ€¦</div>}
+        {isLeadLoading && <div role="status" className="px-5 py-2 text-sm bg-brand-soft text-brand-ink">Loading saved leads…</div>}
         {leadLoadError && <div role="alert" aria-label="Lead loading error" className="mx-5 mt-3 p-4 rounded-lg border border-danger-line bg-danger-soft text-danger-ink text-sm flex flex-wrap items-center justify-between gap-3"><span>Could not load saved leads. {leadLoadError}</span><button type="button" aria-label="Retry loading leads" disabled={isLeadLoading} onClick={loadLeads} className="px-3 py-2 rounded-lg border border-danger-line font-medium disabled:opacity-50">Retry</button></div>}
 
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar scroll-smooth">
@@ -1762,7 +1739,7 @@ const App: React.FC = () => {
                     onClick={() => { setView('Payments'); setPaymentTab('Installments'); }}
                     className="px-3 py-1.5 rounded-lg bg-brand-soft hover:bg-brand-soft text-brand-ink font-medium text-sm transition-colors"
                   >
-                    Open EMI Management â†’
+                    Open EMI Management →
                   </button>
                 </div>
 
@@ -1774,7 +1751,7 @@ const App: React.FC = () => {
                     <span className="text-xs font-medium uppercase tracking-wide text-secondary block">Total EMIs</span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-content tabular-nums">{emiStats.createdCount}</span>
-                      <span className="text-sm font-mono text-secondary tabular-nums">â‚¹{emiStats.createdAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-secondary tabular-nums">₹{emiStats.createdAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1783,7 +1760,7 @@ const App: React.FC = () => {
                     <span className="text-xs font-medium uppercase tracking-wide text-warning-ink block">Due (Upcoming)</span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-warning-ink tabular-nums">{emiStats.dueCount}</span>
-                      <span className="text-sm font-mono text-warning-ink tabular-nums">â‚¹{emiStats.dueAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-warning-ink tabular-nums">₹{emiStats.dueAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1795,7 +1772,7 @@ const App: React.FC = () => {
                     </span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-danger-ink tabular-nums">{emiStats.overdueCount}</span>
-                      <span className="text-sm font-mono text-danger-ink tabular-nums">â‚¹{emiStats.overdueAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-danger-ink tabular-nums">₹{emiStats.overdueAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1804,7 +1781,7 @@ const App: React.FC = () => {
                     <span className="text-xs font-medium uppercase tracking-wide text-success-ink block">Collected</span>
                     <div className="flex items-baseline justify-between">
                       <span className="text-2xl font-semibold text-success-ink tabular-nums">{emiStats.paidCount}</span>
-                      <span className="text-sm font-mono text-success-ink tabular-nums">â‚¹{emiStats.paidAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-sm font-mono text-success-ink tabular-nums">₹{emiStats.paidAmount.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
 
@@ -1822,9 +1799,9 @@ const App: React.FC = () => {
                         <div key={idx} className="p-2.5 rounded-md bg-surface border border-danger-line flex items-center justify-between">
                           <div>
                             <p className="font-medium text-content text-sm">{item.customerName}</p>
-                            <p className="text-xs text-secondary ">{item.title} Â· Due: <strong className="text-danger-ink ">{item.dueDate}</strong></p>
+                            <p className="text-xs text-secondary ">{item.title} · Due: <strong className="text-danger-ink ">{item.dueDate}</strong></p>
                           </div>
-                          <span className="font-mono font-semibold text-danger-ink text-sm tabular-nums">â‚¹{item.amount?.toLocaleString('en-IN')}</span>
+                          <span className="font-mono font-semibold text-danger-ink text-sm tabular-nums">₹{item.amount?.toLocaleString('en-IN')}</span>
                         </div>
                       ))}
                     </div>
@@ -2019,7 +1996,7 @@ const App: React.FC = () => {
                             <option value="Luxury Villa">Luxury Private Villa</option>
                             <option value="Heritage Resort">Heritage / Boutique Hotel</option>
                             <option value="Budget Stay">Budget / Standard Hotel</option>
-                            <option value="__custom__">âœï¸ + Custom (Type manually)...</option>
+                            <option value="__custom__">✏️ + Custom (Type manually)...</option>
                           </select>
                         )}
                         <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeStay} onChange={e => setFormData({...formData, includeStay: e.target.value})}>
@@ -2093,7 +2070,7 @@ const App: React.FC = () => {
                       className="flex-1 py-2.5 bg-surface border border-line text-content rounded-lg font-medium text-sm hover:bg-canvas transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
                     >
                       <Save size={14} className="text-secondary " />
-                      <span>{isSavingInquiry ? 'Savingâ€¦' : 'Save Lead'}</span>
+                      <span>{isSavingInquiry ? 'Saving…' : 'Save Lead'}</span>
                     </button>
 
                     <button
@@ -2123,7 +2100,7 @@ const App: React.FC = () => {
                       className="flex-1 py-2.5 bg-brand hover:bg-brand text-white rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <FileText size={14} />
-                      <span>{isSavingInquiry ? 'Savingâ€¦' : 'Save & Give Quote'}</span>
+                      <span>{isSavingInquiry ? 'Saving…' : 'Save & Give Quote'}</span>
                     </button>
                   </div>
 
@@ -2184,11 +2161,11 @@ const App: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs font-semibold text-brand-ink uppercase tracking-wide">Analysis Pipeline</span>
-                      <span className="text-slate-300">Â·</span>
+                      <span className="text-slate-300">·</span>
                       <span className="text-sm text-secondary font-medium">{filteredLeads.length} Inquiries</span>
                     </div>
                     <h2 className="text-xl font-semibold text-content">
-                      {selectedAgentFilter ? `${agents.find(a => a.id === selectedAgentFilter)?.name}${dashboardFilter ? ` â€¢ ${dashboardFilter}` : ''}` : (dashboardFilter || 'Active Pipeline')}
+                      {selectedAgentFilter ? `${agents.find(a => a.id === selectedAgentFilter)?.name}${dashboardFilter ? ` • ${dashboardFilter}` : ''}` : (dashboardFilter || 'Active Pipeline')}
                     </h2>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -2347,6 +2324,14 @@ const App: React.FC = () => {
                   lockedEntryType="Office Expense"
                   title="Office Expense"
                   subtitle="Bank & Cash entries filtered by Office Expense."
+                />
+              )}
+              {accountsTab === 'Salary' && (
+                <BankCashEntryView
+                  isViewOnly={currentUser.accessLevel === 'ViewOnly'}
+                  lockedEntryType="Salary"
+                  title="Salary"
+                  subtitle="Bank & Cash entries filtered by Salary."
                 />
               )}
               {accountsTab === 'Miscellaneous' && (
@@ -2585,7 +2570,7 @@ const App: React.FC = () => {
       </main>
 
 
-      {openingDocument&&<div className="fixed inset-0 z-[200] bg-inverse/40 flex items-center justify-center p-4"><div role="status" className="bg-surface border border-line rounded-xl shadow-xl p-6 text-content">Loading itinerary detailsâ€¦<button type="button" onClick={()=>{documentOpenRequest.current++;setOpeningDocument(false);}} className="ml-4 px-3 py-2 rounded-lg border border-line">Cancel</button></div></div>}
+      {openingDocument&&<div className="fixed inset-0 z-[200] bg-inverse/40 flex items-center justify-center p-4"><div role="status" className="bg-surface border border-line rounded-xl shadow-xl p-6 text-content">Loading itinerary details…<button type="button" onClick={()=>{documentOpenRequest.current++;setOpeningDocument(false);}} className="ml-4 px-3 py-2 rounded-lg border border-line">Cancel</button></div></div>}
       {proposalLead && (<LeadProposalView lead={proposalLead} agentName={agents.find(a => a.id === proposalLead.assignedTo)?.name || 'Alex Thompson'} onClose={() => setProposalLead(null)} onUpdateStatus={handleUpdateLeadStatus} onAddNote={handleAddNote} onDeleteLead={handleDeleteLead} onEditQuote={(lead,qId)=>void openLeadDocument(lead,'quote',qId)} onNewQuote={(lead)=>void openLeadDocument(lead,'quote')} onDeleteQuote={(leadId, qId) => { handleDeleteQuote(leadId, qId); }} isReadOnly={currentUser.accessLevel === 'ViewOnly' || view === 'Accounts'} onUpdateLead={(updated) => { setProposalLead(updated); setLeads(leads.map(l => l.id === updated.id ? updated : l)); }} />)}
       {selectedLead && (<LeadDetails lead={selectedLead} initialTab={selectedLeadTab} agentName={agents.find(a => a.id === selectedLead.assignedTo)?.name || ''} onClose={() => { setSelectedLead(null); setSelectedLeadTab('overview'); }} onUpdateStatus={handleUpdateLeadStatus} onDeleteLead={handleDeleteLead} onUpdateLead={(updated) => { setSelectedLead(updated); setLeads(leads.map(l => l.id === updated.id ? updated : l)); }} />)}
       {quotingLead && (<GiveQuoteView lead={quotingLead} allLeads={leads} editQuoteId={editQuoteId} onClose={() => { setQuotingLead(null); setEditQuoteId(null); }} onSave={handleSaveQuote} />)}

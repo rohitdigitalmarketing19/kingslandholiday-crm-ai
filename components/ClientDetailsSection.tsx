@@ -142,7 +142,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
     if (!data?.link) return;
     const url = getFullPublicUrl(data.link.token);
     const guestName = data.lead.name || leadName || 'Valued Guest';
-    const message = `Hello ${guestName}! ðŸ™ Warm greetings from Kingsland Holidays.\n\nTo ensure smooth hotel check-ins, vehicle permits, and voucher issuance for your upcoming trip to *${data.lead.destination}* (Ref #${data.lead.trip_id || leadTripId}), please submit your traveller details securely using this official link:\n\nðŸ”— ${url}\n\nTakes less than 2 minutes. Feel free to reply if you need any assistance!`;
+    const message = `Hello ${guestName}! 🙏 Warm greetings from Kingsland Holidays.\n\nTo ensure smooth hotel check-ins, vehicle permits, and voucher issuance for your upcoming trip to *${data.lead.destination}* (Ref #${data.lead.trip_id || leadTripId}), please submit your traveller details securely using this official link:\n\n🔗 ${url}\n\nTakes less than 2 minutes. Feel free to reply if you need any assistance!`;
 
     const rawPhone = leadPhone || data.lead.phone || '';
     const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
@@ -269,7 +269,7 @@ export const ClientDetailsSection: React.FC<ClientDetailsSectionProps> = ({
                     : isExpired
                     ? 'Expired'
                     : link.submitted_at
-                    ? 'Submitted by Client âœ“'
+                    ? 'Submitted by Client ✓'
                     : 'Awaiting Client Submission'}
                 </span>
               )}

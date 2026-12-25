@@ -445,7 +445,7 @@ export const CityPhotosModal: React.FC<CityPhotosModalProps> = ({
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
-                aria-label="Search itinerary photos" placeholder="Search filename, title, city or tagsâ€¦"
+                aria-label="Search itinerary photos" placeholder="Search filename, title, city or tags…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface border border-line text-sm font-medium focus:ring-2 focus:ring-brand-line outline-none"

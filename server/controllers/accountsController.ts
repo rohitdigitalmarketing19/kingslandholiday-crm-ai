@@ -7,6 +7,8 @@ export const VALID_ENTRY_TYPES = [
   'Hotel',
   'Reimbursement',
   'Office Expense',
+  'Salary',
+  'Other Expenses',
   'Miscellaneous',
   'Manual Entry',
 ] as const;
@@ -107,8 +109,17 @@ async function validateAndNormalizePayload(body: any) {
     partyName = lead.name;
     hotelId = null;
   } else if (partyKind === 'Hotel') {
-    leadId = null;
-    tripId = '';
+    if (entryType === 'Other Expenses' && (leadId || tripId)) {
+      const lead = leadId
+        ? await queryOne('SELECT id, trip_id FROM leads WHERE id = ?', [leadId])
+        : await queryOne('SELECT id, trip_id FROM leads WHERE trip_id = ?', [tripId]);
+      if (!lead) throw fail('Selected linked trip record was not found.');
+      leadId = lead.id;
+      tripId = lead.trip_id;
+    } else {
+      leadId = null;
+      tripId = '';
+    }
     if (hotelId) {
       const hotel = await queryOne("SELECT id, name FROM hotel_rates WHERE id = ? AND deleted_at = ''", [hotelId]);
       if (hotel) {
@@ -122,8 +133,17 @@ async function validateAndNormalizePayload(body: any) {
       throw fail('Enter or select a Hotel name.');
     }
   } else {
-    leadId = null;
-    tripId = '';
+    if (entryType === 'Other Expenses' && (leadId || tripId)) {
+      const lead = leadId
+        ? await queryOne('SELECT id, trip_id FROM leads WHERE id = ?', [leadId])
+        : await queryOne('SELECT id, trip_id FROM leads WHERE trip_id = ?', [tripId]);
+      if (!lead) throw fail('Selected linked trip record was not found.');
+      leadId = lead.id;
+      tripId = lead.trip_id;
+    } else {
+      leadId = null;
+      tripId = '';
+    }
     hotelId = null;
     if (!partyName) {
       throw fail('Enter a Party Name.');
