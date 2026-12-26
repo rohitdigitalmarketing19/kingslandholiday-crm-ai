@@ -1886,311 +1886,377 @@ const App: React.FC = () => {
 
 
           {view === 'New Inquiry' && (
-            <div className="max-w-4xl mx-auto animate-in fade-in duration-300 space-y-8">
-               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-line ">
-                  <div>
-                    <h2 className="text-xl font-semibold text-content">New Inquiry Center</h2>
-                    <p className="text-sm text-secondary mt-0.5">Register new travel inquiries, calculate AI intent score, and generate instant quotes.</p>
+            <div className="max-w-6xl mx-auto animate-in fade-in duration-300 space-y-6">
+              {/* Header */}
+              <div className="bg-surface border border-line rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-brand-soft text-brand-ink border border-brand-line flex items-center justify-center shrink-0">
+                    <Plus size={18} />
                   </div>
-               </div>
+                  <div>
+                    <h2 className="text-lg font-semibold text-content">New Inquiry Center</h2>
+                    <p className="text-xs text-secondary mt-0.5">Capture client details, check AI intent score, and create a quote.</p>
+                  </div>
+                </div>
+                <span className="self-start sm:self-center text-xs font-semibold text-brand-ink bg-brand-soft border border-brand-line px-3 py-1 rounded-full">
+                  {unquotedLeads.length} Unquoted Leads
+                </span>
+              </div>
 
-               <div className="bg-surface p-6 rounded-xl border border-line shadow-xs space-y-6">
-                  <h3 className="text-sm font-semibold text-content pb-3 border-b border-line flex items-center gap-2">
-                    <Plus size={16} className="text-brand-ink " />
-                    <span>Inquiry Registration Form</span>
-                  </h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Trip ID (Auto / Custom)</label>
-                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-mono font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" value={formData.tripId} onChange={e => setFormData({...formData, tripId: e.target.value})} placeholder="Auto (Leaves format to Settings)" />
+              {/* Structured 2-Column Inquiry Form */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                {/* Left: Client, Trip & Preferences */}
+                <div className="lg:col-span-2 space-y-5">
+                  {/* Section 1: Client & Trip Details */}
+                  <div className="bg-surface p-5 rounded-xl border border-line shadow-2xs space-y-4">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-line">
+                      <h3 className="text-sm font-semibold text-content">Client &amp; Trip Details</h3>
+                      <span className="text-[11px] text-muted">* Required fields</span>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Lead Source</label>
-                      <select className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.source} onChange={e => setFormData({...formData, source: e.target.value})}>
-                        <option value="Google Ads">Google Ads</option>
-                        <option value="Meta Ads">Meta Ads</option>
-                        <option value="Website">Website</option>
-                        <option value="Reference">Reference</option>
-                        <option value="Other">Other</option>
-                        <option value="Repeated Client">Repeated Client</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Customer Full Name *</label>
-                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Rahul Sharma" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Phone / WhatsApp</label>
-                      <input type="text" className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="+91 00000 00000" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Travel Destination *</label>
-                      <input type="text" required className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="e.g. Kashmir / Dubai / Bali" value={formData.destination} onChange={e => setFormData({...formData, destination: e.target.value})} />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Travel Date</label>
-                      <div className="relative flex items-center">
-                        <Calendar className="w-4 h-4 text-muted absolute left-3 pointer-events-none z-10" />
-                        <input type="date" className="w-full bg-canvas border border-line rounded-lg pl-9 pr-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.travelDate} onChange={e => setFormData({...formData, travelDate: e.target.value})} />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Customer Full Name *</label>
+                        <input
+                          type="text"
+                          required
+                          className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                          placeholder="e.g. Rahul Sharma"
+                          value={formData.name}
+                          onChange={e => setFormData({...formData, name: e.target.value})}
+                        />
                       </div>
-                    </div>
 
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Duration (Days & Nights)</label>
-                      <div className="flex gap-2">
-                        <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-1.5">
-                          <input type="number" min="1" className="w-full bg-transparent text-xs font-semibold outline-none" value={formData.days} onChange={e => handleDayChange(parseInt(e.target.value) || 0)} />
-                          <span className="text-xs text-muted font-medium ml-1">Days</span>
-                        </div>
-                        <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-1.5">
-                          <input type="number" min="0" className="w-full bg-transparent text-xs font-semibold outline-none" value={formData.nights} onChange={e => handleNightChange(parseInt(e.target.value) || 0)} />
-                          <span className="text-xs text-muted font-medium ml-1">Nights</span>
-                        </div>
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Phone / WhatsApp</label>
+                        <input
+                          type="text"
+                          className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                          placeholder="+91 00000 00000"
+                          value={formData.phone}
+                          onChange={e => setFormData({...formData, phone: e.target.value})}
+                        />
                       </div>
-                    </div>
 
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Travelers</label>
-                      <div className="flex gap-2">
-                        <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-1.5">
-                          <input type="number" min="1" className="w-full bg-transparent text-xs font-semibold outline-none" value={formData.adults} onChange={e => setFormData({...formData, adults: parseInt(e.target.value) || 1})} />
-                          <span className="text-xs text-muted font-medium ml-1">Adults</span>
-                        </div>
-                        <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-1.5">
-                          <input type="number" min="0" className="w-full bg-transparent text-xs font-semibold outline-none" value={formData.children} onChange={e => handleChildCountChange(parseInt(e.target.value) || 0)} />
-                          <span className="text-xs text-muted font-medium ml-1">Children</span>
-                        </div>
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Travel Destination *</label>
+                        <input
+                          type="text"
+                          required
+                          className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                          placeholder="e.g. Kashmir / Dubai / Bali"
+                          value={formData.destination}
+                          onChange={e => setFormData({...formData, destination: e.target.value})}
+                        />
                       </div>
-                    </div>
 
-                    {formData.children > 0 && (
-                      <div className="col-span-1 md:col-span-2 bg-brand-soft/40 p-3 rounded-lg border border-brand-line space-y-2">
-                        <label className="block text-xs font-medium text-brand-ink ">Child Ages (for hotel / flight pricing)</label>
-                        <div className="flex flex-wrap gap-2">
-                          {formData.childAges.map((age, index) => (
-                            <div key={index} className="flex items-center gap-1.5 bg-surface px-2.5 py-1 rounded-md border border-brand-line shadow-2xs">
-                              <span className="text-sm text-secondary">Child {index + 1}:</span>
-                              <input
-                                type="number"
-                                min="0"
-                                max="17"
-                                className="w-12 bg-canvas p-1 text-sm text-content font-semibold rounded border border-line outline-none text-center"
-                                value={age}
-                                onChange={(e) => {
-                                  const newAges = [...formData.childAges];
-                                  newAges[index] = parseInt(e.target.value) || 0;
-                                  setFormData({ ...formData, childAges: newAges });
-                                }}
-                              />
-                              <span className="text-xs text-muted ">yrs</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="block text-xs font-medium text-secondary ">Hotel Category</label>
-                        <button
-                          type="button"
-                          onClick={() => setIsCustomCategory(!isCustomCategory)}
-                          className="text-xs font-bold text-brand-ink hover:underline cursor-pointer"
-                        >
-                          {isCustomCategory ? 'Select from list' : '+ Type custom category'}
-                        </button>
-                      </div>
-                      <div className="flex gap-2">
-                        {isCustomCategory ? (
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Travel Date</label>
+                        <div className="relative flex items-center">
+                          <Calendar className="w-4 h-4 text-muted absolute left-3 pointer-events-none z-10" />
                           <input
-                            type="text"
-                            autoFocus
-                            placeholder="e.g. 5 Star Luxury, Boutique Heritage, Swiss Tent..."
-                            className="flex-1 bg-canvas border border-brand-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:bg-surface "
-                            value={formData.hotelCategory}
-                            onChange={e => setFormData({ ...formData, hotelCategory: e.target.value })}
+                            type="date"
+                            className="w-full bg-canvas border border-line rounded-lg pl-9 pr-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer"
+                            value={formData.travelDate}
+                            onChange={e => setFormData({...formData, travelDate: e.target.value})}
                           />
-                        ) : (
-                          <select
-                            className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface "
-                            value={['5 Star', '4 Star', '4/3 Star', '3 Star', 'Luxury Villa', 'Heritage Resort', 'Budget Stay'].includes(formData.hotelCategory) ? formData.hotelCategory : '__custom__'}
-                            onChange={e => {
-                              if (e.target.value === '__custom__') {
-                                setIsCustomCategory(true);
-                              } else {
-                                setFormData({ ...formData, hotelCategory: e.target.value });
-                              }
-                            }}
-                          >
-                            <option value="5 Star">5 Star Luxury Resort</option>
-                            <option value="4 Star">4 Star Premium Hotel</option>
-                            <option value="4/3 Star">4/3 Star Comfort (Default)</option>
-                            <option value="3 Star">3 Star Deluxe Hotel</option>
-                            <option value="Luxury Villa">Luxury Private Villa</option>
-                            <option value="Heritage Resort">Heritage / Boutique Hotel</option>
-                            <option value="Budget Stay">Budget / Standard Hotel</option>
-                            <option value="__custom__">✏️ + Custom (Type manually)...</option>
-                          </select>
-                        )}
-                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeStay} onChange={e => setFormData({...formData, includeStay: e.target.value})}>
-                          <option value="Yes">Stay: Yes</option>
-                          <option value="No">Stay: No</option>
-                        </select>
+                        </div>
                       </div>
-                    </div>
 
-                    <div>
-                      <label className="block text-xs font-medium text-secondary mb-1">Transport Preferences</label>
-                      <div className="flex gap-2">
-                        <select className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface " value={formData.includeCab} onChange={e => setFormData({...formData, includeCab: e.target.value})}>
-                          <option value="Yes">Private Cab: Included</option>
-                          <option value="No">Private Cab: Excluded</option>
-                        </select>
-                        <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeFlight} onChange={e => setFormData({...formData, includeFlight: e.target.value})}>
-                          <option value="No">Flight: No</option>
-                          <option value="Yes">Flight: Yes</option>
-                        </select>
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Duration (Days &amp; Nights)</label>
+                        <div className="flex gap-2">
+                          <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-2 focus-within:border-brand-line focus-within:bg-surface transition-all">
+                            <input type="number" min="1" className="w-full border-0 bg-transparent text-sm text-content font-semibold outline-none p-0" value={formData.days} onChange={e => handleDayChange(parseInt(e.target.value) || 0)} />
+                            <span className="text-xs text-muted font-medium ml-1.5 shrink-0">Days</span>
+                          </div>
+                          <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-2 focus-within:border-brand-line focus-within:bg-surface transition-all">
+                            <input type="number" min="0" className="w-full border-0 bg-transparent text-sm text-content font-semibold outline-none p-0" value={formData.nights} onChange={e => handleNightChange(parseInt(e.target.value) || 0)} />
+                            <span className="text-xs text-muted font-medium ml-1.5 shrink-0">Nights</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="col-span-1 md:col-span-2 space-y-1">
-                      <div className="flex items-center justify-between">
-                        <label className="block text-xs font-medium text-secondary ">Special Notes & Requirements</label>
-                        <label className="flex items-center gap-1.5 cursor-pointer text-sm font-medium text-secondary">
-                          <input type="checkbox" checked={formData.englishDriver} onChange={e => setFormData({...formData, englishDriver: e.target.checked})} className="rounded text-brand-ink focus:ring-brand-line" />
-                          <span>English-Speaking Driver</span>
-                        </label>
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Travelers</label>
+                        <div className="flex gap-2">
+                          <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-2 focus-within:border-brand-line focus-within:bg-surface transition-all">
+                            <input type="number" min="1" className="w-full border-0 bg-transparent text-sm text-content font-semibold outline-none p-0" value={formData.adults} onChange={e => setFormData({...formData, adults: parseInt(e.target.value) || 1})} />
+                            <span className="text-xs text-muted font-medium ml-1.5 shrink-0">Adults</span>
+                          </div>
+                          <div className="flex-1 bg-canvas border border-line rounded-lg flex items-center px-3 py-2 focus-within:border-brand-line focus-within:bg-surface transition-all">
+                            <input type="number" min="0" className="w-full border-0 bg-transparent text-sm text-content font-semibold outline-none p-0" value={formData.children} onChange={e => handleChildCountChange(parseInt(e.target.value) || 0)} />
+                            <span className="text-xs text-muted font-medium ml-1.5 shrink-0">Children</span>
+                          </div>
+                        </div>
                       </div>
-                      <textarea rows={3} className="w-full bg-canvas border border-line rounded-lg p-3 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all" placeholder="Enter special requests, dietary preferences, flight numbers, or budget notes..." value={formData.otherInfo} onChange={e => setFormData({...formData, otherInfo: e.target.value})}></textarea>
+
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Lead Source</label>
+                        <select className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all cursor-pointer" value={formData.source} onChange={e => setFormData({...formData, source: e.target.value})}>
+                          <option value="Google Ads">Google Ads</option>
+                          <option value="Meta Ads">Meta Ads</option>
+                          <option value="Website">Website</option>
+                          <option value="Reference">Reference</option>
+                          <option value="Other">Other</option>
+                          <option value="Repeated Client">Repeated Client</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Trip ID (Auto / Custom)</label>
+                        <input
+                          type="text"
+                          className="w-full bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-mono font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                          value={formData.tripId}
+                          onChange={e => setFormData({...formData, tripId: e.target.value})}
+                          placeholder="Auto (from Settings)"
+                        />
+                      </div>
+
+                      {formData.children > 0 && (
+                        <div className="sm:col-span-2 bg-brand-soft/40 p-3 rounded-lg border border-brand-line space-y-2">
+                          <label className="block text-xs font-medium text-brand-ink">Child Ages (for hotel / flight pricing)</label>
+                          <div className="flex flex-wrap gap-2">
+                            {formData.childAges.map((age, index) => (
+                              <div key={index} className="flex items-center gap-1.5 bg-surface px-2.5 py-1 rounded-md border border-brand-line shadow-2xs">
+                                <span className="text-xs text-secondary">Child {index + 1}:</span>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  max="17"
+                                  className="w-12 bg-canvas p-1 text-xs text-content font-semibold rounded border border-line outline-none text-center"
+                                  value={age}
+                                  onChange={(e) => {
+                                    const newAges = [...formData.childAges];
+                                    newAges[index] = parseInt(e.target.value) || 0;
+                                    setFormData({ ...formData, childAges: newAges });
+                                  }}
+                                />
+                                <span className="text-xs text-muted">yrs</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="block text-xs font-medium text-secondary ">Assigned Sales Representative</label>
+                  {/* Section 2: Stay, Transport & Special Notes */}
+                  <div className="bg-surface p-5 rounded-xl border border-line shadow-2xs space-y-4">
+                    <h3 className="text-sm font-semibold text-content pb-2.5 border-b border-line">
+                      Stay, Transport &amp; Notes
+                    </h3>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="block text-xs font-medium text-secondary">Hotel Category</label>
+                          <button
+                            type="button"
+                            onClick={() => setIsCustomCategory(!isCustomCategory)}
+                            className="text-xs font-semibold text-brand-ink hover:underline cursor-pointer"
+                          >
+                            {isCustomCategory ? 'Select from list' : '+ Custom'}
+                          </button>
+                        </div>
+                        <div className="flex gap-2">
+                          {isCustomCategory ? (
+                            <input
+                              type="text"
+                              autoFocus
+                              placeholder="e.g. 5 Star Luxury, Heritage..."
+                              className="flex-1 bg-canvas border border-brand-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:bg-surface"
+                              value={formData.hotelCategory}
+                              onChange={e => setFormData({ ...formData, hotelCategory: e.target.value })}
+                            />
+                          ) : (
+                            <select
+                              className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface"
+                              value={['5 Star', '4 Star', '4/3 Star', '3 Star', 'Luxury Villa', 'Heritage Resort', 'Budget Stay'].includes(formData.hotelCategory) ? formData.hotelCategory : '__custom__'}
+                              onChange={e => {
+                                if (e.target.value === '__custom__') {
+                                  setIsCustomCategory(true);
+                                } else {
+                                  setFormData({ ...formData, hotelCategory: e.target.value });
+                                }
+                              }}
+                            >
+                              <option value="5 Star">5 Star Luxury Resort</option>
+                              <option value="4 Star">4 Star Premium Hotel</option>
+                              <option value="4/3 Star">4/3 Star Comfort (Default)</option>
+                              <option value="3 Star">3 Star Deluxe Hotel</option>
+                              <option value="Luxury Villa">Luxury Private Villa</option>
+                              <option value="Heritage Resort">Heritage / Boutique Hotel</option>
+                              <option value="Budget Stay">Budget / Standard Hotel</option>
+                              <option value="__custom__">✏️ + Custom (Type manually)...</option>
+                            </select>
+                          )}
+                          <select className="w-26 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeStay} onChange={e => setFormData({...formData, includeStay: e.target.value})}>
+                            <option value="Yes">Stay: Yes</option>
+                            <option value="No">Stay: No</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-secondary mb-1">Transport Preferences</label>
+                        <div className="flex gap-2">
+                          <select className="flex-1 bg-canvas border border-line rounded-lg px-3 py-2 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface" value={formData.includeCab} onChange={e => setFormData({...formData, includeCab: e.target.value})}>
+                            <option value="Yes">Private Cab: Yes</option>
+                            <option value="No">Private Cab: No</option>
+                          </select>
+                          <select className="w-28 bg-canvas border border-line rounded-lg px-2 py-2 text-sm text-content font-medium outline-none" value={formData.includeFlight} onChange={e => setFormData({...formData, includeFlight: e.target.value})}>
+                            <option value="No">Flight: No</option>
+                            <option value="Yes">Flight: Yes</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="sm:col-span-2 space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <label className="block text-xs font-medium text-secondary">Special Notes &amp; Requirements</label>
+                          <label className="flex items-center gap-1.5 cursor-pointer text-xs font-medium text-secondary">
+                            <input type="checkbox" checked={formData.englishDriver} onChange={e => setFormData({...formData, englishDriver: e.target.checked})} className="rounded" />
+                            <span>English-Speaking Driver</span>
+                          </label>
+                        </div>
+                        <textarea
+                          rows={3}
+                          className="w-full bg-canvas border border-line rounded-lg p-3 text-sm text-content font-medium outline-none focus:border-brand-line focus:bg-surface transition-all"
+                          placeholder="Enter special requests, dietary preferences, flight numbers, or budget notes..."
+                          value={formData.otherInfo}
+                          onChange={e => setFormData({...formData, otherInfo: e.target.value})}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Assignment, Actions & AI Intent */}
+                <div className="space-y-5">
+                  <div className="bg-surface p-5 rounded-xl border border-line shadow-2xs space-y-4">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-line">
+                      <h3 className="text-sm font-semibold text-content">Assignment &amp; Actions</h3>
                       {currentUser.role === 'Admin' && currentUser.accessLevel !== 'ViewOnly' && (
                         <button
                           type="button"
                           onClick={() => openAddAgentModal()}
-                          className="text-xs font-medium text-brand-ink hover:text-brand-ink flex items-center gap-1 hover:underline cursor-pointer"
+                          className="text-xs font-medium text-brand-ink flex items-center gap-1 hover:underline cursor-pointer"
                         >
-                          <Plus size={13} />
-                          <span>Add New Representative</span>
+                          <Plus size={12} />
+                          <span>Add Rep</span>
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                       <SalesRepresentativePicker agents={agents} value={formData.salesPersonId} onChange={id=>setFormData(previous=>({...previous,salesPersonId:id}))}/>
-                       {currentUser.role === 'Admin' && currentUser.accessLevel !== 'ViewOnly' && (
-                         <button
-                           type="button"
-                           onClick={() => openAddAgentModal()}
-                           className="p-2.5 rounded-lg border border-dashed border-line hover:border-brand-line hover:bg-brand-soft/50 text-secondary hover:text-brand-ink transition-all flex items-center justify-center gap-1.5 text-sm font-medium cursor-pointer"
-                         >
-                           <Plus size={14} />
-                           <span>Add Person</span>
-                         </button>
-                       )}
-                    </div>
-                  </div>
 
-                  <div className="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-line ">
-                    <button
-                      type="button"
-                      disabled={isSavingInquiry}
-                      aria-busy={isSavingInquiry}
-                      onClick={() => handleFinalizeInquiry(false)}
-                      className="flex-1 py-2.5 bg-surface border border-line text-content rounded-lg font-medium text-sm hover:bg-canvas transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
-                    >
-                      <Save size={14} className="text-secondary " />
-                      <span>{isSavingInquiry ? 'Saving…' : 'Save Lead'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={isAnalyzing}
-                      onClick={handleAIAssessment}
-                      className="flex-1 py-2.5 bg-inverse hover:bg-inverse text-white rounded-lg font-medium text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                    >
-                      {isAnalyzing ? (
-                        <>
-                          <RefreshCw size={13} className="animate-spin text-white" />
-                          <span>Analyzing...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles size={14} className="text-brand-ink " />
-                          <span>Preview AI Score</span>
-                        </>
+                    <div className="grid grid-cols-1 gap-2">
+                      <SalesRepresentativePicker agents={agents} value={formData.salesPersonId} onChange={id=>setFormData(previous=>({...previous,salesPersonId:id}))}/>
+                      {currentUser.role === 'Admin' && currentUser.accessLevel !== 'ViewOnly' && (
+                        <button
+                          type="button"
+                          onClick={() => openAddAgentModal()}
+                          className="p-2 rounded-lg border border-dashed border-line hover:border-brand-line hover:bg-brand-soft/40 text-secondary hover:text-brand-ink transition-all flex items-center justify-center gap-1.5 text-xs font-medium cursor-pointer"
+                        >
+                          <Plus size={13} />
+                          <span>Add Person</span>
+                        </button>
                       )}
-                    </button>
+                    </div>
 
-                    <button
-                      type="button"
-                      disabled={isSavingInquiry}
-                      aria-busy={isSavingInquiry}
-                      onClick={() => handleFinalizeInquiry(true)}
-                      className="flex-1 py-2.5 bg-brand hover:bg-brand text-white rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                    >
-                      <FileText size={14} />
-                      <span>{isSavingInquiry ? 'Saving…' : 'Save & Give Quote'}</span>
-                    </button>
+                    <div className="space-y-2.5 pt-3 border-t border-line">
+                      <button
+                        type="button"
+                        disabled={isSavingInquiry}
+                        aria-busy={isSavingInquiry}
+                        onClick={() => handleFinalizeInquiry(true)}
+                        className="w-full py-2.5 bg-brand hover:bg-brand-hover text-on-brand rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      >
+                        <FileText size={15} />
+                        <span>{isSavingInquiry ? 'Saving…' : 'Save & Give Quote'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isSavingInquiry}
+                        aria-busy={isSavingInquiry}
+                        onClick={() => handleFinalizeInquiry(false)}
+                        className="w-full py-2.5 bg-subtle hover:bg-hover border border-line text-content rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Save size={14} className="text-secondary" />
+                        <span>{isSavingInquiry ? 'Saving…' : 'Save Lead Only'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isAnalyzing}
+                        onClick={handleAIAssessment}
+                        className="w-full py-2.5 bg-surface hover:bg-brand-soft/60 border border-brand-line text-brand-ink rounded-lg font-medium text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        {isAnalyzing ? (
+                          <>
+                            <RefreshCw size={13} className="animate-spin" />
+                            <span>Analyzing...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Sparkles size={14} />
+                            <span>Preview AI Score</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {previewAnalysis && (
-                    <div className="p-4 bg-brand-soft/60 rounded-xl border border-brand-line flex flex-col sm:flex-row items-center gap-5 animate-in fade-in duration-300">
-                       <div className="text-center sm:text-left shrink-0">
-                          <p className="text-xs font-semibold text-brand-ink uppercase tracking-wide">Intent Score</p>
-                          <div className="flex items-center gap-2">
-                             <span className="text-3xl font-bold text-brand-ink ">{previewAnalysis.score}</span>
-                             <div className="flex flex-col text-left">
-                                <span className="text-sm font-semibold text-brand-ink ">{previewAnalysis.intent}</span>
-                                <span className="text-xs text-brand-ink font-medium">{previewAnalysis.budgetTier} Tier</span>
-                             </div>
-                          </div>
-                       </div>
-                       <div className="flex-1 border-t sm:border-t-0 sm:border-l border-brand-line sm:pl-5 pt-3 sm:pt-0">
-                          <p className="text-xs font-semibold text-brand-ink uppercase tracking-wide mb-0.5">AI Summary</p>
-                          <p className="text-sm text-brand-ink/90 dark:text-zinc-100 leading-relaxed font-medium italic">"{previewAnalysis.summary}"</p>
-                       </div>
+                    <div className="p-4 bg-brand-soft/50 rounded-xl border border-brand-line space-y-3 animate-in fade-in duration-300">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-brand-ink uppercase tracking-wide">AI Intent Score</span>
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-surface border border-brand-line text-brand-ink">
+                          {previewAnalysis.budgetTier} Tier
+                        </span>
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-3xl font-bold text-brand-ink">{previewAnalysis.score}</span>
+                        <span className="text-sm font-semibold text-content">{previewAnalysis.intent}</span>
+                      </div>
+                      <p className="text-xs text-secondary leading-relaxed border-t border-brand-line/60 pt-2">
+                        "{previewAnalysis.summary}"
+                      </p>
                     </div>
                   )}
-               </div>
+                </div>
+              </div>
 
-               <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-line ">
-                     <h3 className="text-sm font-semibold text-content">Unquoted Inquiries</h3>
-                     <span className="text-xs font-medium text-brand-ink bg-brand-soft px-2 py-0.5 rounded border border-brand-line ">
-                        {unquotedLeads.length} Unquoted
-                     </span>
-                  </div>
+              {/* Unquoted Inquiries */}
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center justify-between pb-2 border-b border-line">
+                  <h3 className="text-sm font-semibold text-content">Unquoted Inquiries</h3>
+                  <span className="text-xs font-semibold text-brand-ink bg-brand-soft px-2.5 py-0.5 rounded-full border border-brand-line">
+                    {unquotedLeads.length} Unquoted
+                  </span>
+                </div>
 
-                  <div className="space-y-3">
-                     {unquotedLeads.length > 0 ? (
-                       unquotedLeads.map((lead) => (
-                         <LeadCard
-                           key={lead.id}
-                           lead={lead}
-                           onClick={(lead)=>void openLeadDocument(lead,'quote')}
-                           onViewProposal={openProposal}
-                           agentName={agents.find(a => a.id === lead.assignedTo)?.name}
-                           showGiveQuote
-                           displayIndex={unquotedLeads.length - unquotedLeads.indexOf(lead)}
-                         />
-                       ))
-                     ) : (
-                       <div className="py-12 text-center bg-surface rounded-xl border border-dashed border-line ">
-                          <p className="text-muted text-sm font-medium">No unquoted leads currently.</p>
-                       </div>
-                     )}
-                  </div>
-               </div>
+                <div className="space-y-3">
+                  {unquotedLeads.length > 0 ? (
+                    unquotedLeads.map((lead) => (
+                      <LeadCard
+                        key={lead.id}
+                        lead={lead}
+                        onClick={(lead)=>void openLeadDocument(lead,'quote')}
+                        onViewProposal={openProposal}
+                        agentName={agents.find(a => a.id === lead.assignedTo)?.name}
+                        showGiveQuote
+                        displayIndex={unquotedLeads.length - unquotedLeads.indexOf(lead)}
+                      />
+                    ))
+                  ) : (
+                    <div className="py-10 text-center bg-surface rounded-xl border border-dashed border-line">
+                      <p className="text-muted text-sm font-medium">No unquoted leads currently.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           )}
 

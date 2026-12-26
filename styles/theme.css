@@ -146,7 +146,7 @@ html.dark {
     outline: 2px solid var(--brand-ink);
     outline-offset: 3px;
   }
-  .crm-app :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):not(:where(.doc-preview-protected *, .printable-voucher-container *, .hotel-voucher-fixed *, .hotel-email-modal-fixed *)) {
+  .crm-app :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.border-0), select:not(.border-0), textarea:not(.border-0)):not(:where(.doc-preview-protected *, .printable-voucher-container *, .hotel-voucher-fixed *, .hotel-email-modal-fixed *)) {
     border-color: var(--control-border);
     border-width: 1px;
     min-height: 2.25rem;
