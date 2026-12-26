@@ -29,9 +29,8 @@ export const VoucherPreviewModal: React.FC<VoucherPreviewModalProps> = ({
   onSendWhatsApp,
 }) => {
   const branding = useAgencyBranding();
-  if (!voucher) return null;
-
   const printRef = useRef<HTMLDivElement>(null);
+  if (!voucher) return null;
 
   const handlePrint = () => {
     window.print();

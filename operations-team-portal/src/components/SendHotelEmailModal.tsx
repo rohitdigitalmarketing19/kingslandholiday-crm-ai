@@ -45,8 +45,6 @@ export const SendHotelEmailModal: React.FC<SendHotelEmailModalProps> = ({
   allPackageVouchers = [],
   isReadOnly = false,
 }) => {
-  if (!isOpen || !voucher) return null;
-
   // Active Template Format: 'format1' (Yellow Multi-Room Table) or 'format2' (Blue Single Property Table)
   const [activeFormat, setActiveFormat] = useState<'format1' | 'format2'>('format1');
   const [copiedType, setCopiedType] = useState<string | null>(null);
@@ -54,7 +52,7 @@ export const SendHotelEmailModal: React.FC<SendHotelEmailModalProps> = ({
   // Common Header & Greeting Info
   const [managerGreeting, setManagerGreeting] = useState<string>('Mohit Ji');
   const [introText, setIntroText] = useState<string>('As per our call conversation please confirm this booking');
-  const [guestName, setGuestName] = useState<string>(voucher.customerName || 'Ms. Himaja S');
+  const [guestName, setGuestName] = useState<string>(voucher?.customerName || 'Ms. Himaja S');
   const [numberOfPersons, setNumberOfPersons] = useState<string>('4 Adults & 1 Child (3 Yrs)');
   const [hotelEmail, setHotelEmail] = useState<string>('');
   const [hotelPhone, setHotelPhone] = useState<string>('');
@@ -67,17 +65,18 @@ export const SendHotelEmailModal: React.FC<SendHotelEmailModalProps> = ({
   const [grandTotalStr, setGrandTotalStr] = useState<string>('19,200/-');
 
   // Format 2: Single Property Specifics
-  const [f2HotelName, setF2HotelName] = useState<string>(voucher.hotelName || 'Sia Resort , Sam');
-  const [f2RequiredRoom, setF2RequiredRoom] = useState<string>(voucher.roomType || '2 AC Swiss Tents');
-  const [f2MealPlan, setF2MealPlan] = useState<string>(voucher.mealPlan || 'MAPAI (Breakfast and Dinner)');
-  const [f2CheckIn, setF2CheckIn] = useState<string>(voucher.checkIn || '24th Dec 2026');
-  const [f2CheckOut, setF2CheckOut] = useState<string>(voucher.checkOut || '25th Dec 2026');
-  const [f2Nights, setF2Nights] = useState<string>(`${voucher.nights || 1} Night`);
+  const [f2HotelName, setF2HotelName] = useState<string>(voucher?.hotelName || 'Sia Resort , Sam');
+  const [f2RequiredRoom, setF2RequiredRoom] = useState<string>(voucher?.roomType || '2 AC Swiss Tents');
+  const [f2MealPlan, setF2MealPlan] = useState<string>(voucher?.mealPlan || 'MAPAI (Breakfast and Dinner)');
+  const [f2CheckIn, setF2CheckIn] = useState<string>(voucher?.checkIn || '24th Dec 2026');
+  const [f2CheckOut, setF2CheckOut] = useState<string>(voucher?.checkOut || '25th Dec 2026');
+  const [f2Nights, setF2Nights] = useState<string>(`${voucher?.nights || 1} Night`);
   const [f2Tariff, setF2Tariff] = useState<string>('4,500/- Per Room per night (CPAI)');
   const [f2Remarks, setF2Remarks] = useState<string>('Double sharing with extra mattress for child');
 
   // Populate data whenever voucher changes
   useEffect(() => {
+    if (!isOpen || !voucher) return;
     if (voucher) {
       setGuestName(voucher.customerName || 'Guest Name');
       setF2HotelName(voucher.hotelName ? `${voucher.hotelName}, ${voucher.city || 'Tour'}` : 'Hotel & Resort');
@@ -118,7 +117,9 @@ export const SendHotelEmailModal: React.FC<SendHotelEmailModalProps> = ({
       }
       setTableRows(initialRows);
     }
-  }, [voucher, allPackageVouchers]);
+  }, [isOpen, voucher, allPackageVouchers]);
+
+  if (!isOpen || !voucher) return null;
 
   // Recalculate Grand Total in Format 1
   const calculateTotal = () => {

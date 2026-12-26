@@ -1071,8 +1071,6 @@ const SendHotelVoucherRequestModal: React.FC<SendHotelVoucherRequestModalProps> 
   onSuccess,
   isReadOnly = false,
 }) => {
-  if (!voucher) return null;
-
   const hotelNameSafe = voucher?.hotelName || 'Hotel Property';
   const customerNameSafe = voucher?.customerName || 'Valued Guest';
   const bookingIdSafe = voucher?.bookingId || 'BK-KL';
@@ -1131,6 +1129,8 @@ Website: www.kingslandholidays.com`;
   }, [hotelNameSafe, citySafe, customerNameSafe, bookingIdSafe, checkInSafe, checkOutSafe, nightsSafe, roomTypeSafe, mealPlanSafe]);
 
   const [customEmailBody, setCustomEmailBody] = useState<string>(defaultBody);
+
+  if (!voucher) return null;
 
   // Reset to default template
   const handleResetTemplate = () => {

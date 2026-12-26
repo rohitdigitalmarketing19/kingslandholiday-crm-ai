@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Upload, FileUp, CheckCircle, Hotel, Building2, Calendar, FileText } from 'lucide-react';
 import { HotelVoucher } from '../types';
 
@@ -18,16 +18,23 @@ export const UploadVoucherModal: React.FC<UploadVoucherModalProps> = ({
   onClose,
   onConfirmUpload,
 }) => {
-  if (!voucher) return null;
-
   const [confirmationNumber, setConfirmationNumber] = useState(
-    voucher.confirmationNumber || `HTL-CONF-${Math.floor(10000 + Math.random() * 90000)}`
+    voucher?.confirmationNumber || `HTL-CONF-${Math.floor(10000 + Math.random() * 90000)}`
   );
   const [fileName, setFileName] = useState(
-    voucher.fileName || `Hotel_Voucher_${voucher.hotelName.replace(/\s+/g, '_')}.pdf`
+    voucher?.fileName || `Hotel_Voucher_${(voucher?.hotelName || 'Hotel').replace(/\s+/g, '_')}.pdf`
   );
   const [isDragging, setIsDragging] = useState(false);
   const [uploadedSuccess, setUploadedSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!voucher) return;
+    setConfirmationNumber(voucher.confirmationNumber || `HTL-CONF-${Math.floor(10000 + Math.random() * 90000)}`);
+    setFileName(voucher.fileName || `Hotel_Voucher_${(voucher.hotelName || 'Hotel').replace(/\s+/g, '_')}.pdf`);
+    setUploadedSuccess(false);
+  }, [voucher]);
+
+  if (!voucher) return null;
 
   const sampleImages = [
     'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',

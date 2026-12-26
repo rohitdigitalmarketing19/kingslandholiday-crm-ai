@@ -423,6 +423,45 @@ const App: React.FC = () => {
     return currentUser.permissions ? currentUser.permissions.includes(section) : false;
   }, [currentUser]);
 
+  // Redirect non-Admin users away from an unpermitted view (e.g., Dashboard when unchecked)
+  useEffect(() => {
+    if (!currentUser?.id || currentUser.role === 'Admin' || currentUser.email === 'rohit.digitalmarketing19@gmail.com') return;
+    const isCurrentViewAllowed =
+      (view === 'Dashboard' && hasAccess('Dashboard')) ||
+      (view === 'New Inquiry' && hasAccess('New Inquiry')) ||
+      (view === 'Leads' && hasAccess('Leads')) ||
+      (view === 'Follow-ups' && hasAccess('Follow-ups')) ||
+      (view === 'Sales Desk' && hasAccess('Sales Desk')) ||
+      (view === 'Sales Team' && (hasAccess('Sales Team') || hasAccess('Leads'))) ||
+      (view === 'Payments' && hasAccess('Payments')) ||
+      (view === 'Accounts' && hasAccess('Accounts')) ||
+      (view === 'Operations' && (opsTab === 'invoices' ? (hasAccess('Invoices') || hasAccess('Accounts') || hasAccess('Operations')) : hasAccess('Operations'))) ||
+      (view === 'HotelVouchers' && hasAccess('HotelVouchers')) ||
+      (view === 'Saved Itinerary' && hasAccess('Saved Itinerary')) ||
+      (view === 'User Management' && hasAccess('User Management')) ||
+      (view === 'Client Documents' && hasAccess('User Management')) ||
+      (view === 'Settings' && (hasAccess('User Management') || hasAccess('Payments')));
+
+    if (!isCurrentViewAllowed) {
+      const order: Array<[typeof view, boolean]> = [
+        ['Dashboard', hasAccess('Dashboard')],
+        ['Sales Desk', hasAccess('Sales Desk')],
+        ['Leads', hasAccess('Leads')],
+        ['New Inquiry', hasAccess('New Inquiry')],
+        ['Follow-ups', hasAccess('Follow-ups')],
+        ['Operations', hasAccess('Operations')],
+        ['HotelVouchers', hasAccess('HotelVouchers')],
+        ['Payments', hasAccess('Payments')],
+        ['Accounts', hasAccess('Accounts')],
+        ['Saved Itinerary', hasAccess('Saved Itinerary')],
+        ['Sales Team', hasAccess('Sales Team')],
+        ['User Management', hasAccess('User Management')],
+      ];
+      const fallback = order.find(([, ok]) => ok);
+      if (fallback) setView(fallback[0]);
+    }
+  }, [currentUser, view, opsTab, hasAccess]);
+
   // User Management Actions
   const handleAddUserAccount = async (userData: Partial<UserAccount>) => {
     if (currentUser.accessLevel === 'ViewOnly') {
@@ -1684,7 +1723,7 @@ const App: React.FC = () => {
         {leadLoadError && <div role="alert" aria-label="Lead loading error" className="mx-5 mt-3 p-4 rounded-lg border border-danger-line bg-danger-soft text-danger-ink text-sm flex flex-wrap items-center justify-between gap-3"><span>Could not load saved leads. {leadLoadError}</span><button type="button" aria-label="Retry loading leads" disabled={isLeadLoading} onClick={loadLeads} className="px-3 py-2 rounded-lg border border-danger-line font-medium disabled:opacity-50">Retry</button></div>}
 
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar scroll-smooth">
-          {view === 'Dashboard' && (
+          {view === 'Dashboard' && hasAccess('Dashboard') && (
             <div className="space-y-6 animate-in fade-in duration-300">
               {/* Dashboard Header */}
               <div className="flex justify-between items-center">

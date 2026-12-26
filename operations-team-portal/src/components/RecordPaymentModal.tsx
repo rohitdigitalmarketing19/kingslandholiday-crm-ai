@@ -21,24 +21,22 @@ export const RecordPaymentModal: React.FC<RecordPaymentModalProps> = ({
   onClose,
   onConfirmPayment,
 }) => {
-  if (!isOpen || !customer || !installment) return null;
-
   const todayStr = new Date().toISOString().split('T')[0];
 
-  const [title, setTitle] = useState<string>(installment.title || '');
-  const [amount, setAmount] = useState<number>(installment.amount || 0);
-  const [dueDate, setDueDate] = useState<string>(installment.dueDate || todayStr);
+  const [title, setTitle] = useState<string>(installment?.title || '');
+  const [amount, setAmount] = useState<number>(installment?.amount || 0);
+  const [dueDate, setDueDate] = useState<string>(installment?.dueDate || todayStr);
   const [status, setStatus] = useState<'Paid' | 'Pending' | 'Overdue'>('Paid');
   const [paymentMode, setPaymentMode] = useState<string>(
-    installment.paymentMode || 'UPI'
+    installment?.paymentMode || 'UPI'
   );
   const [transactionRef, setTransactionRef] = useState<string>(
-    installment.transactionRef || `TXN-${Math.floor(100000 + Math.random() * 900000)}`
+    installment?.transactionRef || `TXN-${Math.floor(100000 + Math.random() * 900000)}`
   );
   const [paidAt, setPaidAt] = useState<string>(
-    installment.paidAt || todayStr
+    installment?.paidAt || todayStr
   );
-  const [notes, setNotes] = useState<string>(installment.notes || '');
+  const [notes, setNotes] = useState<string>(installment?.notes || '');
 
   useEffect(() => {
     if (installment) {
@@ -53,7 +51,9 @@ export const RecordPaymentModal: React.FC<RecordPaymentModalProps> = ({
       setPaidAt(installment.paidAt || todayStr);
       setNotes(installment.notes || '');
     }
-  }, [installment]);
+  }, [installment, todayStr]);
+
+  if (!isOpen || !customer || !installment) return null;
 
   const handleMarkPaid = (e: React.FormEvent) => {
     e.preventDefault();

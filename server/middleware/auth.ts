@@ -90,31 +90,34 @@ export async function apiAuthorization(req: Request, res: Response, next: NextFu
     const section = route === '/settings/invoices' ? ['Invoices', 'Operations', 'Accounts'] : route.startsWith('/accounts') ? ['Accounts'] : route.startsWith('/leads') ? ['Leads', 'New Inquiry', 'Follow-ups', 'Sales Desk', 'Operations', 'Accounts'] : route.startsWith('/ops') ? ['Operations', 'Accounts', 'HotelVouchers'] : route.startsWith('/payments') ? ['Payments', 'Operations', 'Accounts'] : route.startsWith('/agents') ? ['Sales Team', 'Leads', 'New Inquiry'] : route.startsWith('/templates') ? ['Saved Itinerary'] : ['Leads', 'New Inquiry', 'Saved Itinerary', 'Operations', 'Accounts'];
     if (!admin && !section.some(name => permissions.includes(name)))
         return res.status(403).json({ error: 'This account cannot access this desk.' });
-    if (!admin && user.role === 'Accounts' && req.method !== 'GET' && !route.includes('/accounts') && !route.startsWith('/payments'))
+    if (!admin && user.role === 'Accounts' && req.method !== 'GET' && !route.includes('/accounts') && !route.startsWith('/payments') && !(route.startsWith('/ops') && (permissions.includes('Operations') || permissions.includes('HotelVouchers'))) && !(route.startsWith('/leads') && (permissions.includes('Leads') || permissions.includes('New Inquiry') || permissions.includes('Follow-ups') || permissions.includes('Sales Desk'))))
         return res.status(403).json({ error: 'Accounts cannot change sales or operations records.' });
     if (!admin && /\/leads\/[^/]+\/reassign$/.test(route))
         return res.status(403).json({ error: 'Only an administrator can reassign leads.' });
     if (!admin && user.role === 'Sales') {
+        const hasOpsOrAccounts = permissions.includes('Operations') || permissions.includes('HotelVouchers') || permissions.includes('Accounts');
         const agent = await queryOne('SELECT id FROM agents WHERE LOWER(email)=LOWER(?)', [user.email]);
         const owners = [user.id, agent?.id].filter(Boolean);
         res.locals.allowedOwners = owners;
-        if (route === '/leads' && req.method === 'GET')
-            req.query.assignedTo = owners[owners.length - 1];
-        if (route === '/leads' && req.method === 'POST')
-            req.body.assignedTo = owners[owners.length - 1];
-        const leadMatch = route.match(/^\/leads\/([^/]+)/);
-        let lead = leadMatch ? await queryOne('SELECT * FROM leads WHERE id=? OR trip_id=?', [decodeURIComponent(leadMatch[1]),decodeURIComponent(leadMatch[1])]) : null;
-        if (route.startsWith('/payments')) {
-            const key = route.split('/')[3] || req.body?.payKey || req.body?.id;
-            const request = key ? await queryOne('SELECT lead_id FROM payment_installments WHERE id=? OR pay_key=? UNION SELECT lead_id FROM payment_links WHERE id=? OR pay_key=? UNION SELECT lead_id FROM payment_submissions WHERE id=?', [key, key, key, key, key]) : null;
-            const leadId = request?.lead_id || req.query.leadId || req.body?.leadId;
-            lead = leadId ? await queryOne('SELECT * FROM leads WHERE id=? OR trip_id=?', [leadId, leadId]) : null;
-            if (!lead && !(req.method === 'GET' && route === '/payments/overview' && !req.query.leadId))
-                return res.status(403).json({ error: 'Select one of your assigned leads.' });
+        if (!hasOpsOrAccounts) {
+            if (route === '/leads' && req.method === 'GET')
+                req.query.assignedTo = owners[owners.length - 1];
+            if (route === '/leads' && req.method === 'POST')
+                req.body.assignedTo = owners[owners.length - 1];
+            const leadMatch = route.match(/^\/leads\/([^/]+)/);
+            let lead = leadMatch ? await queryOne('SELECT * FROM leads WHERE id=? OR trip_id=?', [decodeURIComponent(leadMatch[1]),decodeURIComponent(leadMatch[1])]) : null;
+            if (route.startsWith('/payments')) {
+                const key = route.split('/')[3] || req.body?.payKey || req.body?.id;
+                const request = key ? await queryOne('SELECT lead_id FROM payment_installments WHERE id=? OR pay_key=? UNION SELECT lead_id FROM payment_links WHERE id=? OR pay_key=? UNION SELECT lead_id FROM payment_submissions WHERE id=?', [key, key, key, key, key]) : null;
+                const leadId = request?.lead_id || req.query.leadId || req.body?.leadId;
+                lead = leadId ? await queryOne('SELECT * FROM leads WHERE id=? OR trip_id=?', [leadId, leadId]) : null;
+                if (!lead && !(req.method === 'GET' && route === '/payments/overview' && !req.query.leadId))
+                    return res.status(403).json({ error: 'Select one of your assigned leads.' });
+            }
+            if (lead && !owners.includes(lead.assigned_to))
+                return res.status(403).json({ error: 'This lead belongs to another sales representative.' });
         }
-        if (lead && !owners.includes(lead.assigned_to))
-            return res.status(403).json({ error: 'This lead belongs to another sales representative.' });
-        if (route.startsWith('/ops'))
+        if (route.startsWith('/ops') && !permissions.includes('Operations') && !permissions.includes('HotelVouchers') && !permissions.includes('Accounts'))
             return res.status(403).json({ error: 'Use the dedicated Operations account for this desk.' });
     }
     next();

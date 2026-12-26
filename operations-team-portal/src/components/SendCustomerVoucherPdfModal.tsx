@@ -35,12 +35,12 @@ export const SendCustomerVoucherPdfModal: React.FC<SendCustomerVoucherPdfModalPr
   onPreviewVoucher,
 }) => {
   const branding = useAgencyBranding();
-  if (!isOpen || !voucher) return null;
-
   const printRef = useRef<HTMLDivElement>(null);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
+
+  if (!isOpen || !voucher) return null;
 
   const customerPhone = customer?.phone || '';
   const customerEmail = customer?.email || '';

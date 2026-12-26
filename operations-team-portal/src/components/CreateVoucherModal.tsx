@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { X, Printer, Download, CheckCircle, Hotel, Sparkles, FileText, Send, Building2, User, Calendar, ShieldCheck } from 'lucide-react';
 import { Customer, HotelVoucher } from '../types';
 import { exportElementToPdf } from '../utils/pdfExport';
@@ -20,7 +20,6 @@ export const CreateVoucherModal: React.FC<CreateVoucherModalProps> = ({
   onSaveVoucher,
 }) => {
   const branding = useAgencyBranding();
-  if (!isOpen) return null;
 
   const defaultCust = customers.find((c) => c.bookingId === initialVoucher?.bookingId) || customers[0];
 
@@ -44,6 +43,23 @@ export const CreateVoucherModal: React.FC<CreateVoucherModalProps> = ({
   const [paymentStatus, setPaymentStatus] = useState<string>('Paid by Kingsland Holidays');
 
   const printRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const matched = customers.find((c) => c.bookingId === initialVoucher?.bookingId) || customers[0];
+    setSelectedCustomerId(matched?.id || '');
+    setHotelName(initialVoucher?.hotelName || 'Heena Heritage Resort, Jaipur');
+    setHotelBookingNo(initialVoucher?.confirmationNumber || `KLHR${Math.floor(300 + Math.random() * 680)}`);
+    setGuestName(matched ? `Mr. ${matched.name}` : 'Mr. Guest');
+    setCheckIn(initialVoucher?.checkIn || matched?.startDate || '15th Sept 2026');
+    setCheckOut(initialVoucher?.checkOut || matched?.endDate || '16th Sept 2026');
+    setNoOfPersons(matched ? `${matched.paxAdults} Adults & ${matched.paxChildren} Child` : '2 Adults');
+    setNoOfNights(initialVoucher ? `${initialVoucher.nights}N` : '1N');
+    setRoomDetails(initialVoucher?.roomType || '1 Deluxe Room');
+    setMealPlan(initialVoucher?.mealPlan || 'CPAI (Breakfast)');
+  }, [isOpen, initialVoucher, customers]);
+
+  if (!isOpen) return null;
 
   const handleCustomerChange = (custId: string) => {
     setSelectedCustomerId(custId);

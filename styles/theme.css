@@ -134,6 +134,9 @@ html.dark {
 
 /* Interface rules never reach a document or public customer page. */
 @media screen {
+  @media (min-width: 768px) {
+    html:has(.crm-app) { font-size: 14.4px; }
+  }
   .crm-sidebar[data-collapsed="true"] button[aria-label] { justify-content: center; padding-inline: 0; }
   .crm-sidebar[data-collapsed="true"] button[aria-label] > span:not(:first-child),
   .crm-sidebar[data-collapsed="true"] button[aria-label] > svg { display: none; }
@@ -146,7 +149,7 @@ html.dark {
   .crm-app :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):not(:where(.doc-preview-protected *, .printable-voucher-container *, .hotel-voucher-fixed *, .hotel-email-modal-fixed *)) {
     border-color: var(--control-border);
     border-width: 1px;
-    min-height: 36px;
+    min-height: 2.25rem;
   }
   .crm-app :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--brand); }
   .crm-app :where(table) { font-variant-numeric: tabular-nums; }
@@ -180,6 +183,7 @@ html.dark {
 }
 
 @media print {
+  html { font-size: 16px !important; }
   :root, html.dark { color-scheme: light; --surface: #ffffff; --surface-muted: #ffffff; --surface-raised: #f1f5f9; --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #64748b; --border: #e2e8f0; --brand-ink: #1d4ed8; }
   html, body, #root { width: 100% !important; height: auto !important; min-height: 100% !important; overflow: visible !important; position: static !important; background: white !important; color: black !important; margin: 0 !important; padding: 0 !important; transform: none !important; filter: none !important; backdrop-filter: none !important; }
   .print\:hidden, nav, header, aside, button { display: none !important; }

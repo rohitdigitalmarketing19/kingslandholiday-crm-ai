@@ -13,8 +13,6 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
   onClose,
   onAddCustomer,
 }) => {
-  if (!isOpen) return null;
-
   const [bookingId, setBookingId] = useState(`LIXKT-${Math.floor(1000 + Math.random() * 9000)}`);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -32,6 +30,8 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
   const [hotelName, setHotelName] = useState('');
   const [hotelCity, setHotelCity] = useState('');
   const [supplierName, setSupplierName] = useState('GoThailand DMC');
+
+  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

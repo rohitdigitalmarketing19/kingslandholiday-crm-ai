@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Share2, Copy, Check, MessageSquare, Mail, Phone, Compass, CheckCircle } from 'lucide-react';
 
 interface ShareModalProps {
@@ -12,8 +12,6 @@ export const ShareModal: React.FC<ShareModalProps> = ({
   initialMessage,
   onClose,
 }) => {
-  if (!isOpen) return null;
-
   const [message, setMessage] = useState(
     initialMessage ||
     `✈️ *TRIP VOUCHERS & ITINERARY CONFIRMATION*\n\nDear Guest,\nYour post-sales travel documents for booking *LIXKT-9102* (Thailand Phuket & Krabi) are now verified and attached!\n\n🏨 *Hotel Voucher:* Panwaburi Beach Resort (Check-in: 05 Aug)\n🚗 *Private Cab Pickup:* Toyota Commuter (Driver: Somchai +66 81 234 5678)\n\nHave a fantastic journey! For 24/7 ground support, reply directly to this message.\n\n*TravelOps Operations Team*`
@@ -21,6 +19,14 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
   const [copied, setCopied] = useState(false);
   const [markupPercent, setMarkupPercent] = useState<number>(0);
+
+  useEffect(() => {
+    if (isOpen && initialMessage) {
+      setMessage(initialMessage);
+    }
+  }, [isOpen, initialMessage]);
+
+  if (!isOpen) return null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(message);
